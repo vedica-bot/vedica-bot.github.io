@@ -1,0 +1,2696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedica — Command Dashboard</title>
+  <link rel="canonical" href="https://vedica-bot.netlify.app/dashboard.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://vedica-bot.netlify.app/dashboard.html" />
+  <meta property="og:title" content="Vedica — Command Dashboard" />
+  <link rel="icon" type="image/jpeg" href="data:image/jpeg;base64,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" />
+  <style>
+    :root {
+      --bg: #0b101b;
+      --surface: #11192b;
+      --card: #162238;
+      --card-hover: #1b2a46;
+      --border: rgba(110, 231, 255, 0.18);
+      --border-strong: rgba(77, 227, 255, 0.45);
+      --cyan: #4de3ff;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --crimson: #f87171;
+      --violet: #a78bfa;
+      --text: #eaf4ff;
+      --muted: #93a7c2;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at top right, #142847 0%, var(--bg) 55%);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+    }
+    .shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 60px;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+    .brand-group { display: flex; flex-direction: column; gap: 3px; }
+    .brand-row { display: flex; align-items: center; gap: 12px; }
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 1px solid rgba(77, 227, 255, 0.45);
+      box-shadow: 0 0 18px rgba(77, 227, 255, 0.24);
+    }
+    .badge {
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .brand-title { font-size: 22px; font-weight: 700; margin: 0; color: #fff; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .nav-pill {
+      padding: 8px 14px;
+      border-radius: 10px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .nav-pill:hover, .nav-pill.active { border-color: var(--cyan); color: var(--cyan); }
+    .nav-pill.invite-cta {
+      background: linear-gradient(135deg, #5ef0ff 0%, #7d96ff 55%, #b57bff 100%);
+      border-color: transparent;
+      color: #06101c;
+      font-weight: 700;
+    }
+    .nav-pill.invite-cta:hover { transform: translateY(-1px); color: #06101c; }
+
+    .controls-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: 1.5fr auto auto;
+      gap: 14px;
+      align-items: end;
+    }
+    @media (max-width: 880px) {
+      .controls-panel { grid-template-columns: 1fr; }
+    }
+    label.ctrl-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input[type="text"], input[type="url"] {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+    input[type="text"]:focus, input[type="url"]:focus { border-color: var(--cyan); }
+
+    .seg-group {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 3px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: rgba(77, 227, 255, 0.18);
+      color: var(--cyan);
+    }
+
+    .btn.discord {
+      background: #5865f2;
+      border-color: #6f7cff;
+      color: #fff;
+      text-decoration: none;
+    }
+    .btn.discord:hover { background: #4c59e0; color: #fff; }
+    .btn.danger { background: rgba(248, 113, 113, 0.16); border-color: rgba(248, 113, 113, 0.45); color: #fca5a5; }
+    .btn.danger:hover { border-color: var(--crimson); color: #fff; }
+    .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+
+    /* Workspace Switcher & Live Account Strip */
+    .workspace-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(155deg, rgba(16, 25, 42, 0.92), rgba(13, 20, 35, 0.95));
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+    }
+    .workspace-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .ping-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--muted);
+    }
+    .ping-pill.online {
+      background: rgba(52, 211, 153, 0.14);
+      border-color: rgba(52, 211, 153, 0.4);
+      color: var(--emerald);
+    }
+    .ping-pill.offline {
+      background: rgba(251, 191, 36, 0.12);
+      border-color: rgba(251, 191, 36, 0.35);
+      color: var(--amber);
+    }
+    .ping-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+    .user-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 11px 4px 4px;
+      border-radius: 999px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 650;
+    }
+    .user-chip img {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+    .hidden { display: none !important; }
+    .muted { color: var(--muted); font-size: 13.5px; }
+
+    /* Server Dashboard Cards & Workspace */
+    .auth-hero-card {
+      max-width: 700px;
+      margin: 26px auto;
+      text-align: center;
+      padding: 38px 28px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(77, 227, 255, 0.16), transparent 58%),
+        var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+    }
+    .auth-hero-card h2 { margin: 0 0 10px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; }
+    .server-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+      margin-top: 14px;
+    }
+    .server-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .server-card:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+    .server-card.dim { opacity: 0.88; border-style: dashed; }
+
+    .guild-id-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .guild-ava {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #06101c;
+      font-weight: 800;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .guild-meta-name {
+      font-weight: 750;
+      font-size: 14.5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .guild-meta-sub { font-size: 12px; color: var(--muted); }
+
+    .dash-shell {
+      display: grid;
+      grid-template-columns: 252px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    .dash-sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+      position: sticky;
+      top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .active-guild-card {
+      background: var(--card);
+      border: 1px solid var(--border-strong);
+      border-radius: 13px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .srv-nav { display: flex; flex-direction: column; gap: 3px; }
+    .srv-nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .srv-nav-btn:hover { color: #fff; background: rgba(255, 255, 255, 0.05); }
+    .srv-nav-btn.active {
+      background: linear-gradient(135deg, rgba(77, 227, 255, 0.18), rgba(167, 139, 250, 0.15));
+      border-color: var(--border-strong);
+      color: #fff;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 16px;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .surface-card h2, .surface-card h3 { margin: 0 0 10px; letter-spacing: -0.015em; }
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .subcard {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+    .field { flex: 1; min-width: 185px; }
+    .field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .field input, .field select, .field textarea, .quick-inp {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #0d1527;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .field input:focus, .field select:focus, .field textarea:focus, .quick-inp:focus { border-color: var(--cyan); }
+
+    .overview-hero {
+      text-align: center;
+      padding: 18px 16px 20px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(77, 227, 255, 0.16), transparent 64%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      margin-bottom: 16px;
+    }
+    .overview-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-bottom: 6px;
+    }
+    .overview-title-row { display: inline-flex; align-items: center; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .overview-title { margin: 0; font-size: clamp(22px, 3vw, 30px); font-weight: 800; }
+    .details-security-box {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.95fr);
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .details-security-box .surface-card { margin-bottom: 0; }
+    .kv-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 12px; }
+    .kv-cell {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .kv-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #8fa3bc; }
+    .kv-val { margin-top: 3px; font-size: 13px; font-weight: 700; word-break: break-word; }
+
+    .ring-panel { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+    .ring-wrap { position: relative; width: 102px; height: 102px; flex-shrink: 0; }
+    .ring-svg { width: 102px; height: 102px; transform: rotate(-90deg); }
+    .ring-bg { fill: none; stroke: rgba(255, 255, 255, 0.09); stroke-width: 10; }
+    .ring-fg { fill: none; stroke: var(--emerald); stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 0.7s ease; }
+    .ring-label { position: absolute; inset: 0; display: grid; place-items: center; font-size: 21px; font-weight: 800; }
+    .checks-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+    .check-tag {
+      font-size: 11px; font-weight: 700; padding: 3px 8px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.14); color: var(--emerald); border: 1px solid rgba(52, 211, 153, 0.28);
+    }
+    .check-tag.miss {
+      background: rgba(251, 191, 36, 0.12); color: var(--amber); border-color: rgba(251, 191, 36, 0.28);
+    }
+
+    .systems-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 14px; }
+    .sys-card {
+      position: relative; overflow: hidden; background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px; padding: 17px 17px 15px 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .sys-card::before {
+      content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 5px;
+      background: linear-gradient(180deg, var(--cyan), var(--violet));
+    }
+    .sys-title { font-size: 16.5px; font-weight: 750; margin: 0 0 4px; }
+    .sys-desc { font-size: 12.8px; color: var(--muted); margin: 0; }
+    .sys-foot {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding-top: 8px; border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .switch { position: relative; display: inline-block; width: 44px; height: 24px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; cursor: pointer; inset: 0; background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.16); border-radius: 999px; transition: 0.2s ease;
+    }
+    .slider::before {
+      content: ""; position: absolute; height: 16px; width: 16px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s ease;
+    }
+    .switch input:checked + .slider { background: rgba(52, 211, 153, 0.28); border-color: var(--emerald); }
+    .switch input:checked + .slider::before { transform: translateX(20px); background: var(--emerald); }
+    .switch input:disabled + .slider { opacity: 0.45; cursor: not-allowed; }
+    .toggle-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 11px 14px; background: var(--card); border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px;
+      border-radius: 999px; background: rgba(77, 227, 255, 0.12); border: 1px solid var(--border); font-size: 12.5px;
+    }
+    .chip button { border: none; background: none; color: var(--crimson); cursor: pointer; font-weight: 700; padding: 0; }
+    .notice {
+      background: rgba(251, 191, 36, 0.1); border: 1px solid rgba(251, 191, 36, 0.35);
+      border-radius: 12px; padding: 14px; font-size: 13.5px; color: #fde68a;
+    }
+
+    @media (max-width: 900px) {
+      .dash-shell { grid-template-columns: 1fr; }
+      .dash-sidebar { position: static; }
+      .srv-nav { flex-direction: row; flex-wrap: wrap; gap: 6px; }
+      .srv-nav-btn { width: auto; flex: 1 1 auto; }
+      .details-security-box { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .kv-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: border-color 0.15s ease, transform 0.1s ease;
+    }
+    .btn:hover { border-color: var(--cyan); color: var(--cyan); }
+    .btn.primary {
+      background: linear-gradient(135deg, rgba(77, 227, 255, 0.25), rgba(167, 139, 250, 0.25));
+      border-color: var(--border-strong);
+      color: #fff;
+    }
+
+    .cat-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .cat-btn.active {
+      background: rgba(77, 227, 255, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .cat-count {
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+
+    .summary-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 14px;
+    }
+    .cmd-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+    .cmd-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .cmd-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .cmd-meta { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill.mod { background: rgba(77, 227, 255, 0.14); color: var(--cyan); }
+    .pill.everyone { background: rgba(52, 211, 153, 0.14); color: var(--emerald); }
+    .pill.staff { background: rgba(251, 191, 36, 0.16); color: var(--amber); }
+    .pill.owner { background: rgba(248, 113, 113, 0.16); color: var(--crimson); }
+    .pill.alias { background: rgba(167, 139, 250, 0.14); color: var(--violet); text-transform: none; }
+
+    .cmd-desc { font-size: 13.5px; color: var(--muted); margin: 0; }
+    .cmd-code-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    code.cmd-preview {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      color: #fff;
+      word-break: break-word;
+    }
+    .copy-mini {
+      border: 1px solid var(--border);
+      background: rgba(77, 227, 255, 0.12);
+      color: var(--cyan);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .copy-mini:hover { background: rgba(77, 227, 255, 0.24); }
+
+    .builder {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .builder-toggle {
+      align-self: flex-start;
+      border: none;
+      background: transparent;
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 0;
+      cursor: pointer;
+    }
+    .builder-fields {
+      display: none;
+      gap: 8px;
+      flex-direction: column;
+    }
+    .builder-fields.open { display: flex; }
+    .arg-row { display: grid; grid-template-columns: 110px 1fr; gap: 8px; align-items: center; }
+    .arg-name { font-size: 12px; color: var(--muted); font-family: monospace; }
+    .arg-input { padding: 6px 10px !important; font-size: 13px !important; border-radius: 8px !important; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: 14px;
+      color: var(--muted);
+    }
+
+    .toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      background: #132c42;
+      border: 1px solid var(--cyan);
+      color: #fff;
+      padding: 11px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand-row">
+        <a href="./index.html" title="Back to Vedica Home">
+          <img class="brand-logo" src="data:image/jpeg;base64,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" alt="Vedica Bot Avatar" />
+        </a>
+        <div class="brand-group">
+          <div class="badge">Vedica Discord Bot &bull; Server Studio</div>
+          <h1 class="brand-title">Server Dashboard</h1>
+        </div>
+      </div>
+      <nav class="nav-links" aria-label="Site navigation">
+        <a class="nav-pill" href="./index.html">Home</a>
+        <a class="nav-pill" href="./docs.html">Docs</a>
+        <a class="nav-pill active" href="./dashboard.html">Command Dashboard</a>
+        <a class="nav-pill" href="./docs.html#privacy-policy">Privacy Policy</a>
+        <a class="nav-pill" href="./docs.html#terms-of-service">Terms of Service</a>
+        <a
+          class="nav-pill invite-cta"
+          href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Add to Discord
+        </a>
+      </nav>
+    </header>
+
+    <section class="workspace-bar">
+      <div class="seg-group" role="tablist" aria-label="Dashboard mode">
+        <button id="viewServersBtn" class="seg-btn active" type="button">Manage Servers</button>
+        <button id="viewCommandsBtn" class="seg-btn" type="button">Command Explorer</button>
+      </div>
+      <div class="workspace-right">
+        <div id="liveStatusPill" class="ping-pill"><span class="ping-dot"></span> Connecting...</div>
+        <div id="dashAuthControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
+      </div>
+    </section>
+
+    <section id="serverView">
+      <div id="serverPickerStage"></div>
+      <div id="guildWorkspace" class="dash-shell hidden">
+        <aside class="dash-sidebar">
+          <div class="active-guild-card">
+            <div class="guild-id-row">
+              <div id="sideGuildAva" class="guild-ava">V</div>
+              <div style="min-width:0;flex:1;">
+                <div id="sideGuildName" class="guild-meta-name">Select Server</div>
+                <div id="sideGuildSub" class="guild-meta-sub">-- members</div>
+              </div>
+              <span id="sideScorePill" class="pill mod">0%</span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button id="backServersBtn" class="btn sm" style="flex:1;" type="button">&larr; All Servers</button>
+              <button id="reloadGuildBtn" class="btn sm" type="button">&#x21bb;</button>
+            </div>
+          </div>
+
+          <div class="field" style="min-width:0;">
+            <label for="quickGuildSelect">Switch Server</label>
+            <select id="quickGuildSelect"></select>
+          </div>
+
+          <nav id="srvSideNav" class="srv-nav" aria-label="Server modules">
+            <button class="srv-nav-btn active" data-srv-tab="overview" type="button">Overview</button>
+            <button class="srv-nav-btn" data-srv-tab="general" type="button">Prefix &amp; Logs</button>
+            <button class="srv-nav-btn" data-srv-tab="automod" type="button">AutoMod Guard</button>
+            <button class="srv-nav-btn" data-srv-tab="antinuke" type="button">Anti-Nuke</button>
+            <button class="srv-nav-btn" data-srv-tab="backups" type="button">Server Backups</button>
+            <button class="srv-nav-btn" data-srv-tab="quarantine" type="button">Quarantine</button>
+            <button class="srv-nav-btn" data-srv-tab="selfroles" type="button">Self Roles</button>
+            <button class="srv-nav-btn" data-srv-tab="autoresponder" type="button">AutoResponder</button>
+            <button class="srv-nav-btn" data-srv-tab="tickets" type="button">Tickets Desk</button>
+            <button class="srv-nav-btn" data-srv-tab="levels" type="button">Levels &amp; XP</button>
+            <button class="srv-nav-btn" data-srv-tab="welcomer" type="button">Welcomer &amp; Auto-Role</button>
+          </nav>
+        </aside>
+
+        <main id="srvTabContent" style="min-width:0;"></main>
+      </div>
+    </section>
+
+    <div id="commandsView" class="hidden">
+      <section class="controls-panel">
+        <div>
+          <label class="ctrl-label" for="searchInput">Search All Commands (press <code>/</code>)</label>
+          <input id="searchInput" type="text" placeholder="Search by command, subcommand, alias, permission, or description..." />
+        </div>
+        <div>
+          <label class="ctrl-label" for="prefixInput">Prefix</label>
+          <input id="prefixInput" type="text" maxlength="4" value="v." style="width: 90px;" />
+        </div>
+        <div>
+          <label class="ctrl-label">Command Style</label>
+          <div class="seg-group" role="group" aria-label="Command style">
+            <button id="modeSlash" class="seg-btn active" type="button">Slash (/)</button>
+            <button id="modePrefix" class="seg-btn" type="button">Prefix</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="catBar" class="cat-bar"></div>
+
+      <div class="summary-strip">
+        <div id="countSummary">Showing all commands</div>
+        <div class="seg-group" role="group" aria-label="Access filter">
+          <button class="seg-btn active" data-access="all" type="button">All Access</button>
+          <button class="seg-btn" data-access="everyone" type="button">Everyone</button>
+          <button class="seg-btn" data-access="staff" type="button">Staff / Whitelist</button>
+          <button class="seg-btn" data-access="owner" type="button">Owner</button>
+        </div>
+      </div>
+
+      <main id="cmdGrid" class="grid"></main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const COMMANDS = [
+      // Manage & Setup
+      { mod: "Manage & Setup", cmd: "access", aliases: ["perms", "whitelist", "panel", "acl"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Open Vedica Access Control to manage Extra Owners, Trusted Admins, and 16 command/module whitelists.", args: [] },
+      { mod: "Manage & Setup", cmd: "setup", aliases: ["su", "setup run"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Auto-configure Quarantine isolation, log channels, Anti-Nuke backup snapshot, and health diagnostics.", args: [] },
+      { mod: "Manage & Setup", cmd: "setup check", aliases: ["su ch"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Inspect Vedica permissions, role hierarchy, unlocked quarantine channels, and log channels read-only.", args: [] },
+      { mod: "Manage & Setup", cmd: "setup logs", aliases: ["su log", "su l"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Set existing text channels for Moderation Logs and Security Alerts.", args: [
+        { name: "mod_log", placeholder: "#mod-logs", optional: true },
+        { name: "security_log", placeholder: "#security-alerts", optional: true }
+      ] },
+
+      // Moderation
+      { mod: "Moderation", cmd: "kick", aliases: ["k"], access: "staff", accessLabel: "Kick Whitelist + Kick", desc: "Kick a member from the server and post a moderation log card.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Breaking rules", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "ban", aliases: ["b"], access: "staff", accessLabel: "Ban Whitelist + Ban", desc: "Ban a member (optionally deleting 0–7 days of recent messages).", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "delete_days", placeholder: "1", optional: true },
+        { name: "reason", placeholder: "Raiding", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "unban", aliases: ["ub"], access: "staff", accessLabel: "Unban Whitelist + Ban", desc: "Unban a user cleanly by their numeric Discord user ID.", args: [
+        { name: "user_id", placeholder: "123456789012345678" },
+        { name: "reason", placeholder: "Appeal accepted", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "timeout", aliases: ["to", "mute"], access: "staff", accessLabel: "Timeout Whitelist", desc: "Temporarily timeout (mute) a member using duration like 30s, 10m, 2h, 1d (up to 28d).", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "duration", placeholder: "1d" },
+        { name: "reason", placeholder: "Spamming", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "untimeout", aliases: ["uto", "unmute"], access: "staff", accessLabel: "Untimeout Whitelist", desc: "Remove an active Discord timeout from a member.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Timeout lifted", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "purge", aliases: ["p", "clear", "clean"], access: "staff", accessLabel: "Purge Whitelist + Msgs", desc: "Bulk-delete 1–100 recent messages, optionally filtered to one member.", args: [
+        { name: "amount", placeholder: "25" },
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "warn", aliases: ["w"], access: "staff", accessLabel: "Warn Whitelist + Mods", desc: "Issue a tracked warning to a member and DM them the reason.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Mind the rules", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "warnings", aliases: ["warns"], access: "staff", accessLabel: "Warn Whitelist", desc: "View active recorded warnings for a member.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "delwarn", aliases: ["dw", "rmwarn"], access: "staff", accessLabel: "Warn Whitelist", desc: "Delete a specific warning by its numeric ID.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "warn_id", placeholder: "1" }
+      ] },
+      { mod: "Moderation", cmd: "clearwarns", aliases: ["cw"], access: "staff", accessLabel: "Warn Whitelist", desc: "Clear all recorded warnings for a member.", args: [
+        { name: "member", placeholder: "@user" }
+      ] },
+      { mod: "Moderation", cmd: "role", aliases: ["r"], access: "staff", accessLabel: "Role Whitelist + Manage Roles", desc: "Add or remove a role using mention, ID, or interactive role picker.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "role_query", placeholder: "Staff" }
+      ] },
+      { mod: "Moderation", cmd: "softban", aliases: ["sb"], access: "staff", accessLabel: "Ban Whitelist + Ban", desc: "Ban and immediately unban a member to purge recent spam messages.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "delete_days", placeholder: "1", optional: true },
+        { name: "reason", placeholder: "Spam cleanup", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "lock", aliases: ["lockdown"], access: "staff", accessLabel: "Channel Control", desc: "Lock a text channel so @everyone cannot send messages.", args: [
+        { name: "channel", placeholder: "#general", optional: true },
+        { name: "reason", placeholder: "Raid protection", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "unlock", aliases: ["unlockdown"], access: "staff", accessLabel: "Channel Control", desc: "Unlock a previously locked text channel.", args: [
+        { name: "channel", placeholder: "#general", optional: true },
+        { name: "reason", placeholder: "Issue resolved", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "slowmode", aliases: ["sm", "slow"], access: "staff", accessLabel: "Channel Control", desc: "Set or disable channel slowmode cooldown (5s, 2m, 1h, or off).", args: [
+        { name: "delay", placeholder: "10s" },
+        { name: "channel", placeholder: "#general", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "nick", aliases: ["setnick", "nickname"], access: "staff", accessLabel: "Channel Control", desc: "Change or reset a server member's nickname.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "nickname", placeholder: "NewNick", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "nuke", aliases: ["nukechannel"], access: "staff", accessLabel: "Channel Control", desc: "Clone and cleanly reset a text channel's messages (with confirmation).", args: [
+        { name: "channel", placeholder: "#spam-chat", optional: true }
+      ] },
+
+      // AutoMod
+      { mod: "AutoMod", cmd: "automod", aliases: ["am"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Open the interactive Vedica AutoMod Guard 3x2 toggle studio.", args: [] },
+      { mod: "AutoMod", cmd: "automod status", aliases: ["am st"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "View detailed AutoMod toggles, thresholds, exempt counts, and custom word stats.", args: [] },
+      { mod: "AutoMod", cmd: "automod toggle", aliases: ["am tg"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Turn the AutoMod master guard on or off.", args: [
+        { name: "enabled", placeholder: "on" }
+      ] },
+      { mod: "AutoMod", cmd: "automod rule", aliases: ["am r"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Update a filter toggle (swear/gif/link/spam/external_app/mass_ping/block_invites/native_discord_sync) or numeric threshold.", args: [
+        { name: "setting", placeholder: "link_blocking" },
+        { name: "value", placeholder: "on" }
+      ] },
+      { mod: "AutoMod", cmd: "automod sync", aliases: ["am dsync"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Create or update native Discord Server AutoMod rules from Vedica's active filters.", args: [] },
+      { mod: "AutoMod", cmd: "automod word", aliases: ["am w"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Add, remove, list, or clear custom blocked words.", args: [
+        { name: "action", placeholder: "add" },
+        { name: "phrase", placeholder: "badword", optional: true }
+      ] },
+      { mod: "AutoMod", cmd: "automod exempt_role", aliases: ["am er"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Toggle AutoMod exemption for a Discord role.", args: [
+        { name: "role", placeholder: "@Moderator" }
+      ] },
+      { mod: "AutoMod", cmd: "automod exempt_channel", aliases: ["am ec"], access: "staff", accessLabel: "AutoMod + Manage Server", desc: "Toggle AutoMod exemption for a text channel.", args: [
+        { name: "channel", placeholder: "#bot-commands" }
+      ] },
+
+      // Backup Studio
+      { mod: "Backup", cmd: "backup", aliases: ["bk", "backups"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Open Vedica's multi-slot SQLite Server Backup Studio panel.", args: [] },
+      { mod: "Backup", cmd: "backup create", aliases: ["bk c", "bk new", "bk save"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Create a named server snapshot stored in Vedica's compressed SQLite vault.", args: [
+        { name: "name", placeholder: "Pre-Event Layout", optional: true }
+      ] },
+      { mod: "Backup", cmd: "backup list", aliases: ["bk ls", "bk slots"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "List all saved backup slots, SQLite Backup Codes, and active auto-schedule.", args: [] },
+      { mod: "Backup", cmd: "backup info", aliases: ["bk i", "bk view", "bk inspect"], access: "owner", accessLabel: "Owner / Creator", desc: "Inspect a SQLite backup slot's roles, channels, settings, and restore actions.", args: [
+        { name: "backup_id", placeholder: "a4f8c12e" }
+      ] },
+      { mod: "Backup", cmd: "backup load", aliases: ["bk rs", "bk restore"], access: "owner", accessLabel: "Server Owner Only", desc: "Restore a Backup Code (from any server you own) in Merge or Clean mode with confirmation.", args: [
+        { name: "backup_id", placeholder: "a4f8c12e", optional: true },
+        { name: "mode", placeholder: "merge", optional: true }
+      ] },
+      { mod: "Backup", cmd: "backup delete", aliases: ["bk del", "bk rm"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Delete a saved backup slot permanently.", args: [
+        { name: "backup_id", placeholder: "a4f8c12e" }
+      ] },
+      { mod: "Backup", cmd: "backup schedule", aliases: ["bk auto", "bk sched"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Set automatic rolling SQLite backup schedule (off, 6h, 12h, 24h, 3d, 7d) and summary channel.", args: [
+        { name: "interval", placeholder: "24h", optional: true },
+        { name: "log_channel", placeholder: "#vedica-alerts", optional: true }
+      ] },
+
+      // AntiNuke
+      { mod: "AntiNuke", cmd: "antinuke", aliases: ["an"], access: "owner", accessLabel: "Owner / AntiNuke Access", desc: "Open the interactive Anti-Nuke Guardian panel and Snapshot controls.", args: [] },
+      { mod: "AntiNuke", cmd: "antinuke enable", aliases: ["an on"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Enable Anti-Nuke protection and generate a fresh SQLite snapshot.", args: [] },
+      { mod: "AntiNuke", cmd: "antinuke disable", aliases: ["an off"], access: "owner", accessLabel: "Server Owner Only", desc: "Disable Anti-Nuke raid protection.", args: [] },
+      { mod: "AntiNuke", cmd: "antinuke mode", aliases: ["an m"], access: "owner", accessLabel: "Owner / AntiNuke Access", desc: "Set Anti-Nuke raid response mode to immediate Ban or Quarantine isolation.", args: [
+        { name: "action_mode", placeholder: "quarantine" }
+      ] },
+      { mod: "AntiNuke", cmd: "antinuke backup", aliases: ["an bk"], access: "owner", accessLabel: "Owner / AntiNuke Access", desc: "Save a server layout snapshot into the SQLite Backup Vault with a Backup Code.", args: [] },
+      { mod: "AntiNuke", cmd: "antinuke restore", aliases: ["an rs"], access: "owner", accessLabel: "Server Owner Only", desc: "Restore missing roles, categories, and channels from the latest snapshot or a Backup Code.", args: [
+        { name: "backup_id", placeholder: "a4f8c12e", optional: true }
+      ] },
+
+      // Quarantine
+      { mod: "Quarantine", cmd: "quarantine", aliases: ["q", "quar"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "List currently isolated members and open Quarantine quick tips.", args: [] },
+      { mod: "Quarantine", cmd: "quarantine add", aliases: ["q a"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Isolate a member into Quarantined role, strip roles, and save role backup for restore.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Suspicious activity", optional: true }
+      ] },
+      { mod: "Quarantine", cmd: "quarantine remove", aliases: ["q rm", "q del"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Release a quarantined member and restore their backed-up roles.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Appeal approved", optional: true }
+      ] },
+      { mod: "Quarantine", cmd: "quarantine setup", aliases: ["q s"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Create and auto-lock all channels for the self-defending Quarantined role.", args: [
+        { name: "appeal_channel", placeholder: "#quarantine-appeal", optional: true },
+        { name: "quarantine_role", placeholder: "@Quarantined", optional: true }
+      ] },
+      { mod: "Quarantine", cmd: "quarantine status", aliases: ["q st"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "View Quarantine role health, unlocked channel count, and isolated user count.", args: [] },
+      { mod: "Quarantine", cmd: "unquarantine", aliases: ["uq", "unq"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Quick shortcut to release a quarantined member and restore roles.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "reason", placeholder: "Cleared by staff", optional: true }
+      ] },
+
+      // AutoResponder
+      { mod: "AutoResponder", cmd: "autoresponder", aliases: ["ar"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Open AutoResponder Studio to manage triggers interactively.", args: [] },
+      { mod: "AutoResponder", cmd: "autoresponder add", aliases: ["ar add"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Add or update a keyword trigger (supports {user}, {username}, {server}, {member_count}, {channel}).", args: [
+        { name: "trigger", placeholder: "ip" },
+        { name: "reply", placeholder: "Welcome {user}! Join at play.example.net" }
+      ] },
+      { mod: "AutoResponder", cmd: "autoresponder remove", aliases: ["ar remove"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Remove an existing autoresponder trigger.", args: [
+        { name: "trigger", placeholder: "ip" }
+      ] },
+      { mod: "AutoResponder", cmd: "autoresponder mode", aliases: ["ar mode"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Set trigger matching mode (`contains`, `exact`, or `startswith`).", args: [
+        { name: "trigger", placeholder: "ip" },
+        { name: "match_type", placeholder: "contains" }
+      ] },
+      { mod: "AutoResponder", cmd: "autoresponder style", aliases: ["ar style"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Switch autoresponder reply formatting between `text` and `embed`.", args: [
+        { name: "trigger", placeholder: "ip" },
+        { name: "style", placeholder: "embed" }
+      ] },
+      { mod: "AutoResponder", cmd: "autoresponder toggle", aliases: ["ar toggle"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Enable or disable all AutoResponders server-wide.", args: [
+        { name: "enabled", placeholder: "on" }
+      ] },
+      { mod: "AutoResponder", cmd: "autoresponder list", aliases: ["ar list"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "List all active/disabled autoresponder triggers.", args: [] },
+      { mod: "AutoResponder", cmd: "autoresponder clear", aliases: ["ar clear"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Delete every configured autoresponder trigger in the server.", args: [] },
+
+      // Tickets
+      { mod: "Tickets", cmd: "ticket", aliases: ["tickets", "tk", "ticket status"], access: "staff", accessLabel: "Tickets Access Hub", desc: "View Vedica Support Desk status, categories, support roles, and live queue counts.", args: [] },
+      { mod: "Tickets", cmd: "ticket setup", aliases: ["tk setup"], access: "staff", accessLabel: "Tickets Access Hub", desc: "Open interactive Support Desk configurator to pick categories, archive channel, and support roles.", args: [] },
+      { mod: "Tickets", cmd: "ticket panel", aliases: ["tk panel"], access: "staff", accessLabel: "Tickets Access Hub", desc: "Publish a customizable ticket launcher panel with button + optional topic selector dropdown.", args: [
+        { name: "channel", placeholder: "#support", optional: true },
+        { name: "title", placeholder: "Support Desk", optional: true },
+        { name: "topics", placeholder: "Billing | Help with bills, Appeals | Ban review", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "ticket new", aliases: ["ticket open", "ticket create"], access: "everyone", accessLabel: "Everyone", desc: "Open a private support ticket channel immediately.", args: [
+        { name: "reason", placeholder: "Need assistance from staff", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "ticket claim", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Claim the current ticket channel as your assigned case.", args: [] },
+      { mod: "Tickets", cmd: "ticket unclaim", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Release your active claim on the current ticket.", args: [] },
+      { mod: "Tickets", cmd: "ticket add", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Grant another member permission to view and reply in the current ticket.", args: [
+        { name: "member", placeholder: "@user" }
+      ] },
+      { mod: "Tickets", cmd: "ticket remove", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Remove an added member from the current ticket channel.", args: [
+        { name: "member", placeholder: "@user" }
+      ] },
+      { mod: "Tickets", cmd: "ticket rename", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Rename the current ticket channel slug cleanly.", args: [
+        { name: "name", placeholder: "billing-review" }
+      ] },
+      { mod: "Tickets", cmd: "ticket move", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Move this ticket channel into another Discord category.", args: [
+        { name: "category", placeholder: "Escalated Tickets" }
+      ] },
+      { mod: "Tickets", cmd: "ticket close", aliases: [], access: "everyone", accessLabel: "Opener or Staff", desc: "Auto-detect & close the ticket, archive HTML transcript, and show Reopen/Delete controls.", args: [
+        { name: "channel", placeholder: "#ticket-0001", optional: true },
+        { name: "reason", placeholder: "Resolved cleanly", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "close", aliases: ["cl"], access: "everyone", accessLabel: "Opener or Staff", desc: "Quick alias (`v.close` / `/close`) to auto-detect and close the current or chosen ticket.", args: [
+        { name: "channel", placeholder: "#ticket-0001", optional: true },
+        { name: "reason", placeholder: "Resolved cleanly", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "ticket reopen", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Reopen a closed ticket and restore participant access.", args: [] },
+      { mod: "Tickets", cmd: "ticket transcript", aliases: [], access: "everyone", accessLabel: "Participant or Staff", desc: "Generate and upload an offline HTML transcript of this ticket.", args: [] },
+      { mod: "Tickets", cmd: "ticket delete", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Auto-detect ticket, save final HTML transcript, and delete the channel permanently.", args: [
+        { name: "channel", placeholder: "#ticket-0001", optional: true },
+        { name: "reason", placeholder: "Cleaned up", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "delete", aliases: ["del"], access: "staff", accessLabel: "Ticket Staff", desc: "Quick alias (`v.delete` / `/delete`) to auto-detect, archive, and delete a ticket channel.", args: [
+        { name: "channel", placeholder: "#ticket-0001", optional: true },
+        { name: "reason", placeholder: "Cleaned up", optional: true }
+      ] },
+      { mod: "Tickets", cmd: "ticket list", aliases: [], access: "staff", accessLabel: "Tickets Access Hub", desc: "List open, closed, or all tracked tickets in this server.", args: [
+        { name: "status", placeholder: "open", optional: true }
+      ] },
+
+      // SelfRoles
+      { mod: "SelfRoles", cmd: "selfroles", aliases: ["selfrole", "sr"], access: "staff", accessLabel: "Self Roles + Manage Roles", desc: "Open the visual Self-Roles Dashboard to build, configure, and publish reaction role boards.", args: [
+        { name: "panel", placeholder: "roles", optional: true }
+      ] },
+
+      // Giveaway
+      { mod: "Giveaway", cmd: "giveaway", aliases: ["gw", "g"], access: "everyone", accessLabel: "Everyone", desc: "List currently running giveaways in this server.", args: [] },
+      { mod: "Giveaway", cmd: "giveaway start", aliases: ["gw s"], access: "staff", accessLabel: "Manage Server", desc: "Launch a timed giveaway with Join & Participants buttons, optional host override, and custom note.", args: [
+        { name: "duration", placeholder: "10m" },
+        { name: "winners", placeholder: "1" },
+        { name: "prize", placeholder: "Discord Nitro" },
+        { name: "host", placeholder: "@User", optional: true },
+        { name: "custom_message", placeholder: "Good luck everyone!", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway host", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Change the displayed host/sponsor on a running or ended giveaway.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "host", placeholder: "@User" }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway message", aliases: ["gw custom", "gw msg"], access: "staff", accessLabel: "Manage Server", desc: "Set, edit, or clear a custom message note on a live giveaway card.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "message", placeholder: "Optional note...", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway end", aliases: ["gw e"], access: "staff", accessLabel: "Manage Server", desc: "End an active giveaway early and pick winner(s) right away.", args: [
+        { name: "message_id", placeholder: "770beea8" }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway reroll", aliases: ["gw rr"], access: "staff", accessLabel: "Manage Server", desc: "Draw replacement winner(s) from an ended giveaway.", args: [
+        { name: "message_id", placeholder: "770beea8" },
+        { name: "winners", placeholder: "1", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "reroll", aliases: ["greroll"], access: "staff", accessLabel: "Manage Server", desc: "Shortcut command to reroll an ended giveaway by ID (or reply).", args: [
+        { name: "giveaway_id", placeholder: "770beea8", optional: true },
+        { name: "winners", placeholder: "1", optional: true }
+      ] },
+
+      // Utility
+      { mod: "Utility", cmd: "dashboard", aliases: ["dash", "web"], access: "everyone", accessLabel: "Everyone", desc: "Open Vedica's interactive Web Command Dashboard and policy links.", args: [] },
+      { mod: "Utility", cmd: "commands", aliases: ["help", "h", "cmds"], access: "everyone", accessLabel: "Everyone", desc: "Open Vedica's clean interactive Commands Menu directory (optionally jump to a category).", args: [
+        { name: "category", placeholder: "Tickets", optional: true }
+      ] },
+      { mod: "Utility", cmd: "prefix", aliases: ["px"], access: "everyone", accessLabel: "View All / Admin Edit", desc: "View the active prefix or change it (1–4 characters) for your server.", args: [
+        { name: "new_prefix", placeholder: "v.", optional: true }
+      ] },
+      { mod: "Utility", cmd: "afk", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Set your AFK status & auto-reply notice when pinged.", args: [
+        { name: "reason", placeholder: "Grabbing food", optional: true }
+      ] },
+      { mod: "Utility", cmd: "ping", aliases: ["latency"], access: "everyone", accessLabel: "Everyone", desc: "Check Vedica's WebSocket latency and response time.", args: [] },
+      { mod: "Utility", cmd: "userinfo", aliases: ["ui", "whois"], access: "everyone", accessLabel: "Everyone", desc: "Display member join date, account creation date, ID, and roles.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Utility", cmd: "serverinfo", aliases: ["si", "server"], access: "everyone", accessLabel: "Everyone", desc: "Show server member count, boosts, owner, and channel totals.", args: [] },
+      { mod: "Utility", cmd: "avatar", aliases: ["av", "pfp"], access: "everyone", accessLabel: "Everyone", desc: "View a member's full-resolution avatar image.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Utility", cmd: "poll", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Create a quick Yes/No or multi-choice (up to 5) reaction poll.", args: [
+        { name: "question", placeholder: "\"Best game?\"" },
+        { name: "options", placeholder: "Valorant, CS2, Minecraft", optional: true }
+      ] },
+      { mod: "Utility", cmd: "membercount", aliases: ["mc", "members"], access: "everyone", accessLabel: "Everyone", desc: "Show server member breakdown (humans, bots, and boosters).", args: [] },
+      { mod: "Utility", cmd: "roleinfo", aliases: ["ri"], access: "everyone", accessLabel: "Everyone", desc: "Inspect details, member count, color, and permissions for a role.", args: [
+        { name: "role", placeholder: "@Member" }
+      ] },
+      { mod: "Utility", cmd: "channelinfo", aliases: ["ci"], access: "everyone", accessLabel: "Everyone", desc: "Inspect category, slowmode, NSFW, topic, and age of a channel.", args: [
+        { name: "channel", placeholder: "#general", optional: true }
+      ] },
+      { mod: "Utility", cmd: "embed", aliases: ["announce"], access: "staff", accessLabel: "Channel Control", desc: "Design and send a stylized announcement embed via modal designer.", args: [
+        { name: "channel", placeholder: "#announcements", optional: true }
+      ] },
+      { mod: "Utility", cmd: "remind", aliases: ["remindme", "timer"], access: "everyone", accessLabel: "Everyone", desc: "Schedule a personal reminder (e.g. 10m, 2h, 1d).", args: [
+        { name: "duration", placeholder: "30m" },
+        { name: "reminder", placeholder: "Check event start" }
+      ] },
+      { mod: "Utility", cmd: "reminders", aliases: ["timers"], access: "everyone", accessLabel: "Everyone", desc: "View or cancel your active scheduled reminders.", args: [
+        { name: "cancel_id", placeholder: "1", optional: true }
+      ] },
+      { mod: "Utility", cmd: "invite", aliases: ["inv", "website", "site"], access: "everyone", accessLabel: "Everyone", desc: "Get Vedica's official server invite links (Recommended, Community, Admin) and website URL.", args: [] },
+
+      // Levels
+      { mod: "Levels", cmd: "rank", aliases: ["level", "lvl", "xp"], access: "everyone", accessLabel: "Everyone", desc: "View your or another member's server level, progress bar, and rank.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Levels", cmd: "leaderboard", aliases: ["lb", "top"], access: "everyone", accessLabel: "Everyone", desc: "View the paginated Top-10 XP Leaderboard for this server.", args: [] },
+      { mod: "Levels", cmd: "levels", aliases: ["lvlpanel"], access: "staff", accessLabel: "Levels + Manage Server", desc: "Open the Levels & XP Dashboard to toggle alerts and bind level role rewards.", args: [] },
+
+      // Welcomer
+      { mod: "Welcomer", cmd: "welcome", aliases: ["welcomer", "greet"], access: "staff", accessLabel: "Welcomer + Manage Server", desc: "Open the Welcome, Goodbye & Join Auto-Role Dashboard.", args: [] },
+
+      // Fun
+      { mod: "Fun", cmd: "8ball", aliases: ["8b"], access: "everyone", accessLabel: "Everyone", desc: "Ask the magic 8-ball a yes/no question.", args: [
+        { name: "question", placeholder: "Will today be awesome?" }
+      ] },
+      { mod: "Fun", cmd: "coinflip", aliases: ["cf", "flip"], access: "everyone", accessLabel: "Everyone", desc: "Flip a coin for Heads or Tails.", args: [] },
+      { mod: "Fun", cmd: "roll", aliases: ["dice"], access: "everyone", accessLabel: "Everyone", desc: "Roll a custom dice from 2 to 1000 sides.", args: [
+        { name: "sides", placeholder: "20", optional: true }
+      ] },
+      { mod: "Fun", cmd: "choose", aliases: ["pick"], access: "everyone", accessLabel: "Everyone", desc: "Randomly choose between comma-separated options.", args: [
+        { name: "choices", placeholder: "pizza, burger, tacos" }
+      ] },
+      { mod: "Fun", cmd: "rps", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Play Rock, Paper, Scissors against Vedica.", args: [
+        { name: "choice", placeholder: "rock" }
+      ] }
+    ];
+
+    const DEFAULT_API_BASE = "https://a71h9mc65p.apps.bot-hosting.cloud";
+    const TOKEN_KEY = "vedica_dash_token";
+    const SELECTED_GUILD_KEY = "vedica_selected_guild_tab";
+
+    function resolveApiBase() {
+      try {
+        const hostParam = new URLSearchParams(window.location.search).get("host") || "";
+        const cleaned = hostParam.trim().replace(/\/+$/, "");
+        if (/^https?:\/\/[^/\s]+/i.test(cleaned)) return cleaned;
+      } catch (_) {}
+      return DEFAULT_API_BASE;
+    }
+
+    const API_BASE = resolveApiBase();
+
+    (function captureAuthTokenFromHash() {
+      try {
+        if (!window.location.hash) return;
+        const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ""));
+        const tok = hashParams.get("token");
+        if (tok) {
+          sessionStorage.setItem(TOKEN_KEY, tok);
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        }
+      } catch (_) {}
+    })();
+
+    const state = {
+      view: "servers",
+      query: "",
+      category: "All",
+      access: "all",
+      mode: localStorage.getItem("vedica_cmd_mode") || "slash",
+      prefix: localStorage.getItem("vedica_prefix") || "v.",
+      argValues: {},
+      openBuilders: new Set(),
+      token: sessionStorage.getItem(TOKEN_KEY) || "",
+      csrf: "",
+      status: null,
+      connectError: "",
+      guildId: sessionStorage.getItem(SELECTED_GUILD_KEY) || "",
+      guildData: null,
+      srvTab: "overview",
+      selfRolePanelId: "roles"
+    };
+
+    const viewServersBtn = document.getElementById("viewServersBtn");
+    const viewCommandsBtn = document.getElementById("viewCommandsBtn");
+    const serverView = document.getElementById("serverView");
+    const commandsView = document.getElementById("commandsView");
+    const serverPickerStage = document.getElementById("serverPickerStage");
+    const guildWorkspace = document.getElementById("guildWorkspace");
+    const srvTabContent = document.getElementById("srvTabContent");
+    const liveStatusPill = document.getElementById("liveStatusPill");
+    const dashAuthControls = document.getElementById("dashAuthControls");
+    const quickGuildSelect = document.getElementById("quickGuildSelect");
+
+    const prefixInput = document.getElementById("prefixInput");
+    const searchInput = document.getElementById("searchInput");
+    const modeSlash = document.getElementById("modeSlash");
+    const modePrefix = document.getElementById("modePrefix");
+    const catBar = document.getElementById("catBar");
+    const cmdGrid = document.getElementById("cmdGrid");
+    const countSummary = document.getElementById("countSummary");
+    const toast = document.getElementById("toast");
+
+    prefixInput.value = state.prefix;
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toast.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(text) {
+      return String(text ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function authLoginUrl() {
+      const origin = window.location.origin || "";
+      if (origin.startsWith("http://") || origin.startsWith("https://")) {
+        const ret = origin + window.location.pathname + window.location.search;
+        return `${API_BASE}/auth/login?return_to=${encodeURIComponent(ret)}`;
+      }
+      return `${API_BASE}/auth/login`;
+    }
+
+    function safeExternalUrl(raw) {
+      const s = String(raw || "").trim();
+      return s.startsWith("https://") || s.startsWith("http://") ? s : "#";
+    }
+
+    function avatarBadgeHtml(name, iconUrl) {
+      if (iconUrl && (String(iconUrl).startsWith("https://") || String(iconUrl).startsWith("http://"))) {
+        return `<img class="guild-ava" src="${escapeHtml(iconUrl)}" alt="" />`;
+      }
+      const letter = (name || "V").trim().charAt(0).toUpperCase() || "V";
+      return `<div class="guild-ava">${escapeHtml(letter)}</div>`;
+    }
+
+    async function api(path, opts = {}) {
+      const headers = Object.assign({}, opts.headers || {});
+      if (state.token) {
+        headers["Authorization"] = `Bearer ${state.token}`;
+      }
+      if (opts.method && opts.method !== "GET") {
+        headers["Content-Type"] = "application/json";
+        if (state.csrf) headers["X-Vedica-CSRF"] = state.csrf;
+      }
+      const res = await fetch(`${API_BASE}${path}`, Object.assign({}, opts, { headers }));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        if (res.status === 401) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem(SELECTED_GUILD_KEY);
+          state.token = "";
+          state.guildId = "";
+          state.guildData = null;
+          if (state.status) state.status.user = null;
+          renderDashboardAuth();
+          renderServerStage();
+        }
+        throw new Error(data.error || `Request failed (${res.status})`);
+      }
+      return data;
+    }
+
+    function setMainView(viewName) {
+      state.view = viewName === "commands" ? "commands" : "servers";
+      viewServersBtn.classList.toggle("active", state.view === "servers");
+      viewCommandsBtn.classList.toggle("active", state.view === "commands");
+      serverView.classList.toggle("hidden", state.view !== "servers");
+      commandsView.classList.toggle("hidden", state.view !== "commands");
+    }
+
+    viewServersBtn.addEventListener("click", () => setMainView("servers"));
+    viewCommandsBtn.addEventListener("click", () => setMainView("commands"));
+
+    function renderDashboardAuth() {
+      const s = state.status;
+      if (!s) {
+        liveStatusPill.className = "ping-pill offline";
+        liveStatusPill.innerHTML = `<span class="ping-dot"></span> ${state.connectError ? "Host Reconnecting" : "Connecting..."}`;
+        dashAuthControls.innerHTML = "";
+        return;
+      }
+
+      liveStatusPill.className = "ping-pill online";
+      liveStatusPill.innerHTML = `<span class="ping-dot"></span> Online &bull; ${Number(s.guild_count || 0)} Server(s) &bull; ${Number(s.latency_ms || 0)} ms`;
+
+      if (!s.oauth_configured) {
+        dashAuthControls.innerHTML = `<span class="pill">OAuth2 Pending</span>`;
+        return;
+      }
+
+      if (!s.user) {
+        dashAuthControls.innerHTML = `<a class="btn discord sm" href="${escapeHtml(authLoginUrl())}">Login with Discord &rarr;</a>`;
+        return;
+      }
+
+      dashAuthControls.innerHTML = `
+        <div class="user-chip">
+          <img src="${escapeHtml(s.user.avatar_url || "")}" alt="" />
+          <span>${escapeHtml(s.user.username)}</span>
+        </div>
+        <button id="topAllServersBtn" class="btn sm" type="button">All Servers</button>
+        <button id="topLogoutBtn" class="btn sm" type="button">Logout</button>
+      `;
+
+      document.getElementById("topAllServersBtn").onclick = () => {
+        setMainView("servers");
+        showAllServersGrid();
+      };
+      document.getElementById("topLogoutBtn").onclick = async () => {
+        try { await api("/auth/logout", { method: "POST" }); } catch (_) {}
+        sessionStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(SELECTED_GUILD_KEY);
+        state.token = "";
+        state.csrf = "";
+        state.guildId = "";
+        state.guildData = null;
+        if (state.status) {
+          state.status.user = null;
+          state.status.guilds = [];
+          state.status.invitable_guilds = [];
+        }
+        renderDashboardAuth();
+        renderServerStage();
+        showToast("Logged out from Discord Dashboard.");
+      };
+    }
+
+    function showAllServersGrid() {
+      state.guildId = "";
+      state.guildData = null;
+      sessionStorage.removeItem(SELECTED_GUILD_KEY);
+      renderServerStage();
+    }
+
+    function renderServerStage() {
+      const s = state.status;
+      if (!s) {
+        guildWorkspace.classList.add("hidden");
+        serverPickerStage.classList.remove("hidden");
+        if (!state.connectError) {
+          serverPickerStage.innerHTML = `
+            <div class="auth-hero-card">
+              <div class="pill mod" style="margin-bottom:12px;">Syncing Live Bot State</div>
+              <h2>Loading Server Dashboard...</h2>
+              <p class="muted" style="max-width:46ch;margin:0 auto;">Connecting securely to Vedica's live server manager.</p>
+            </div>
+          `;
+        } else {
+          serverPickerStage.innerHTML = `
+            <div class="auth-hero-card">
+              <div class="pill staff" style="margin-bottom:12px;">Bot Host Unreachable</div>
+              <h2>Manage All Your Discord Servers</h2>
+              <p class="muted" style="max-width:50ch;margin:0 auto 20px;">
+                Unable to reach the live bot dashboard right now (${escapeHtml(state.connectError)}). Check that Vedica is online on your host, then retry.
+              </p>
+              <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
+                <button id="retryConnBtn" class="btn primary" type="button">&#x21bb; Retry Connection</button>
+                <button id="openCmdsFallbackBtn" class="btn" type="button">Browse Command Explorer</button>
+              </div>
+            </div>
+          `;
+          document.getElementById("retryConnBtn").onclick = () => bootDashboard(true);
+          document.getElementById("openCmdsFallbackBtn").onclick = () => setMainView("commands");
+        }
+        return;
+      }
+
+      if (!s.oauth_configured) {
+        guildWorkspace.classList.add("hidden");
+        serverPickerStage.classList.remove("hidden");
+        serverPickerStage.innerHTML = `
+          <div class="auth-hero-card">
+            <div class="pill staff" style="margin-bottom:12px;">OAuth2 Login Not Configured</div>
+            <h2>Enable Discord Server Login</h2>
+            <p class="muted" style="max-width:52ch;margin:0 auto 20px;">
+              Bot OAuth2 credentials are missing on the host (set <code>DISCORD_CLIENT_SECRET</code> and <code>DASHBOARD_BASE_URL</code> in host environment variables, plus the callback redirect in Discord Developer Portal).
+            </p>
+            <button id="browseCmdOauthBtn" class="btn primary" type="button">Browse Command Explorer</button>
+          </div>
+        `;
+        document.getElementById("browseCmdOauthBtn").onclick = () => setMainView("commands");
+        return;
+      }
+
+      if (!s.user) {
+        guildWorkspace.classList.add("hidden");
+        serverPickerStage.classList.remove("hidden");
+        serverPickerStage.innerHTML = `
+          <div class="auth-hero-card">
+            <div class="pill mod" style="margin-bottom:12px;">${Number(s.guild_count || 0)} Active Server(s) &bull; Ready</div>
+            <h2>Manage All Your Discord Servers</h2>
+            <p class="muted" style="max-width:52ch;margin:0 auto 22px;">
+              Log in with Discord to view every server you administrate and configure <strong>Prefix &amp; Logs</strong>,
+              <strong>AutoMod</strong>, <strong>Anti-Nuke</strong>, <strong>Backups</strong>, <strong>Quarantine</strong>,
+              <strong>Self Roles</strong>, <strong>Tickets</strong>, <strong>Levels</strong> &amp; <strong>Welcomer</strong> from one dashboard.
+            </p>
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <a class="btn discord" href="${escapeHtml(authLoginUrl())}">Login with Discord &rarr;</a>
+              <button id="heroExploreCmdBtn" class="btn" type="button">Browse Commands</button>
+            </div>
+          </div>
+        `;
+        document.getElementById("heroExploreCmdBtn").onclick = () => setMainView("commands");
+        return;
+      }
+
+      if (state.guildId && state.guildData) {
+        serverPickerStage.classList.add("hidden");
+        guildWorkspace.classList.remove("hidden");
+        renderGuildSidebar();
+        renderActiveGuildTab();
+        return;
+      }
+
+      guildWorkspace.classList.add("hidden");
+      serverPickerStage.classList.remove("hidden");
+      const active = s.guilds || [];
+      const invitable = s.invitable_guilds || [];
+
+      serverPickerStage.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
+          <div>
+            <h2 style="margin:0 0 4px;">Your Servers (${active.length})</h2>
+            <div class="muted">Signed in as <strong>${escapeHtml(s.user.username)}</strong> &mdash; choose a server below to open its management panel.</div>
+          </div>
+          <button id="refreshServersBtn" class="btn" type="button">&#x21bb; Refresh Servers</button>
+        </div>
+
+        <div class="server-grid">
+          ${active.map(g => `
+            <div class="server-card">
+              <div class="guild-id-row">
+                ${avatarBadgeHtml(g.name, g.icon_url)}
+                <div style="min-width:0;flex:1;">
+                  <div class="guild-meta-name">${escapeHtml(g.name)}</div>
+                  <div class="guild-meta-sub">${Number(g.member_count || 0)} members &bull; Prefix: <code>${escapeHtml(g.prefix || "v.")}</code></div>
+                </div>
+                <span class="pill mod">${Number(g.security_score || 0)}%</span>
+              </div>
+              <button class="btn primary select-srv-btn" data-gid="${escapeHtml(g.id)}" type="button">Manage Server &rarr;</button>
+            </div>
+          `).join("") || `<div class="notice">No servers found yet with both Vedica present and your Manage permissions. Add Vedica to a server below!</div>`}
+        </div>
+
+        ${invitable.length ? `
+          <h3 style="margin:28px 0 6px;">Add Vedica to Your Other Servers (${invitable.length})</h3>
+          <div class="server-grid">
+            ${invitable.map(g => `
+              <div class="server-card dim">
+                <div class="guild-id-row">
+                  ${avatarBadgeHtml(g.name, g.icon_url)}
+                  <div style="min-width:0;flex:1;">
+                    <div class="guild-meta-name">${escapeHtml(g.name)}</div>
+                    <div class="guild-meta-sub">${g.owner ? "Server Owner" : "Manage Server Access"}</div>
+                  </div>
+                </div>
+                <a class="btn" href="${escapeHtml(safeExternalUrl(g.invite_url))}" target="_blank" rel="noopener noreferrer">+ Add Vedica &rarr;</a>
+              </div>
+            `).join("")}
+          </div>
+        ` : ""}
+      `;
+
+      document.getElementById("refreshServersBtn").onclick = async () => {
+        try {
+          const refreshed = await api("/api/guilds/refresh", { method: "POST" });
+          state.status.guilds = refreshed.guilds || [];
+          state.status.invitable_guilds = refreshed.invitable_guilds || [];
+          renderServerStage();
+          showToast("Synced your Discord servers!");
+        } catch (err) {
+          showToast(err.message);
+        }
+      };
+
+      document.querySelectorAll(".select-srv-btn").forEach(btn => {
+        btn.onclick = () => selectGuild(btn.dataset.gid, "overview");
+      });
+    }
+
+    async function selectGuild(guildId, targetTab = "overview") {
+      if (!guildId) return;
+      state.guildId = String(guildId);
+      state.srvTab = targetTab;
+      sessionStorage.setItem(SELECTED_GUILD_KEY, state.guildId);
+      try {
+        await loadGuild();
+      } catch (err) {
+        showToast(err.message);
+        showAllServersGrid();
+      }
+    }
+
+    async function loadGuild() {
+      if (!state.guildId) return;
+      state.guildData = await api(`/api/guild/${state.guildId}`);
+      renderServerStage();
+    }
+
+    function renderGuildSidebar() {
+      const g = state.guildData;
+      if (!g) return;
+      const avaEl = document.getElementById("sideGuildAva");
+      if (g.icon_url && (String(g.icon_url).startsWith("https://") || String(g.icon_url).startsWith("http://"))) {
+        avaEl.outerHTML = `<img id="sideGuildAva" class="guild-ava" src="${escapeHtml(g.icon_url)}" alt="" />`;
+      } else {
+        avaEl.outerHTML = `<div id="sideGuildAva" class="guild-ava">${escapeHtml((g.name || "V").charAt(0).toUpperCase())}</div>`;
+      }
+      document.getElementById("sideGuildName").textContent = g.name || "Server";
+      document.getElementById("sideGuildSub").textContent = `Prefix: ${g.prefix || "v."} • ${Number(g.member_count || 0)} members`;
+      document.getElementById("sideScorePill").textContent = `${Number(g.security_score || 0)}%`;
+
+      const guilds = (state.status && state.status.guilds) || [];
+      quickGuildSelect.innerHTML = guilds.map(item =>
+        `<option value="${escapeHtml(item.id)}" ${String(item.id) === String(g.id) ? "selected" : ""}>${escapeHtml(item.name)}</option>`
+      ).join("");
+
+      document.querySelectorAll("#srvSideNav .srv-nav-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.srvTab === state.srvTab);
+      });
+    }
+
+    quickGuildSelect.addEventListener("change", (e) => {
+      if (e.target.value && e.target.value !== state.guildId) {
+        selectGuild(e.target.value, state.srvTab || "overview");
+      }
+    });
+
+    document.getElementById("backServersBtn").addEventListener("click", showAllServersGrid);
+    document.getElementById("reloadGuildBtn").addEventListener("click", async () => {
+      try {
+        await loadGuild();
+        showToast("Server settings refreshed.");
+      } catch (err) {
+        showToast(err.message);
+      }
+    });
+    document.getElementById("srvSideNav").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-srv-tab]");
+      if (!btn) return;
+      state.srvTab = btn.dataset.srvTab;
+      renderGuildSidebar();
+      renderActiveGuildTab();
+    });
+
+    function channelOptions(selectedId, channels) {
+      return `<option value="">Not Set</option>` + (channels || []).map(c =>
+        `<option value="${escapeHtml(c.id)}" ${String(c.id) === String(selectedId || "") ? "selected" : ""}>#${escapeHtml(c.name)}</option>`
+      ).join("");
+    }
+
+    function categoryOptions(selectedId, categories) {
+      return `<option value="">Auto / None</option>` + (categories || []).map(c =>
+        `<option value="${escapeHtml(c.id)}" ${String(c.id) === String(selectedId || "") ? "selected" : ""}>${escapeHtml(c.name)}</option>`
+      ).join("");
+    }
+
+    function roleOptions(selectedId, roles, emptyLabel = "None") {
+      return `<option value="">${escapeHtml(emptyLabel)}</option>` + (roles || []).map(r =>
+        `<option value="${escapeHtml(r.id)}" ${String(r.id) === String(selectedId || "") ? "selected" : ""}>@${escapeHtml(r.name)}</option>`
+      ).join("");
+    }
+
+    function renderActiveGuildTab() {
+      const g = state.guildData;
+      if (!g) return;
+      if (state.srvTab === "overview") renderOverview(g);
+      else if (state.srvTab === "general") renderGeneral(g);
+      else if (state.srvTab === "automod") renderAutoMod(g);
+      else if (state.srvTab === "antinuke") renderAntiNuke(g);
+      else if (state.srvTab === "backups") renderBackups(g);
+      else if (state.srvTab === "quarantine") renderQuarantine(g);
+      else if (state.srvTab === "selfroles") renderSelfRoles(g);
+      else if (state.srvTab === "autoresponder") renderAutoResponder(g);
+      else if (state.srvTab === "tickets") renderTickets(g);
+      else if (state.srvTab === "levels") renderLevels(g);
+      else if (state.srvTab === "welcomer") renderWelcomer(g);
+    }
+
+    function renderOverview(g) {
+      const score = Math.max(0, Math.min(100, Number(g.security_score || 0)));
+      const r = 42;
+      const circ = 2 * Math.PI * r;
+      const offset = circ - (score / 100) * circ;
+      const ringColor = score >= 80 ? "#34d399" : (score >= 50 ? "#4de3ff" : "#fbbf24");
+
+      const am = g.automod || {};
+      const an = g.antinuke || {};
+      const bk = g.backups || {};
+      const lv = g.levels || {};
+      const ar = g.autoresponder || {};
+      const q = g.quarantine || {};
+      const sr = g.selfroles || {};
+
+      srvTabContent.innerHTML = `
+        <div class="overview-hero">
+          <div class="overview-eyebrow">Server Overview</div>
+          <div class="overview-title-row">
+            ${avatarBadgeHtml(g.name, g.icon_url)}
+            <h2 class="overview-title">${escapeHtml(g.name)}</h2>
+          </div>
+        </div>
+
+        <div class="details-security-box">
+          <div class="surface-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Server Details</strong>
+              <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
+            </div>
+            <div class="kv-grid">
+              <div class="kv-cell"><div class="kv-label">Server Name</div><div class="kv-val">${escapeHtml(g.name)}</div></div>
+              <div class="kv-cell"><div class="kv-label">Server ID</div><div class="kv-val" style="font-family:monospace;font-size:11.5px;">${escapeHtml(g.id)}</div></div>
+              <div class="kv-cell"><div class="kv-label">Prefix</div><div class="kv-val"><code>${escapeHtml(g.prefix)}</code></div></div>
+              <div class="kv-cell"><div class="kv-label">Members</div><div class="kv-val">${Number(g.member_count || 0)}</div></div>
+              <div class="kv-cell"><div class="kv-label">Channels</div><div class="kv-val">${(g.text_channels || []).length}</div></div>
+              <div class="kv-cell"><div class="kv-label">Status</div><div class="kv-val" style="color:var(--emerald);">ACTIVE</div></div>
+            </div>
+          </div>
+
+          <div class="surface-card">
+            <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Security Score</strong>
+            <div class="ring-panel">
+              <div class="ring-wrap">
+                <svg class="ring-svg" viewBox="0 0 102 102">
+                  <circle class="ring-bg" cx="51" cy="51" r="${r}" />
+                  <circle class="ring-fg" cx="51" cy="51" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="stroke:${ringColor};" />
+                </svg>
+                <div class="ring-label">${score}%</div>
+              </div>
+              <div>
+                <div style="font-weight:750;font-size:14.5px;">${score >= 80 ? "Citadel Protected" : (score >= 50 ? "Moderately Hardened" : "Needs Setup")}</div>
+                <div class="checks-mini">
+                  ${(g.score_checks || []).map(c => `<span class="check-tag ${c.ok ? "" : "miss"}">${c.ok ? "&#10003;" : "!"} ${escapeHtml(c.label)}</span>`).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+          <strong style="font-size:12.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);">Quick Systems Control</strong>
+          <div style="display:flex;align-items:center;gap:8px;">
+            <input id="quickPrefixInp" class="quick-inp" maxlength="4" value="${escapeHtml(g.prefix)}" style="width:76px;padding:6px 8px;text-align:center;" />
+            <button id="quickPrefixBtn" class="btn sm primary" type="button">Set Prefix</button>
+          </div>
+        </div>
+
+        <div class="systems-grid">
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">AutoMod Guard</h3>
+              <p class="sys-desc">Profanity, Discord invites, spam burst, mass mentions, external apps &amp; GIF filters.</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="automod" type="button">Settings &rarr;</button>
+              <label class="switch">
+                <input type="checkbox" id="ovToggleAm" ${am.config && am.config.enabled ? "checked" : ""} ${am.allowed ? "" : "disabled"} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">Anti-Nuke Guardian</h3>
+              <p class="sys-desc">Detects channel/role wipe &amp; mass-ban bursts (${Number((an.config || {}).threshold || 3)} acts / ${Number((an.config || {}).window_seconds || 15)}s).</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="antinuke" type="button">Settings &rarr;</button>
+              <label class="switch">
+                <input type="checkbox" id="ovToggleAn" ${an.config && an.config.enabled ? "checked" : ""} ${(an.allowed && an.can_disable) || (an.allowed && !(an.config && an.config.enabled)) ? "" : "disabled"} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">Server Backups</h3>
+              <p class="sys-desc">${(bk.slots || []).length} / ${Number(bk.max_slots || 15)} saved layout slot(s) with Backup Codes.</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="backups" type="button">Backup Studio &rarr;</button>
+              <span class="pill mod">${Number((bk.schedule || {}).interval_hours || 0) > 0 ? `Every ${Number(bk.schedule.interval_hours)}h` : "Manual"}</span>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">Quarantine Isolation</h3>
+              <p class="sys-desc">${(q.members || []).length} quarantined member(s) tracked with safe role restoration.</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="quarantine" type="button">Manage &rarr;</button>
+              <span class="pill mod">${q.appeal_channel_id ? "Appeal Set" : "No Appeal"}</span>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">Self Roles Studio</h3>
+              <p class="sys-desc">${Object.keys(sr.panels || {}).length} configured reaction-role panel(s).</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="selfroles" type="button">Open Studio &rarr;</button>
+              <span class="pill mod">${sr.allowed ? "Ready" : "Staff Gate"}</span>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">AutoResponder</h3>
+              <p class="sys-desc">${(ar.rules || []).length} keyword trigger rule(s) active.</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="autoresponder" type="button">Rules &rarr;</button>
+              <label class="switch">
+                <input type="checkbox" id="ovToggleAr" ${ar.enabled ? "checked" : ""} ${ar.allowed ? "" : "disabled"} />
+                <span class="slider"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="sys-card">
+            <div>
+              <h3 class="sys-title">Levels &amp; Welcomer</h3>
+              <p class="sys-desc">XP progression (${Number(lv.tracked_users || 0)} users) and join greeting + auto-role.</p>
+            </div>
+            <div class="sys-foot">
+              <button class="btn sm srv-jump-btn" data-jump="levels" type="button">Levels &rarr;</button>
+              <button class="btn sm srv-jump-btn" data-jump="welcomer" type="button">Welcomer &rarr;</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      srvTabContent.querySelectorAll("[data-jump]").forEach(btn => {
+        btn.onclick = () => {
+          state.srvTab = btn.dataset.jump;
+          renderGuildSidebar();
+          renderActiveGuildTab();
+        };
+      });
+      document.getElementById("ovCopyIdBtn").onclick = async () => {
+        try { await navigator.clipboard.writeText(g.id); showToast(`Copied Server ID ${g.id}`); }
+        catch { showToast(`Server ID: ${g.id}`); }
+      };
+      document.getElementById("quickPrefixBtn").onclick = async () => {
+        const px = document.getElementById("quickPrefixInp").value.trim();
+        try {
+          await api(`/api/guild/${g.id}/general`, { method: "POST", body: JSON.stringify({ prefix: px }) });
+          showToast(`Server prefix updated to "${px}"`);
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("ovToggleAm").onchange = async (e) => {
+        try {
+          await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
+          showToast(e.target.checked ? "AutoMod enabled." : "AutoMod disabled.");
+          await loadGuild();
+        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
+      };
+      document.getElementById("ovToggleAn").onchange = async (e) => {
+        try {
+          await api(`/api/guild/${g.id}/antinuke`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
+          showToast(e.target.checked ? "Anti-Nuke enabled." : "Anti-Nuke disabled.");
+          await loadGuild();
+        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
+      };
+      document.getElementById("ovToggleAr").onchange = async (e) => {
+        try {
+          await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "toggle", enabled: e.target.checked }) });
+          showToast(e.target.checked ? "AutoResponder enabled." : "AutoResponder paused.");
+          await loadGuild();
+        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
+      };
+    }
+
+    function renderGeneral(g) {
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Prefix &amp; Log Channels &mdash; ${escapeHtml(g.name)}</h2>
+          <p class="muted" style="margin-bottom:16px;">Configure your custom command prefix (<code>v.</code>, <code>!</code>, <code>?</code>, etc.) and routing channels.</p>
+          <div class="row">
+            <div class="field"><label>Server Prefix (1-4 chars, no spaces)</label><input id="genPrefix" maxlength="4" value="${escapeHtml(g.prefix)}" /></div>
+            <div class="field"><label>Moderation Logs Channel</label><select id="genModLog">${channelOptions(g.modlog_channel_id, g.text_channels)}</select></div>
+            <div class="field"><label>Security Alerts Channel</label><select id="genSecLog">${channelOptions(g.security_channel_id, g.text_channels)}</select></div>
+          </div>
+          <div style="margin-top:16px;"><button id="saveGeneralBtn" class="btn primary" type="button">Save Prefix &amp; Logs</button></div>
+        </div>
+      `;
+      document.getElementById("saveGeneralBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/general`, {
+            method: "POST",
+            body: JSON.stringify({
+              prefix: document.getElementById("genPrefix").value.trim(),
+              modlog_channel_id: document.getElementById("genModLog").value || null,
+              security_channel_id: document.getElementById("genSecLog").value || null
+            })
+          });
+          showToast("Saved general & log settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+    }
+
+    function renderAutoMod(g) {
+      const am = g.automod || {};
+      if (!am.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>AutoMod Guard</h2><div class="notice">Requires <strong>AutoMod</strong> Access Hub authorization + <strong>Manage Server</strong>.</div></div>`;
+        return;
+      }
+      const boolLabels = {
+        enabled: "Master Switch",
+        swear_blocking: "Profanity Filter",
+        gif_blocking: "GIF Filter (Tenor only)",
+        link_blocking: "External Link Filter",
+        spam_protection: "Anti-Spam & Heat Timeout",
+        external_app_protection: "External App Burst Guard",
+        mass_ping_protection: "Mass Mention Guard",
+        block_invites: "Block Discord Invites",
+        native_discord_sync: "Auto-Sync Discord Server AutoMod"
+      };
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>AutoMod Guard</h2>
+          <div class="card-grid" style="margin-bottom:16px;">
+            ${Object.entries(boolLabels).map(([k, label]) => `
+              <label class="toggle-row">
+                <span style="font-size:13.5px;font-weight:600;">${escapeHtml(label)}</span>
+                <span class="switch">
+                  <input type="checkbox" class="am-check" data-key="${k}" ${am.config[k] ? "checked" : ""} />
+                  <span class="slider"></span>
+                </span>
+              </label>
+            `).join("")}
+          </div>
+          <div class="row">
+            <div class="field"><label>Max Mentions (1-50)</label><input id="amMentions" type="number" min="1" max="50" value="${Number(am.config.max_mentions || 5)}" /></div>
+            <div class="field"><label>Spam Threshold (2-30)</label><input id="amSpam" type="number" min="2" max="30" value="${Number(am.config.spam_threshold || 5)}" /></div>
+            <div class="field"><label>Timeout Minutes (1-1440)</label><input id="amTimeout" type="number" min="1" max="1440" value="${Number(am.config.timeout_minutes || 5)}" /></div>
+          </div>
+          <div class="row" style="margin-top:16px;">
+            <button id="saveAmBtn" class="btn primary" type="button">Save AutoMod Rules</button>
+            <button id="syncNativeAmBtn" class="btn" type="button">Sync Discord AutoMod Now</button>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.08);margin:20px 0;" />
+          <div class="row">
+            <div class="field"><label>Add Blocked Word / Phrase</label><input id="amNewWord" placeholder="Enter blocked phrase..." /></div>
+            <button id="amAddWordBtn" class="btn" type="button">Add Word</button>
+          </div>
+          <div class="chip-wrap" id="amWordChips">
+            ${(am.config.blocked_words || []).map(w => `<span class="chip">${escapeHtml(w)} <button type="button" data-del-word="${escapeHtml(w)}">&times;</button></span>`).join("") || `<span class="muted">No custom blocked words yet.</span>`}
+          </div>
+        </div>
+      `;
+      const collectPayload = () => {
+        const p = {
+          max_mentions: Number(document.getElementById("amMentions").value),
+          spam_threshold: Number(document.getElementById("amSpam").value),
+          timeout_minutes: Number(document.getElementById("amTimeout").value)
+        };
+        srvTabContent.querySelectorAll(".am-check").forEach(cb => { p[cb.dataset.key] = cb.checked; });
+        return p;
+      };
+      document.getElementById("saveAmBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify(collectPayload()) });
+          showToast("Saved AutoMod rules.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("syncNativeAmBtn").onclick = async () => {
+        try {
+          const payload = Object.assign({ sync_native: true }, collectPayload());
+          const res = await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify(payload) });
+          const sr = res.sync_result || {};
+          showToast(`Synced Discord AutoMod: ${Number(sr.created || 0)} created, ${Number(sr.updated || 0)} updated.`);
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("amAddWordBtn").onclick = async () => {
+        const word = document.getElementById("amNewWord").value.trim();
+        if (!word) return;
+        try {
+          await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ add_word: word }) });
+          showToast(`Added "${word}"`);
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll("[data-del-word]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ remove_word: btn.dataset.delWord }) });
+            showToast("Removed blocked word.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderAntiNuke(g) {
+      const an = g.antinuke || {};
+      if (!an.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Anti-Nuke Guardian</h2><div class="notice">Only Server Owners or Extra Owners can edit Anti-Nuke settings here.</div></div>`;
+        return;
+      }
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Anti-Nuke Guardian</h2>
+          <p class="muted" style="margin-bottom:14px;">Stop rogue admins wiping channels, roles, webhooks, or mass-banning members.</p>
+          <div class="row">
+            <label class="toggle-row" style="flex:1;min-width:240px;">
+              <span style="font-weight:650;">Anti-Nuke Protection Enabled</span>
+              <span class="switch">
+                <input id="anEnabled" type="checkbox" ${an.config.enabled ? "checked" : ""} ${an.can_disable ? "" : "disabled"} />
+                <span class="slider"></span>
+              </span>
+            </label>
+            <div class="field">
+              <label>Punishment Mode</label>
+              <select id="anMode">
+                <option value="ban" ${an.config.action_mode === "ban" ? "selected" : ""}>Immediate Ban</option>
+                <option value="quarantine" ${an.config.action_mode === "quarantine" ? "selected" : ""}>Quarantine Isolation</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="field"><label>Burst Threshold (1-20 actions)</label><input id="anThreshold" type="number" min="1" max="20" value="${Number(an.config.threshold || 3)}" /></div>
+            <div class="field"><label>Time Window (5-60 seconds)</label><input id="anWindow" type="number" min="5" max="60" value="${Number(an.config.window_seconds || 15)}" /></div>
+          </div>
+          <div style="margin-top:16px;"><button id="saveAnBtn" class="btn primary" type="button">Save Anti-Nuke Config</button></div>
+        </div>
+      `;
+      document.getElementById("saveAnBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/antinuke`, {
+            method: "POST",
+            body: JSON.stringify({
+              enabled: document.getElementById("anEnabled").checked,
+              action_mode: document.getElementById("anMode").value,
+              threshold: Number(document.getElementById("anThreshold").value),
+              window_seconds: Number(document.getElementById("anWindow").value)
+            })
+          });
+          showToast("Saved Anti-Nuke configuration.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+    }
+
+    function renderBackups(g) {
+      const bk = g.backups || {};
+      if (!bk.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Server Backups</h2><div class="notice">Only Server Owners or Extra Owners can manage backup slots here.</div></div>`;
+        return;
+      }
+      const sched = bk.schedule || { interval_hours: 0, channel_id: "" };
+      const slots = bk.slots || [];
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Server Backup Studio</h2>
+          <p class="muted" style="margin-bottom:14px;">Save multi-slot compressed snapshots (${slots.length} / ${Number(bk.max_slots || 15)} used) with Backup Codes. Use <code>${escapeHtml(g.prefix)}backup load &lt;code&gt;</code> in Discord as Server Owner to restore safely.</p>
+          <div class="row" style="align-items:flex-end;">
+            <div class="field" style="flex:2;"><label>New Backup Name (Optional)</label><input id="bkNameInp" type="text" maxlength="60" placeholder="e.g. Pre-Event Layout" /></div>
+            <div><button id="createBkBtn" class="btn primary" type="button">Create Backup Slot</button></div>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h3>Auto-Backup Schedule</h3>
+          <div class="row">
+            <div class="field">
+              <label>Schedule Interval</label>
+              <select id="bkInterval">
+                <option value="0" ${Number(sched.interval_hours || 0) === 0 ? "selected" : ""}>Off (Manual / Anti-Nuke Daily)</option>
+                <option value="6" ${Number(sched.interval_hours) === 6 ? "selected" : ""}>Every 6 hours</option>
+                <option value="12" ${Number(sched.interval_hours) === 12 ? "selected" : ""}>Every 12 hours</option>
+                <option value="24" ${Number(sched.interval_hours) === 24 ? "selected" : ""}>Every 24 hours (Daily)</option>
+                <option value="72" ${Number(sched.interval_hours) === 72 ? "selected" : ""}>Every 3 days</option>
+                <option value="168" ${Number(sched.interval_hours) === 168 ? "selected" : ""}>Every 7 days (Weekly)</option>
+              </select>
+            </div>
+            <div class="field"><label>Delivery Log Channel (Optional)</label><select id="bkChannel">${channelOptions(sched.channel_id, g.text_channels)}</select></div>
+          </div>
+          <div style="margin-top:14px;"><button id="saveBkSchedBtn" class="btn primary" type="button">Save Schedule</button></div>
+        </div>
+
+        <div class="surface-card">
+          <h3>Saved Backup Slots</h3>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            ${slots.length ? slots.map(s => {
+              const dt = s.created_at ? new Date(Number(s.created_at) * 1000).toLocaleString() : "";
+              return `<div class="toggle-row" style="gap:10px;flex-wrap:wrap;">
+                <div style="min-width:210px;">
+                  <strong>${escapeHtml(s.name || "Server Backup")}</strong> <span class="pill mod">${escapeHtml(s.backup_id)}</span> <span class="pill alias">${escapeHtml(s.kind || "manual")}</span>
+                  <div class="muted" style="font-size:12px;">${Number(s.roles_count || 0)} roles &bull; ${Number(s.channels_count || 0)} channels/cats &bull; ${escapeHtml(dt)}</div>
+                </div>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn sm copy-bk-btn" data-bid="${escapeHtml(s.backup_id)}" type="button">Copy Code</button>
+                  <button class="btn sm danger del-bk-btn" data-bid="${escapeHtml(s.backup_id)}" type="button">Delete</button>
+                </div>
+              </div>`;
+            }).join("") : `<div class="muted">No saved backups yet. Create your first slot above!</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("createBkBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/backups`, { method: "POST", body: JSON.stringify({ action: "create", name: document.getElementById("bkNameInp").value }) });
+          showToast("Created new server backup slot.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("saveBkSchedBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/backups`, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "schedule",
+              interval_hours: Number(document.getElementById("bkInterval").value),
+              channel_id: document.getElementById("bkChannel").value || null
+            })
+          });
+          showToast("Updated auto-backup schedule.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll(".copy-bk-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const code = btn.dataset.bid || "";
+          try { await navigator.clipboard.writeText(code); showToast(`Copied Backup Code: ${code}`); }
+          catch { showToast(`Backup Code: ${code}`); }
+        };
+      });
+      srvTabContent.querySelectorAll(".del-bk-btn").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/backups`, { method: "POST", body: JSON.stringify({ action: "delete", backup_id: btn.dataset.bid }) });
+            showToast("Deleted backup slot.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderQuarantine(g) {
+      const q = g.quarantine || {};
+      if (!q.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Quarantine Isolation</h2><div class="notice">Requires <strong>Quarantine</strong> Access Hub authorization + <strong>Manage Roles</strong>.</div></div>`;
+        return;
+      }
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Quarantine Isolation</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <div class="field"><label>Appeal Channel</label><select id="qAppeal">${channelOptions(q.appeal_channel_id, g.text_channels)}</select></div>
+            <button id="saveQBtn" class="btn primary" type="button">Save Appeal Channel</button>
+          </div>
+          <div class="card-grid">
+            ${(q.members || []).length ? q.members.map(m => `
+              <div class="subcard">
+                <strong>${escapeHtml(m.name)} (${escapeHtml(m.user_id)})</strong>
+                <span class="muted">Reason: ${escapeHtml(m.reason)}</span>
+                <span class="muted">Saved Roles: ${Number(m.role_count)}</span>
+                <button class="btn primary rel-q-btn" data-uid="${escapeHtml(m.user_id)}" type="button">Release &amp; Restore Roles</button>
+              </div>
+            `).join("") : `<div class="muted">No members are currently quarantined.</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("saveQBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/quarantine/config`, { method: "POST", body: JSON.stringify({ appeal_channel_id: document.getElementById("qAppeal").value || null }) });
+          showToast("Saved appeal channel.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll(".rel-q-btn").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/quarantine/release`, { method: "POST", body: JSON.stringify({ user_id: btn.dataset.uid }) });
+            showToast(res.message || "Released member.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderAutoResponder(g) {
+      const ar = g.autoresponder || {};
+      if (!ar.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>AutoResponder Studio</h2><div class="notice">Requires <strong>AutoResponder</strong> Access Hub authorization + <strong>Manage Server</strong>.</div></div>`;
+        return;
+      }
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>AutoResponder Studio</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <label class="toggle-row" style="flex:1;">
+              <span style="font-weight:650;">AutoResponder Enabled</span>
+              <span class="switch"><input id="arEnabled" type="checkbox" ${ar.enabled ? "checked" : ""} /><span class="slider"></span></span>
+            </label>
+            <button id="arToggleSaveBtn" class="btn primary" type="button">Save Status</button>
+          </div>
+          <div class="subcard" style="margin-bottom:14px;">
+            <strong>Add / Update Trigger</strong>
+            <div class="row">
+              <div class="field"><label>Trigger</label><input id="arTrig" placeholder="e.g. server ip" /></div>
+              <div class="field"><label>Match Mode</label><select id="arMode"><option value="contains">contains</option><option value="exact">exact</option><option value="startswith">startswith</option></select></div>
+              <div class="field"><label>Style</label><select id="arStyle"><option value="text">text</option><option value="embed">embed</option></select></div>
+            </div>
+            <div class="field"><label>Reply Message</label><textarea id="arReply" rows="2" placeholder="Welcome {user}!"></textarea></div>
+            <div><button id="arAddBtn" class="btn primary" type="button">Save Rule</button></div>
+          </div>
+          <div class="card-grid">
+            ${(ar.rules || []).length ? ar.rules.map(r => `
+              <div class="subcard">
+                <div style="display:flex;justify-content:space-between;align-items:center;">
+                  <strong>${escapeHtml(r.trigger)}</strong>
+                  <span class="pill mod">${escapeHtml(r.match_type)} / ${escapeHtml(r.style)}</span>
+                </div>
+                <div class="muted">${escapeHtml(r.response)}</div>
+                <button class="btn danger del-ar-btn" data-trig="${escapeHtml(r.trigger)}" type="button">Delete</button>
+              </div>
+            `).join("") : `<div class="muted">No autoresponder rules configured.</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("arToggleSaveBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "toggle", enabled: document.getElementById("arEnabled").checked }) });
+          showToast("Updated AutoResponder status.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("arAddBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/autoresponder`, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "upsert",
+              trigger: document.getElementById("arTrig").value.trim(),
+              response: document.getElementById("arReply").value.trim(),
+              match_type: document.getElementById("arMode").value,
+              style: document.getElementById("arStyle").value
+            })
+          });
+          showToast("Saved AutoResponder rule.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll(".del-ar-btn").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "delete", trigger: btn.dataset.trig }) });
+            showToast("Deleted rule.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderTickets(g) {
+      const t = g.tickets || {};
+      if (!t.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Tickets Desk</h2><div class="notice">Requires <strong>Tickets</strong> Access Hub authorization + <strong>Manage Channels</strong>.</div></div>`;
+        return;
+      }
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Tickets Desk</h2>
+          <div class="row">
+            <div class="field"><label>Active Category</label><select id="tCat">${categoryOptions(t.category_id, g.categories)}</select></div>
+            <div class="field"><label>Closed Category</label><select id="tClosedCat">${categoryOptions(t.closed_category_id, g.categories)}</select></div>
+            <div class="field"><label>Transcript Channel</label><select id="tTrans">${channelOptions(t.transcript_channel_id, g.text_channels)}</select></div>
+            <div class="field" style="max-width:140px;"><label>Max Open / User</label><input id="tMax" type="number" min="1" max="10" value="${Number(t.max_open_per_user || 3)}" /></div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <label class="toggle-row" style="flex:1;"><span>Ask Reason Modal</span><span class="switch"><input id="tReason" type="checkbox" ${t.ask_reason ? "checked" : ""} /><span class="slider"></span></span></label>
+            <label class="toggle-row" style="flex:1;"><span>DM HTML Transcripts</span><span class="switch"><input id="tDm" type="checkbox" ${t.dm_transcript ? "checked" : ""} /><span class="slider"></span></span></label>
+          </div>
+          <div style="margin-top:14px;"><button id="saveTicketBtn" class="btn primary" type="button">Save Ticket Config</button></div>
+          <div class="card-grid" style="margin-top:14px;">
+            ${(t.active_tickets || []).length ? t.active_tickets.map(tk => `
+              <div class="subcard">
+                <strong>Ticket #${String(tk.number).padStart(4, "0")} &mdash; ${escapeHtml(tk.status)}</strong>
+                <span class="muted">Topic: ${escapeHtml(tk.topic)}</span>
+                <span class="muted">Opener ID: ${escapeHtml(tk.opener_id)}</span>
+              </div>
+            `).join("") : `<div class="muted">No active tracked tickets right now.</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("saveTicketBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/tickets`, {
+            method: "POST",
+            body: JSON.stringify({
+              category_id: document.getElementById("tCat").value || null,
+              closed_category_id: document.getElementById("tClosedCat").value || null,
+              transcript_channel_id: document.getElementById("tTrans").value || null,
+              max_open_per_user: Number(document.getElementById("tMax").value),
+              ask_reason: document.getElementById("tReason").checked,
+              dm_transcript: document.getElementById("tDm").checked
+            })
+          });
+          showToast("Saved Ticket Desk settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+    }
+
+    function renderSelfRoles(g) {
+      const sr = g.selfroles || {};
+      if (!sr.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Self Roles Dashboard</h2><div class="notice">Requires <strong>Self Roles</strong> Access Hub authorization + <strong>Manage Roles</strong>.</div></div>`;
+        return;
+      }
+      const panels = Object.assign({}, sr.panels || {});
+      if (!Object.keys(panels).length) {
+        panels["roles"] = {
+          panel_id: "roles",
+          title: "Reaction Roles",
+          description: "React below to get your roles. React again to remove.",
+          mode: "multi",
+          channel_id: null,
+          message_id: null,
+          items: []
+        };
+      }
+      if (!panels[state.selfRolePanelId]) state.selfRolePanelId = Object.keys(panels)[0];
+      const cur = panels[state.selfRolePanelId];
+      const rolesOpts = (sr.roles || []).map(r => `<option value="${escapeHtml(r.id)}">@${escapeHtml(r.name)}</option>`).join("");
+      const panelOpts = Object.keys(panels).map(pid => `<option value="${escapeHtml(pid)}" ${pid === cur.panel_id ? "selected" : ""}>${escapeHtml(pid)}</option>`).join("");
+
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Self Roles Dashboard</h2>
+          <div class="subcard" style="margin-bottom:14px;">
+            <div class="row">
+              <div class="field" style="max-width:170px;"><label>Switch Panel</label><select id="srSwitch">${panelOpts}</select></div>
+              <div class="field" style="max-width:170px;"><label>Panel ID (new/edit)</label><input id="srPanelId" maxlength="24" value="${escapeHtml(cur.panel_id)}" /></div>
+              <div class="field"><label>Board Heading</label><input id="srTitle" maxlength="80" value="${escapeHtml(cur.title || "")}" /></div>
+              <div class="field" style="max-width:165px;">
+                <label>Selection Mode</label>
+                <select id="srMode">
+                  <option value="multi" ${cur.mode === "multi" ? "selected" : ""}>Multi-Select</option>
+                  <option value="single" ${cur.mode === "single" ? "selected" : ""}>Single Choice</option>
+                </select>
+              </div>
+            </div>
+            <div class="row" style="margin-top:8px;">
+              <div class="field"><label>Description</label><input id="srDesc" maxlength="400" value="${escapeHtml(cur.description || "")}" /></div>
+              <div class="field" style="max-width:220px;"><label>Target Channel</label><select id="srChannel">${channelOptions(cur.channel_id, g.text_channels)}</select></div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <button id="srSaveMetaBtn" class="btn" type="button">Save Board Settings</button>
+              <button id="srPublishBtn" class="btn primary" type="button">Publish / Refresh in Discord</button>
+              <button id="srDeletePanelBtn" class="btn danger" type="button">Delete Panel</button>
+            </div>
+            <div class="muted" style="margin-top:4px;">Live Message ID: ${cur.message_id ? escapeHtml(cur.message_id) : "Not published yet"}</div>
+          </div>
+
+          <div class="subcard" style="margin-bottom:14px;">
+            <strong>Add Role Reaction Slot</strong>
+            <div class="row">
+              <div class="field"><label>Server Role</label><select id="srRoleSelect">${rolesOpts || `<option value="">No assignable roles found</option>`}</select></div>
+              <div class="field" style="max-width:170px;"><label>Reaction Emoji</label><input id="srEmojiInput" placeholder="e.g. 🎉 or <:name:id>" /></div>
+              <div class="field"><label>Card Label (Optional)</label><input id="srLabelInput" maxlength="60" placeholder="Giveaway Alerts" /></div>
+              <button id="srAddItemBtn" class="btn primary" type="button">Add Role</button>
+            </div>
+            <div class="chip-wrap">
+              ${["🎉", "🔔", "📣", "🎮", "🎨", "✨", "🛡️", "💬"].map(emj => `<button type="button" class="btn sm sr-quick-emj" data-emj="${emj}">${emj}</button>`).join("")}
+            </div>
+          </div>
+
+          <div class="card-grid">
+            ${(cur.items || []).length ? cur.items.map(it => `
+              <div class="subcard">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>${escapeHtml(it.emoji)} &nbsp; ${escapeHtml(it.label || it.role_name || ("Role " + it.role_id))}</strong>
+                  <span class="pill mod">@${escapeHtml(it.role_name || it.role_id)}</span>
+                </div>
+                <button class="btn danger sr-rem-item" data-rid="${escapeHtml(it.role_id)}" type="button">Remove</button>
+              </div>
+            `).join("") : `<div class="muted">No reaction roles added to this board yet. Pick a role and emoji above!</div>`}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("srSwitch").onchange = (e) => { state.selfRolePanelId = e.target.value; renderSelfRoles(g); };
+      srvTabContent.querySelectorAll(".sr-quick-emj").forEach(btn => { btn.onclick = () => { document.getElementById("srEmojiInput").value = btn.dataset.emj; }; });
+      document.getElementById("srSaveMetaBtn").onclick = async () => {
+        const pid = document.getElementById("srPanelId").value.trim() || "roles";
+        try {
+          const res = await api(`/api/guild/${g.id}/selfroles`, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "upsert_panel",
+              panel_id: pid,
+              title: document.getElementById("srTitle").value,
+              description: document.getElementById("srDesc").value,
+              mode: document.getElementById("srMode").value,
+              channel_id: document.getElementById("srChannel").value || null
+            })
+          });
+          state.selfRolePanelId = res.panel_id || pid;
+          showToast("Saved Self-Roles board settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("srAddItemBtn").onclick = async () => {
+        const roleId = document.getElementById("srRoleSelect").value;
+        if (!roleId) { showToast("Select a server role first."); return; }
+        try {
+          await api(`/api/guild/${g.id}/selfroles`, {
+            method: "POST",
+            body: JSON.stringify({
+              action: "add_item",
+              panel_id: state.selfRolePanelId,
+              role_id: roleId,
+              emoji: document.getElementById("srEmojiInput").value.trim(),
+              label: document.getElementById("srLabelInput").value.trim()
+            })
+          });
+          showToast("Added reaction role slot.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("srPublishBtn").onclick = async () => {
+        const cid = document.getElementById("srChannel").value || cur.channel_id;
+        if (!cid) { showToast("Pick a Target Channel first."); return; }
+        try {
+          const res = await api(`/api/guild/${g.id}/selfroles`, {
+            method: "POST",
+            body: JSON.stringify({ action: "publish", panel_id: state.selfRolePanelId, channel_id: cid })
+          });
+          showToast(res.message || "Published Self-Roles board in Discord!");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("srDeletePanelBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/selfroles`, { method: "POST", body: JSON.stringify({ action: "delete_panel", panel_id: state.selfRolePanelId }) });
+          state.selfRolePanelId = "roles";
+          showToast("Deleted Self-Roles panel.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll(".sr-rem-item").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/selfroles`, { method: "POST", body: JSON.stringify({ action: "remove_item", panel_id: state.selfRolePanelId, role_id: btn.dataset.rid }) });
+            showToast("Removed role from board.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderLevels(g) {
+      const lv = g.levels || {};
+      if (!lv.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Levels &amp; XP</h2><div class="notice">Requires <strong>Levels</strong> Access Hub authorization + <strong>Manage Server</strong>.</div></div>`;
+        return;
+      }
+      const rewards = lv.role_rewards || [];
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Levels &amp; XP Dashboard</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <label class="toggle-row" style="flex:1;"><span>XP Tracking Enabled</span><span class="switch"><input id="lvEnabled" type="checkbox" ${lv.enabled ? "checked" : ""} /><span class="slider"></span></span></label>
+            <label class="toggle-row" style="flex:1;"><span>Announce Level-Ups</span><span class="switch"><input id="lvAnnounce" type="checkbox" ${lv.announce_level_up ? "checked" : ""} /><span class="slider"></span></span></label>
+          </div>
+          <div class="row">
+            <div class="field"><label>Level-Up Channel (blank = current chat)</label><select id="lvChan">${channelOptions(lv.announce_channel_id, g.text_channels)}</select></div>
+            <button id="saveLvBtn" class="btn primary" type="button">Save XP Settings</button>
+          </div>
+          <hr style="border-color:rgba(255,255,255,0.08);margin:20px 0;" />
+          <div class="row">
+            <div class="field" style="max-width:140px;"><label>Target Level</label><input id="lvRewardLvl" type="number" min="1" max="200" value="5" /></div>
+            <div class="field"><label>Role Reward</label><select id="lvRewardRole">${roleOptions("", lv.roles || [], "Select role")}</select></div>
+            <button id="addLvRewBtn" class="btn primary" type="button">Bind Level Reward</button>
+          </div>
+          <div class="card-grid" style="margin-top:14px;">
+            ${rewards.length ? rewards.map(r => `
+              <div class="subcard">
+                <strong>Level ${Number(r.level)} &rarr; @${escapeHtml(r.role_name)}</strong>
+                <button class="btn danger del-lv-rew" data-lvl="${Number(r.level)}" type="button">Remove Reward</button>
+              </div>
+            `).join("") : `<div class="muted">No level role rewards configured yet.</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("saveLvBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/levels`, {
+            method: "POST",
+            body: JSON.stringify({
+              enabled: document.getElementById("lvEnabled").checked,
+              announce_level_up: document.getElementById("lvAnnounce").checked,
+              announce_channel_id: document.getElementById("lvChan").value || null
+            })
+          });
+          showToast("Saved Levels & XP settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("addLvRewBtn").onclick = async () => {
+        const rid = document.getElementById("lvRewardRole").value;
+        if (!rid) { showToast("Select a role first."); return; }
+        try {
+          await api(`/api/guild/${g.id}/levels`, {
+            method: "POST",
+            body: JSON.stringify({ add_reward: { level: Number(document.getElementById("lvRewardLvl").value), role_id: rid } })
+          });
+          showToast("Bound level role reward.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      srvTabContent.querySelectorAll(".del-lv-rew").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/levels`, { method: "POST", body: JSON.stringify({ remove_level: Number(btn.dataset.lvl) }) });
+            showToast("Removed level reward.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderWelcomer(g) {
+      const w = g.welcomer || {};
+      if (!w.allowed) {
+        srvTabContent.innerHTML = `<div class="surface-card"><h2>Welcomer &amp; Auto-Role</h2><div class="notice">Requires <strong>Welcomer</strong> Access Hub authorization + <strong>Manage Server</strong>.</div></div>`;
+        return;
+      }
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <h2>Welcomer &amp; Auto-Role</h2>
+          <div class="row" style="margin-bottom:14px;">
+            <label class="toggle-row" style="flex:1;"><span>Welcome Messages</span><span class="switch"><input id="wlEnabled" type="checkbox" ${w.welcome_enabled ? "checked" : ""} /><span class="slider"></span></span></label>
+            <label class="toggle-row" style="flex:1;"><span>Goodbye Notices</span><span class="switch"><input id="wlGoodEnabled" type="checkbox" ${w.goodbye_enabled ? "checked" : ""} /><span class="slider"></span></span></label>
+          </div>
+          <div class="row">
+            <div class="field"><label>Welcome Channel</label><select id="wlChan">${channelOptions(w.welcome_channel_id, g.text_channels)}</select></div>
+            <div class="field"><label>Goodbye Channel</label><select id="wlGoodChan">${channelOptions(w.goodbye_channel_id, g.text_channels)}</select></div>
+            <div class="field" style="max-width:150px;">
+              <label>Style</label>
+              <select id="wlStyle">
+                <option value="embed" ${w.welcome_style === "embed" ? "selected" : ""}>Embed Card</option>
+                <option value="text" ${w.welcome_style === "text" ? "selected" : ""}>Plain Text</option>
+              </select>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <div class="field"><label>Welcome Heading</label><input id="wlTitle" maxlength="100" value="${escapeHtml(w.welcome_title || "")}" /></div>
+            <div class="field"><label>Join Auto-Role</label><select id="wlAutoRole">${roleOptions(w.autorole_id, w.roles || [], "Disabled")}</select></div>
+          </div>
+          <div class="field" style="margin-top:10px;"><label>Welcome Message (<code>{user}</code>, <code>{username}</code>, <code>{server}</code>, <code>{member_count}</code>)</label><textarea id="wlMsg" rows="2">${escapeHtml(w.welcome_message || "")}</textarea></div>
+          <div class="field" style="margin-top:10px;"><label>Goodbye Message</label><textarea id="wlGoodMsg" rows="2">${escapeHtml(w.goodbye_message || "")}</textarea></div>
+          <div style="margin-top:16px;"><button id="saveWlBtn" class="btn primary" type="button">Save Welcomer Settings</button></div>
+        </div>
+      `;
+      document.getElementById("saveWlBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/welcomer`, {
+            method: "POST",
+            body: JSON.stringify({
+              welcome_enabled: document.getElementById("wlEnabled").checked,
+              welcome_channel_id: document.getElementById("wlChan").value || null,
+              welcome_style: document.getElementById("wlStyle").value,
+              welcome_title: document.getElementById("wlTitle").value,
+              welcome_message: document.getElementById("wlMsg").value,
+              goodbye_enabled: document.getElementById("wlGoodEnabled").checked,
+              goodbye_channel_id: document.getElementById("wlGoodChan").value || null,
+              goodbye_message: document.getElementById("wlGoodMsg").value,
+              autorole_id: document.getElementById("wlAutoRole").value || null
+            })
+          });
+          showToast("Saved Welcomer & Auto-Role settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+    }
+
+    async function bootDashboard(manualRetry = false) {
+      state.connectError = "";
+      if (manualRetry) {
+        renderDashboardAuth();
+        renderServerStage();
+      }
+      try {
+        const statusData = await api("/api/status");
+        state.status = statusData;
+        state.csrf = statusData.csrf_token || "";
+        if (!statusData.user && state.token) {
+          sessionStorage.removeItem(TOKEN_KEY);
+          sessionStorage.removeItem(SELECTED_GUILD_KEY);
+          state.token = "";
+          state.guildId = "";
+        }
+        renderDashboardAuth();
+        if (statusData.user && state.guildId) {
+          const valid = (statusData.guilds || []).find(g => String(g.id) === String(state.guildId));
+          if (valid) {
+            await loadGuild();
+            return;
+          }
+          state.guildId = "";
+          sessionStorage.removeItem(SELECTED_GUILD_KEY);
+        }
+        renderServerStage();
+      } catch (err) {
+        state.status = null;
+        state.connectError = err.message || "Connection failed";
+        renderDashboardAuth();
+        renderServerStage();
+      }
+    }
+
+    function buildCommandText(item, idx) {
+      const lead = state.mode === "slash" ? "/" : (state.prefix || "v.");
+      const base = `${lead}${item.cmd}`;
+      if (!item.args.length) return base;
+      const entered = state.argValues[idx] || {};
+      const parts = [];
+      let hasCustom = false;
+      for (const a of item.args) {
+        if ((entered[a.name] || "").trim()) hasCustom = true;
+      }
+      for (const a of item.args) {
+        const val = (entered[a.name] || "").trim();
+        if (hasCustom) {
+          if (val) parts.push(state.mode === "slash" ? `${a.name}:${val}` : val);
+        } else {
+          parts.push(a.optional ? `[${a.name}]` : `<${a.name}>`);
+        }
+      }
+      return parts.length ? `${base} ${parts.join(" ")}` : base;
+    }
+
+    function getCategories() {
+      const counts = { All: COMMANDS.length };
+      for (const item of COMMANDS) {
+        counts[item.mod] = (counts[item.mod] || 0) + 1;
+      }
+      return Object.entries(counts);
+    }
+
+    function renderCategories() {
+      catBar.innerHTML = getCategories()
+        .map(([name, count]) => {
+          const active = state.category === name ? "active" : "";
+          return `<button class="cat-btn ${active}" data-cat="${escapeHtml(name)}" type="button">${escapeHtml(name)} <span class="cat-count">${count}</span></button>`;
+        })
+        .join("");
+    }
+
+    function renderCommands() {
+      const q = state.query.trim().toLowerCase();
+      const filtered = COMMANDS.map((c, idx) => ({ c, idx })).filter(({ c }) => {
+        if (state.category !== "All" && c.mod !== state.category) return false;
+        if (state.access !== "all" && c.access !== state.access) return false;
+        if (!q) return true;
+        const hay = `${c.mod} ${c.cmd} ${c.aliases.join(" ")} ${c.desc} ${c.accessLabel}`.toLowerCase();
+        return hay.includes(q);
+      });
+
+      countSummary.textContent = `Showing ${filtered.length} of ${COMMANDS.length} commands`;
+
+      if (!filtered.length) {
+        cmdGrid.innerHTML = `<div class="empty-state">No commands matched "<strong>${escapeHtml(state.query)}</strong>". Try clearing filters or searching another keyword.</div>`;
+        return;
+      }
+
+      cmdGrid.innerHTML = filtered.map(({ c, idx }) => {
+        const preview = buildCommandText(c, idx);
+        const accessCls = c.access === "owner" ? "owner" : (c.access === "staff" ? "staff" : "everyone");
+        const aliasPills = c.aliases.slice(0, 3).map(a => `<span class="pill alias">${escapeHtml(a)}</span>`).join("");
+        const builderOpen = state.openBuilders.has(idx);
+        const builderHtml = c.args.length ? `
+          <div class="builder">
+            <button class="builder-toggle" data-toggle="${idx}" type="button">${builderOpen ? "▾ Hide Argument Builder" : "▸ Customize Arguments"}</button>
+            <div class="builder-fields ${builderOpen ? "open" : ""}" id="builder-${idx}">
+              ${c.args.map(a => {
+                const curVal = (state.argValues[idx] && state.argValues[idx][a.name]) || "";
+                return `
+                  <div class="arg-row">
+                    <span class="arg-name">${escapeHtml(a.name)}${a.optional ? " (opt)" : "*"}</span>
+                    <input class="arg-input" type="text" data-idx="${idx}" data-arg="${escapeHtml(a.name)}" placeholder="${escapeHtml(a.placeholder)}" value="${escapeHtml(curVal)}" />
+                  </div>
+                `;
+              }).join("")}
+            </div>
+          </div>
+        ` : "";
+
+        return `
+          <article class="cmd-card">
+            <div class="cmd-head">
+              <div class="cmd-meta">
+                <span class="pill mod">${escapeHtml(c.mod)}</span>
+                <span class="pill ${accessCls}">${escapeHtml(c.accessLabel)}</span>
+                ${aliasPills}
+              </div>
+            </div>
+            <p class="cmd-desc">${escapeHtml(c.desc)}</p>
+            <div class="cmd-code-row">
+              <code class="cmd-preview" id="preview-${idx}">${escapeHtml(preview)}</code>
+              <button class="copy-mini" data-copy="${idx}" type="button">Copy</button>
+            </div>
+            ${builderHtml}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function syncModeButtons() {
+      modeSlash.classList.toggle("active", state.mode === "slash");
+      modePrefix.classList.toggle("active", state.mode === "prefix");
+    }
+
+    searchInput.addEventListener("input", () => {
+      state.query = searchInput.value;
+      renderCommands();
+    });
+    prefixInput.addEventListener("input", () => {
+      state.prefix = prefixInput.value || "v.";
+      localStorage.setItem("vedica_prefix", state.prefix);
+      renderCommands();
+    });
+    modeSlash.addEventListener("click", () => {
+      state.mode = "slash";
+      localStorage.setItem("vedica_cmd_mode", state.mode);
+      syncModeButtons();
+      renderCommands();
+    });
+    modePrefix.addEventListener("click", () => {
+      state.mode = "prefix";
+      localStorage.setItem("vedica_cmd_mode", state.mode);
+      syncModeButtons();
+      renderCommands();
+    });
+    document.querySelectorAll("[data-access]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-access]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.access = btn.dataset.access;
+        renderCommands();
+      });
+    });
+    catBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderCommands();
+    });
+    cmdGrid.addEventListener("click", async (e) => {
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const idx = Number(toggleBtn.dataset.toggle);
+        if (state.openBuilders.has(idx)) state.openBuilders.delete(idx);
+        else state.openBuilders.add(idx);
+        renderCommands();
+        return;
+      }
+      const copyBtn = e.target.closest("[data-copy]");
+      if (copyBtn) {
+        const idx = Number(copyBtn.dataset.copy);
+        const text = buildCommandText(COMMANDS[idx], idx);
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(`Copied: ${text}`);
+        } catch {
+          showToast(`Copy manually: ${text}`);
+        }
+      }
+    });
+    cmdGrid.addEventListener("input", (e) => {
+      const inp = e.target.closest("[data-idx]");
+      if (!inp) return;
+      const idx = Number(inp.dataset.idx);
+      const arg = inp.dataset.arg;
+      if (!state.argValues[idx]) state.argValues[idx] = {};
+      state.argValues[idx][arg] = inp.value;
+      const previewEl = document.getElementById(`preview-${idx}`);
+      if (previewEl) previewEl.textContent = buildCommandText(COMMANDS[idx], idx);
+    });
+    document.addEventListener("keydown", (e) => {
+      const tag = (document.activeElement && document.activeElement.tagName) || "";
+      if (e.key === "/" && state.view === "commands" && !["INPUT", "TEXTAREA", "SELECT"].includes(tag)) {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    setMainView("servers");
+    renderDashboardAuth();
+    renderServerStage();
+    syncModeButtons();
+    renderCategories();
+    renderCommands();
+    bootDashboard(false);
+  </script>
+</body>
+</html>
