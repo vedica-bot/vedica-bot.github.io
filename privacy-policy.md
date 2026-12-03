@@ -37,10 +37,10 @@ Vedica also maintains a global `app_emojis.json` file containing only the Bot's 
 
 ## 3. Transient Processing, HTML Transcripts & Web Dashboard OAuth2
 
-- **Live Message Content:** Message text and timestamps are inspected **temporarily in memory** to process prefix commands, enforce AutoMod rules, apply XP cooldowns, match AutoResponder triggers, detect AFK mentions, and enforce rate limits. Ordinary chat history is **not** stored in an external database.
+- **Live Message Content:** Message text and timestamps are inspected **temporarily in memory** to process prefix commands, enforce AutoMod rules, apply XP cooldowns, match AutoResponder triggers, detect AFK mentions, and enforce rate limits. Ordinary chat history is **not** stored in an external database or used to train AI/ML models.
 - **Ticket HTML Transcripts (`/ticket close` & `/ticket transcript`):** When a ticket is closed or a transcript is requested, Vedica temporarily fetches up to the most recent `500` messages in that ticket channel in memory to generate a self-contained `.html` archive file and uploads it directly inside that server's configured transcript archive channel (and DMs the ticket opener only if DM transcripts are enabled by that server). Vedica does not retain copies of ticket message contents on disk after generating and sending the file.
 - **Moderation & Security Log Channels:** Moderation actions, Quarantine events, Anti-Nuke interventions, and snippets of AutoMod-flagged messages (up to 500 characters) are posted inside the Discord log channels configured by your server's administrators.
-- **Web Dashboard OAuth2 (`DASHBOARD_ENABLED=true`):** When signed in via Discord OAuth2 (`identify` + `guilds`), Vedica checks your Discord user ID, username, and manageable guilds in memory using an HMAC-signed `vedica_sid` session cookie and `X-Vedica-CSRF` protection, expiring automatically after timeout or logout.
+- **Web Dashboard OAuth2 (`DASHBOARD_ENABLED=true`):** When signed in via Discord OAuth2 (`identify` + `guilds`), Vedica checks your Discord user ID, username, and manageable guilds using a short-lived HMAC-signed session (`vedica_sid` cookie or browser `sessionStorage` Bearer token) and `X-Vedica-CSRF` protection, expiring automatically after timeout or logout.
 
 ---
 

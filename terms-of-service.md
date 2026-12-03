@@ -33,7 +33,7 @@ Server Owners and delegated staff (`Extra Owners`, `Trusted Admins`, support age
 
 ## 3. Custom Emojis & Intellectual Property
 
-- Vedica's codebase, custom Aurora Crystal icon assets (`assets/emojis/`), HTML transcript templates, and branding belong to the Bot owner/operator.
+- Vedica's codebase, custom emblem and icon assets (`assets/emojis/`), HTML transcript templates, and branding belong to the Bot owner/operator.
 - You may not falsely impersonate Vedica or redistribute its proprietary assets as your own.
 
 ---

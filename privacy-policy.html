@@ -170,9 +170,9 @@
       </ul>
 
       <h2>3. Transient Processing, HTML Transcripts &amp; Web Dashboard OAuth2</h2>
-      <p>Message content and timestamps are inspected <strong>temporarily in memory</strong> to process prefix commands, run AutoMod filters, match AutoResponder triggers, apply XP cooldowns, detect AFK pings, and enforce rate limits. Ordinary chat messages are not stored in a database.</p>
+      <p>Message content and timestamps are inspected <strong>temporarily in memory</strong> to process prefix commands, run AutoMod filters, match AutoResponder triggers, apply XP cooldowns, detect AFK pings, and enforce rate limits. Ordinary chat messages are not stored in a database or used to train AI/ML models.</p>
       <p>When closing or exporting a ticket, Vedica reads up to the most recent <code>500</code> messages in that ticket channel in memory to generate a self-contained HTML transcript file uploaded directly into that server's configured archive channel (and DMed to the ticket opener only when enabled by server staff). No copy of ticket messages stays on disk after delivery.</p>
-      <p>If your bot host enables the optional live <strong>Web Dashboard</strong>, signing in via Discord OAuth2 uses <code>identify</code> and <code>guilds</code> scopes to verify your Discord user ID, username, and manageable server permissions, storing a short-lived HMAC-signed session cookie (<code>vedica_sid</code>) and CSRF token in memory while your session is active.</p>
+      <p>If your bot host enables the optional live <strong>Web Dashboard</strong>, signing in via Discord OAuth2 uses <code>identify</code> and <code>guilds</code> scopes to verify your Discord user ID, username, and manageable server permissions, storing a short-lived HMAC-signed session (via <code>vedica_sid</code> cookie or browser <code>sessionStorage</code> Bearer token) and CSRF token until timeout or logout.</p>
 
       <h2>4. Data Sharing &amp; Third Parties</h2>
       <p>We <strong>never</strong> sell, rent, trade, or share server or user data with third-party advertisers, analytics brokers, or unrelated services. Discord interactions operate through Discord's official API under <a href="https://discord.com/privacy" target="_blank" rel="noopener noreferrer">Discord's Privacy Policy</a>.</p>

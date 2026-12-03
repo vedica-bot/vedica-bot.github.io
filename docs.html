@@ -1161,7 +1161,7 @@
           <h2>3. Transient Processing, Transcripts &amp; Web Dashboard OAuth2</h2>
           <p>Message content and timestamps are inspected <strong>temporarily in memory</strong> to process prefix commands, run AutoMod filters, match AutoResponder triggers, track chat XP cooldowns, detect AFK pings, and apply rate limits. Ordinary chat messages are never saved to a database.</p>
           <p>When closing or exporting a ticket, Vedica reads up to the most recent <code>500</code> messages in that ticket channel in memory to generate a self-contained HTML transcript uploaded directly to that server's configured archive channel (and optionally DMed to the ticket opener). No copy of ticket messages stays on disk after delivery.</p>
-          <p>When signed in to an enabled live Web Dashboard via Discord OAuth2 (<code>identify</code> + <code>guilds</code>), Vedica stores an HMAC-signed <code>vedica_sid</code> session cookie and in-memory CSRF token temporarily until timeout or logout.</p>
+          <p>When signed in to an enabled live Web Dashboard via Discord OAuth2 (<code>identify</code> + <code>guilds</code>), Vedica uses a short-lived HMAC-signed <code>vedica_sid</code> cookie or browser <code>sessionStorage</code> Bearer token and in-memory CSRF verification until timeout or logout. Discord message content is never archived as chat history or used to train AI/ML models.</p>
         </div>
 
         <div class="doc-card">
@@ -1195,7 +1195,7 @@
 
         <div class="doc-card">
           <h2>3. Intellectual Property, Warranty &amp; Liability</h2>
-          <p><strong>Intellectual Property:</strong> Vedica's source code, Aurora Crystal icon assets, transcript layouts, and branding belong to the Bot owner/operator.</p>
+          <p><strong>Intellectual Property:</strong> Vedica's source code, custom emblem and icon assets, transcript layouts, and branding belong to the Bot owner/operator.</p>
           <p><strong>"As Is" Availability:</strong> Vedica is provided <strong>"as is"</strong> and <strong>"as available"</strong> without warranties of uninterrupted uptime or fitness for a particular purpose. Features may evolve or be discontinued at any time.</p>
           <p><strong>Limitation of Liability &amp; Termination:</strong> To the fullest extent permitted by law, the developer is not liable for damages, service interruptions, giveaway disputes, or actions resulting from server administrator configurations. We reserve the right to restrict abusive users or servers from accessing Vedica without prior notice.</p>
           <p><strong>Contact:</strong> Reach the developer on Discord at <strong>@soxhmmm</strong>. Continued use after policy updates constitutes acceptance of revised Terms.</p>
