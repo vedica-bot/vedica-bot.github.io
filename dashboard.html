@@ -1014,12 +1014,29 @@
 
       // Giveaway
       { mod: "Giveaway", cmd: "giveaway", aliases: ["gw", "g"], access: "everyone", accessLabel: "Everyone", desc: "List currently running giveaways in this server.", args: [] },
-      { mod: "Giveaway", cmd: "giveaway start", aliases: ["gw s"], access: "staff", accessLabel: "Manage Server", desc: "Launch a timed giveaway with Join & Participants buttons, optional host override, and custom note.", args: [
+      { mod: "Giveaway", cmd: "giveaway start", aliases: ["gw s"], access: "staff", accessLabel: "Manage Server", desc: "Launch a timed giveaway with Join & Participants buttons, optional host override, bonus role, and custom note.", args: [
         { name: "duration", placeholder: "10m" },
         { name: "winners", placeholder: "1" },
         { name: "prize", placeholder: "Discord Nitro" },
         { name: "host", placeholder: "@User", optional: true },
         { name: "custom_message", placeholder: "Good luck everyone!", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway drop", aliases: ["gw d", "gw claim"], access: "staff", accessLabel: "Manage Server", desc: "Launch a first-come-first-served drop that ends instantly once the target claims fill.", args: [
+        { name: "winners", placeholder: "2" },
+        { name: "prize", placeholder: "Discord Nitro" },
+        { name: "max_entries", placeholder: "10", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway edit", aliases: ["gw ed"], access: "staff", accessLabel: "Manage Server", desc: "Edit prize, winner count, timer (+15m/-5m), drop limit, or note on an active giveaway.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "prize", placeholder: "Nitro Classic", optional: true },
+        { name: "winners", placeholder: "2", optional: true },
+        { name: "adjust_time", placeholder: "+15m", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway pause", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Pause an active giveaway, freezing its remaining countdown and entry button.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway resume", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Resume a paused giveaway with its frozen remaining duration intact.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" }
       ] },
       { mod: "Giveaway", cmd: "giveaway host", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Change the displayed host/sponsor on a running or ended giveaway.", args: [
         { name: "giveaway_id", placeholder: "770beea8" },
@@ -1029,12 +1046,40 @@
         { name: "giveaway_id", placeholder: "770beea8" },
         { name: "message", placeholder: "Optional note...", optional: true }
       ] },
+      { mod: "Giveaway", cmd: "giveaway bonus", aliases: ["gw extra", "gw extra_entries", "gw role_entries", "gw entries"], access: "staff", accessLabel: "Manage Server", desc: "Add, update, remove (0), or view extra giveaway entries awarded to specific roles.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "role", placeholder: "@Booster", optional: true },
+        { name: "extra_entries", placeholder: "2", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway require", aliases: ["gw req", "gw lock", "gw requirements"], access: "staff", accessLabel: "Manage Server", desc: "Toggle required roles, set minimum Levels/messages, or clear entry requirements.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "role", placeholder: "@Member", optional: true },
+        { name: "min_level", placeholder: "5", optional: true },
+        { name: "min_messages", placeholder: "50", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway blacklist", aliases: ["gw bl", "gw banrole"], access: "staff", accessLabel: "Manage Server", desc: "Toggle or view roles blocked from entering a specific giveaway.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "role", placeholder: "@Muted", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway bypass", aliases: ["gw bp"], access: "staff", accessLabel: "Manage Server", desc: "Toggle or view roles allowed to bypass giveaway entry requirements.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" },
+        { name: "role", placeholder: "@VIP", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway participants", aliases: ["gw entrants", "gw members"], access: "everyone", accessLabel: "Everyone", desc: "Open the paginated participant & ticket list for any giveaway by ID.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" }
+      ] },
       { mod: "Giveaway", cmd: "giveaway end", aliases: ["gw e"], access: "staff", accessLabel: "Manage Server", desc: "End an active giveaway early and pick winner(s) right away.", args: [
         { name: "message_id", placeholder: "770beea8" }
       ] },
       { mod: "Giveaway", cmd: "giveaway reroll", aliases: ["gw rr"], access: "staff", accessLabel: "Manage Server", desc: "Draw replacement winner(s) from an ended giveaway.", args: [
         { name: "message_id", placeholder: "770beea8" },
         { name: "winners", placeholder: "1", optional: true }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway delete", aliases: ["gw del", "gw rm", "gw cancel"], access: "staff", accessLabel: "Manage Server", desc: "Cancel and delete a giveaway and its message without drawing winners.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" }
+      ] },
+      { mod: "Giveaway", cmd: "giveaway fix", aliases: ["gw refresh", "gw sync"], access: "staff", accessLabel: "Manage Server", desc: "Re-sync buttons on a giveaway card or finalize an overdue draw.", args: [
+        { name: "giveaway_id", placeholder: "770beea8" }
       ] },
       { mod: "Giveaway", cmd: "reroll", aliases: ["greroll"], access: "staff", accessLabel: "Manage Server", desc: "Shortcut command to reroll an ended giveaway by ID (or reply).", args: [
         { name: "giveaway_id", placeholder: "770beea8", optional: true },
