@@ -927,8 +927,17 @@
         <div class="doc-card">
           <h2>Configuring Log Channels</h2>
           <div class="code-row"><span class="cmd-ex" data-cmd="setup logs #mod-logs #security-alerts">/setup logs #mod-logs #security-alerts</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
-          <p><strong>Moderation Logs:</strong> Receives kick, ban, unban, softban, timeout, untimeout, purge, warn, role toggle, lock/unlock, slowmode, nuke, and AutoMod alerts.</p>
-          <p><strong>Security Alerts:</strong> Receives Anti-Nuke detections, automated Quarantine actions, and scheduled daily snapshots.</p>
+          <div class="code-row"><span class="cmd-ex" data-cmd="eventlog setup #event-logs">/eventlog setup &lt;#channel&gt; [all|messages|members|voice|server]</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <p><strong>Moderation Logs:</strong> Receives kick, ban, unban, softban, timeout, untimeout, purge, warn, escalation actions, temp role expiry, role toggle, lock/unlock, slowmode, nuke, and AutoMod alerts.</p>
+          <p><strong>Security Alerts:</strong> Receives Anti-Nuke detections, Anti-Raid lockdowns, automated Quarantine actions, and scheduled daily snapshots.</p>
+          <p><strong>Server Event Logs (<code>/eventlog</code>):</strong> Granular logging for message deletes/edits, joins/leaves, role &amp; nickname edits, voice state updates, and channel/role changes (with Audit Log executor attribution).</p>
+        </div>
+        <div class="doc-card">
+          <h2>Verification Gate &amp; Anti-Raid Shield</h2>
+          <div class="code-row"><span class="cmd-ex" data-cmd="verify setup @Verified @Unverified captcha 3">/verify setup &lt;verified_role&gt; [unverified_role] [button|captcha] [min_age_days]</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <div class="code-row"><span class="cmd-ex" data-cmd="verify panel #verify">/verify panel [#channel]</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <div class="code-row"><span class="cmd-ex" data-cmd="antiraid setup 8 15 quarantine">/antiraid setup [threshold] [window_seconds] [quarantine|kick|alert]</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <p>Supports persistent one-click button or math challenge modal verification, account-age gates, automatic join-spike raid lockdown, and manual <code>/antiraid lockdown &lt;on|off&gt;</code>.</p>
         </div>
       </section>
 
@@ -951,6 +960,11 @@
                 <tr><td><code>purge</code></td><td><code>p</code>, <code>clear</code>, <code>clean</code></td><td>Delete 1–100 recent messages (optional member filter).</td></tr>
                 <tr><td><code>warn</code> / <code>warnings</code></td><td><code>w</code> / <code>warns</code></td><td>Issue a warning (DMs target + assigns numeric warn ID) or list warnings.</td></tr>
                 <tr><td><code>delwarn</code> / <code>clearwarns</code></td><td><code>dw</code>, <code>rmwarn</code> / <code>cw</code></td><td>Remove one warning by ID or wipe all warnings for a user.</td></tr>
+                <tr><td><code>warnrule</code></td><td><code>warnrules</code>, <code>wr</code></td><td>Configure auto-punishment thresholds on warn (timeout, quarantine, kick, or ban).</td></tr>
+                <tr><td><code>temprole</code> / <code>sticky</code></td><td><code>tr</code> / <code>stick</code></td><td>Assign timed auto-expiring roles or pin debounced sticky channel embeds.</td></tr>
+                <tr><td><code>snipe</code> / <code>editsnipe</code></td><td><code>esnipe</code>, <code>es</code></td><td>Inspect recent deleted or edited messages in a channel (staff gated).</td></tr>
+                <tr><td><code>suggest</code> / <code>suggestions</code></td><td><code>suggestcfg</code>, <code>sg</code></td><td>Community upvote/downvote suggestion cards with staff review decisions.</td></tr>
+                <tr><td><code>starboard</code></td><td><code>star</code>, <code>sb_cfg</code></td><td>Highlight popular community messages reaching reaction thresholds cleanly.</td></tr>
                 <tr><td><code>role</code></td><td><code>r</code></td><td>Add/remove roles via mention, ID, or partial name picker.</td></tr>
                 <tr><td><code>lock</code> / <code>unlock</code></td><td><code>lockdown</code></td><td>Lock or unlock <code>@everyone</code> send-messages permission in a channel.</td></tr>
                 <tr><td><code>slowmode</code></td><td><code>sm</code>, <code>slow</code></td><td>Set slowmode delay (e.g. <code>10s</code>, <code>2m</code>, or <code>off</code>).</td></tr>

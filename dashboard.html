@@ -833,6 +833,16 @@
       { mod: "Moderation", cmd: "clearwarns", aliases: ["cw"], access: "staff", accessLabel: "Warn Whitelist", desc: "Clear all recorded warnings for a member.", args: [
         { name: "member", placeholder: "@user" }
       ] },
+      { mod: "Moderation", cmd: "warnrule", aliases: ["warnrules", "wr"], access: "staff", accessLabel: "Warn + Manage Server", desc: "List configured automatic warn-escalation rules.", args: [] },
+      { mod: "Moderation", cmd: "warnrule add", aliases: ["wr add"], access: "staff", accessLabel: "Warn + Manage Server", desc: "Trigger automatic timeout, quarantine, kick, or ban at N warnings.", args: [
+        { name: "warnings", placeholder: "3" },
+        { name: "action", placeholder: "timeout" },
+        { name: "duration", placeholder: "1h", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "warnrule remove", aliases: ["wr remove"], access: "staff", accessLabel: "Warn + Manage Server", desc: "Remove an automatic warn-escalation rule at N warnings.", args: [
+        { name: "warnings", placeholder: "3" }
+      ] },
+      { mod: "Moderation", cmd: "warnrule clear", aliases: ["wr clear"], access: "staff", accessLabel: "Warn + Manage Server", desc: "Clear all automatic warning escalation thresholds.", args: [] },
       { mod: "Moderation", cmd: "role", aliases: ["r"], access: "staff", accessLabel: "Role Whitelist + Manage Roles", desc: "Add or remove a role using mention, ID, or interactive role picker.", args: [
         { name: "member", placeholder: "@user" },
         { name: "role_query", placeholder: "Staff" }
@@ -1084,6 +1094,116 @@
       { mod: "Giveaway", cmd: "reroll", aliases: ["greroll"], access: "staff", accessLabel: "Manage Server", desc: "Shortcut command to reroll an ended giveaway by ID (or reply).", args: [
         { name: "giveaway_id", placeholder: "770beea8", optional: true },
         { name: "winners", placeholder: "1", optional: true }
+      ] },
+
+      // Security & Logs
+      { mod: "Security", cmd: "eventlog", aliases: ["evlog", "el", "auditlog"], access: "staff", accessLabel: "Manage Server", desc: "Open the interactive Event Logs panel to assign channels and toggle triggers.", args: [] },
+      { mod: "Security", cmd: "eventlog setup", aliases: ["el setup"], access: "staff", accessLabel: "Manage Server", desc: "Route all or category-specific server events (messages, members, voice, server) to a channel.", args: [
+        { name: "channel", placeholder: "#event-logs" },
+        { name: "category", placeholder: "all", optional: true }
+      ] },
+      { mod: "Security", cmd: "eventlog toggle", aliases: ["el toggle"], access: "staff", accessLabel: "Manage Server", desc: "Enable or disable Event Logging or a single event trigger.", args: [
+        { name: "target", placeholder: "all", optional: true }
+      ] },
+      { mod: "Security", cmd: "eventlog ignore", aliases: ["el ignore"], access: "staff", accessLabel: "Manage Server", desc: "Ignore or unignore a channel from message delete/edit logs.", args: [
+        { name: "channel", placeholder: "#bot-spam" }
+      ] },
+      { mod: "Security", cmd: "eventlog status", aliases: ["el status"], access: "staff", accessLabel: "Manage Server", desc: "Show active Event Log channels, triggers, and ignored channels.", args: [] },
+      { mod: "Security", cmd: "verify", aliases: ["verification"], access: "staff", accessLabel: "Manage Server", desc: "Inspect Member Verification status, role mapping, and account-age guard.", args: [] },
+      { mod: "Security", cmd: "verify setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Configure the Verified role, optional pending role, button/captcha mode, and min account age.", args: [
+        { name: "verified_role", placeholder: "@Verified" },
+        { name: "unverified_role", placeholder: "@Unverified", optional: true },
+        { name: "mode", placeholder: "button", optional: true },
+        { name: "min_age_days", placeholder: "0", optional: true }
+      ] },
+      { mod: "Security", cmd: "verify panel", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Post the persistent Verification Gate card in the chosen channel.", args: [
+        { name: "channel", placeholder: "#verify", optional: true },
+        { name: "title", placeholder: "Server Verification", optional: true }
+      ] },
+      { mod: "Security", cmd: "verify mode", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Switch verification between instant button click and math challenge modal.", args: [
+        { name: "mode", placeholder: "captcha" }
+      ] },
+      { mod: "Security", cmd: "verify minage", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Set minimum Discord account age in days before members can verify (0 to disable).", args: [
+        { name: "days", placeholder: "7" }
+      ] },
+      { mod: "Security", cmd: "verify toggle", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Turn the Verification Gate on or off.", args: [
+        { name: "state", placeholder: "on", optional: true }
+      ] },
+      { mod: "Security", cmd: "antiraid", aliases: ["raidshield", "raid"], access: "staff", accessLabel: "Manage Server", desc: "Inspect Anti-Raid join-spike shield settings and lockdown state.", args: [] },
+      { mod: "Security", cmd: "antiraid setup", aliases: ["raid setup"], access: "staff", accessLabel: "Manage Server", desc: "Arm automatic Raid Lockdown trigger (joins/window) and quarantine/kick/alert action.", args: [
+        { name: "threshold", placeholder: "8", optional: true },
+        { name: "window_seconds", placeholder: "15", optional: true },
+        { name: "action", placeholder: "quarantine", optional: true }
+      ] },
+      { mod: "Security", cmd: "antiraid toggle", aliases: ["raid toggle"], access: "staff", accessLabel: "Manage Server", desc: "Arm or disarm automatic Anti-Raid join protection.", args: [
+        { name: "state", placeholder: "on", optional: true }
+      ] },
+      { mod: "Security", cmd: "antiraid lockdown", aliases: ["raid lockdown"], access: "staff", accessLabel: "Manage Server", desc: "Manually enable or lift Raid Lockdown.", args: [
+        { name: "state", placeholder: "off", optional: true }
+      ] },
+
+      // Staff Tools
+      { mod: "Staff Tools", cmd: "temprole", aliases: ["tr", "temp_role"], access: "staff", accessLabel: "Role + Manage Roles", desc: "List currently active timed temporary role assignments.", args: [] },
+      { mod: "Staff Tools", cmd: "temprole add", aliases: ["tr add"], access: "staff", accessLabel: "Role + Manage Roles", desc: "Assign a temporary role that automatically expires after the chosen duration.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "role", placeholder: "@EventVIP" },
+        { name: "duration", placeholder: "2d" }
+      ] },
+      { mod: "Staff Tools", cmd: "temprole remove", aliases: ["tr remove"], access: "staff", accessLabel: "Role + Manage Roles", desc: "Remove a temporary role early and clear its timer.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "role", placeholder: "@EventVIP" }
+      ] },
+      { mod: "Staff Tools", cmd: "sticky", aliases: ["stick"], access: "staff", accessLabel: "Channel Control", desc: "List channels with active sticky notices configured.", args: [] },
+      { mod: "Staff Tools", cmd: "sticky set", aliases: ["stick set"], access: "staff", accessLabel: "Channel Control", desc: "Pin a debounced sticky embed kept at the bottom of active channels.", args: [
+        { name: "content", placeholder: "Read rules before posting!" },
+        { name: "channel", placeholder: "#trading", optional: true }
+      ] },
+      { mod: "Staff Tools", cmd: "sticky remove", aliases: ["stick remove"], access: "staff", accessLabel: "Channel Control", desc: "Delete and disable the sticky message in a channel.", args: [
+        { name: "channel", placeholder: "#trading", optional: true }
+      ] },
+      { mod: "Staff Tools", cmd: "sticky toggle", aliases: ["stick toggle"], access: "staff", accessLabel: "Channel Control", desc: "Pause or resume sticky message reposts in a channel.", args: [
+        { name: "channel", placeholder: "#trading", optional: true }
+      ] },
+      { mod: "Staff Tools", cmd: "snipe", aliases: [], access: "staff", accessLabel: "Channel Control", desc: "View a recently deleted message captured in the current channel (1-10).", args: [
+        { name: "index", placeholder: "1", optional: true }
+      ] },
+      { mod: "Staff Tools", cmd: "editsnipe", aliases: ["esnipe", "es"], access: "staff", accessLabel: "Channel Control", desc: "View a recently edited message (before & after) in the current channel.", args: [
+        { name: "index", placeholder: "1", optional: true }
+      ] },
+
+      // Community
+      { mod: "Community", cmd: "suggest", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Post a suggestion card with live upvote/downvote buttons to #suggestions.", args: [
+        { name: "idea", placeholder: "Add weekend movie night voice events" }
+      ] },
+      { mod: "Community", cmd: "suggestions", aliases: ["suggestcfg", "sg"], access: "staff", accessLabel: "Manage Server", desc: "Check Suggestions channel status and total submitted ideas.", args: [] },
+      { mod: "Community", cmd: "suggestions setup", aliases: ["sg setup"], access: "staff", accessLabel: "Manage Server", desc: "Set and enable the server Suggestions channel.", args: [
+        { name: "channel", placeholder: "#suggestions" }
+      ] },
+      { mod: "Community", cmd: "suggestions review", aliases: ["sg review"], access: "staff", accessLabel: "Manage Server", desc: "Mark a suggestion approved, considering, implemented, or denied with an optional note.", args: [
+        { name: "suggestion_id", placeholder: "12" },
+        { name: "decision", placeholder: "approved" },
+        { name: "note", placeholder: "Rolling out this weekend!", optional: true }
+      ] },
+      { mod: "Community", cmd: "suggestions toggle", aliases: ["sg toggle"], access: "staff", accessLabel: "Manage Server", desc: "Enable or disable new /suggest submissions.", args: [
+        { name: "state", placeholder: "on", optional: true }
+      ] },
+      { mod: "Community", cmd: "starboard", aliases: ["star", "sb_cfg"], access: "staff", accessLabel: "Manage Server", desc: "View Starboard channel, reaction threshold, and self-star rules.", args: [] },
+      { mod: "Community", cmd: "starboard setup", aliases: ["star setup"], access: "staff", accessLabel: "Manage Server", desc: "Enable Starboard in a channel with custom star threshold and emoji.", args: [
+        { name: "channel", placeholder: "#starboard" },
+        { name: "threshold", placeholder: "3", optional: true },
+        { name: "emoji", placeholder: "⭐", optional: true }
+      ] },
+      { mod: "Community", cmd: "starboard threshold", aliases: ["star threshold"], access: "staff", accessLabel: "Manage Server", desc: "Change the minimum reaction count required for Starboard posts.", args: [
+        { name: "count", placeholder: "5" }
+      ] },
+      { mod: "Community", cmd: "starboard selfstar", aliases: ["star selfstar"], access: "staff", accessLabel: "Manage Server", desc: "Allow or block members from starring their own messages.", args: [
+        { name: "allowed", placeholder: "off" }
+      ] },
+      { mod: "Community", cmd: "starboard ignore", aliases: ["star ignore"], access: "staff", accessLabel: "Manage Server", desc: "Ignore or unignore a channel from Starboard tracking.", args: [
+        { name: "channel", placeholder: "#bot-spam" }
+      ] },
+      { mod: "Community", cmd: "starboard toggle", aliases: ["star toggle"], access: "staff", accessLabel: "Manage Server", desc: "Enable or disable the Starboard module.", args: [
+        { name: "state", placeholder: "on", optional: true }
       ] },
 
       // Utility
