@@ -1110,17 +1110,19 @@
       ] },
       { mod: "Security", cmd: "eventlog status", aliases: ["el status"], access: "staff", accessLabel: "Manage Server", desc: "Show active Event Log channels, triggers, and ignored channels.", args: [] },
       { mod: "Security", cmd: "verify", aliases: ["verification"], access: "staff", accessLabel: "Manage Server", desc: "Inspect Member Verification status, role mapping, and account-age guard.", args: [] },
-      { mod: "Security", cmd: "verify setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Configure the Verified role, optional pending role, button/captcha mode, and min account age.", args: [
-        { name: "verified_role", placeholder: "@Verified" },
+      { mod: "Security", cmd: "verify setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Auto-create/position Unverified & Verified above main_role, create #verification, hide other channels from Unverified, and post the panel.", args: [
+        { name: "main_role", placeholder: "@Member" },
+        { name: "verified_role", placeholder: "@Verified", optional: true },
         { name: "unverified_role", placeholder: "@Unverified", optional: true },
         { name: "mode", placeholder: "button", optional: true },
-        { name: "min_age_days", placeholder: "0", optional: true }
+        { name: "min_age_days", placeholder: "0", optional: true },
+        { name: "channel", placeholder: "#verification", optional: true }
       ] },
       { mod: "Security", cmd: "verify panel", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Post the persistent Verification Gate card in the chosen channel.", args: [
         { name: "channel", placeholder: "#verify", optional: true },
         { name: "title", placeholder: "Server Verification", optional: true }
       ] },
-      { mod: "Security", cmd: "verify mode", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Switch verification between instant button click and math challenge modal.", args: [
+      { mod: "Security", cmd: "verify mode", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Switch verification between instant button click and traced image captcha challenge.", args: [
         { name: "mode", placeholder: "captcha" }
       ] },
       { mod: "Security", cmd: "verify minage", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Set minimum Discord account age in days before members can verify (0 to disable).", args: [
