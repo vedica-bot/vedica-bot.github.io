@@ -142,7 +142,7 @@
     <article class="card">
       <div class="badge">Vedica Discord Bot • Legal</div>
       <h1>Privacy Policy</h1>
-      <p class="meta">Effective Date: November 29, 2026 &bull; Last Updated: December 2, 2026</p>
+      <p class="meta">Effective Date: November 29, 2026 &bull; Last Updated: December 6, 2026</p>
 
       <p>This Privacy Policy explains what data <strong>Vedica</strong> ("the Bot") collects when invited to or used on Discord or its optional Web Dashboard, why that data is needed, how it is protected, and how you can manage or request removal of stored records.</p>
 
@@ -151,12 +151,16 @@
       <ul>
         <li><strong>Server Preferences &amp; Log Routing:</strong> Server IDs, custom command prefixes (<code>prefixes.json</code>), and configured Mod-Log / Security Alert channel IDs (<code>guild_logs.json</code>).</li>
         <li><strong>Access Hub &amp; Whitelists (<code>permissions_config.json</code>):</strong> Server IDs, User IDs, and Role IDs configured in <code>/access</code> (Extra Owners, Trusted Admins, and 16 per-category staff whitelists).</li>
-        <li><strong>Moderation Warnings (<code>warnings.json</code>):</strong> Server IDs, warned User IDs, moderator User IDs, warning IDs, reason text, and timestamps.</li>
+        <li><strong>Moderation Warnings &amp; Escalation Rules (<code>warnings.json</code>, <code>warn_rules.json</code>):</strong> Server IDs, warned User IDs, moderator User IDs, warning IDs, reason text, timestamps, and automated escalation thresholds configured via <code>/warnrule</code>.</li>
+        <li><strong>Verification Gate &amp; Anti-Raid (<code>security_config.json</code>):</strong> Server IDs, enabled state, mode (<code>button</code> or <code>captcha</code>), Verification Channel &amp; Panel Message IDs, Verified/Unverified/Main Role IDs, minimum account-age days, and Anti-Raid thresholds, windows, action mode (<code>quarantine</code>, <code>kick</code>, or <code>alert</code>), and lockdown timestamps. Generated CAPTCHA answers stay strictly transient in memory until solved or expired.</li>
+        <li><strong>Server Event Logs (<code>event_logs.json</code>):</strong> Server IDs, enabled state, default and category log Channel IDs (messages, members, voice, server), per-event boolean toggles, and ignored Channel IDs.</li>
         <li><strong>AutoMod Configuration (<code>automod_config.json</code>):</strong> Server IDs, rule toggles, thresholds, exempt Channel/Role IDs, and custom blocked words or phrases configured via <code>/automod</code>.</li>
         <li><strong>Anti-Nuke &amp; Multi-Slot SQLite Backups (<code>antinuke_config.json</code>, <code>data/vedica_backups.db</code>):</strong> Server IDs, creator/owner user IDs on backup slots, auto-backup schedule settings, anti-nuke thresholds, enforcement mode (<code>ban</code> or <code>quarantine</code>), and compressed server layout snapshots (roles, categories, channels, settings, and overwrites—never message histories).</li>
         <li><strong>Quarantine State &amp; Role Backups (<code>quarantine.json</code>):</strong> Server IDs, Quarantine Role IDs, optional Appeal Channel IDs, and—only while quarantined—the quarantined User ID, reason, timestamp, and prior Role IDs for restoration on <code>/unquarantine</code>.</li>
+        <li><strong>Temporary Roles &amp; Sticky Messages (<code>temproles.json</code>, <code>sticky_messages.json</code>):</strong> Active temporary role expiry timers (Server ID, User ID, Role ID, expiry timestamp) until removed/expired, and per-channel sticky notice text and Message IDs configured via <code>/sticky</code>.</li>
         <li><strong>AutoResponder Rules (<code>autoresponders.json</code>):</strong> Server IDs, trigger keywords/phrases, reply templates, match modes, and embed/text formatting preferences.</li>
         <li><strong>Support Ticket Desk (<code>tickets.json</code>):</strong> Server IDs, active/closed Category IDs, Archive Channel IDs, Support Role IDs, per-user limits, ticket panels, and ticket metadata (ticket numbers, Channel IDs, opener/claimer/participant User IDs, topics, summary reasons, and timestamps).</li>
+        <li><strong>Community Suggestions &amp; Starboard (<code>community_config.json</code>):</strong> Server IDs, Suggestions Channel ID, submitted suggestion entries (author User ID, suggestion text, status, Message ID, and voter User IDs), Starboard Channel ID, reaction threshold/emoji, <code>self_star</code> toggle, ignored Channel IDs, and posted Starboard Message IDs.</li>
         <li><strong>Self Roles, Levels, Welcomer &amp; Reminders:</strong> Server IDs, Self-Role button boards (<code>selfroles.json</code>), XP totals and level role rewards (<code>levels.json</code>), welcome/goodbye settings and starter auto-roles (<code>welcomer.json</code>), and user-scheduled reminder timestamps/text (<code>reminders.json</code>).</li>
         <li><strong>Giveaways (<code>giveaways.json</code>):</strong> Server IDs, Channel/Message IDs, host User IDs, prizes, winner counts, end times, and entrant User IDs.</li>
         <li><strong>AFK Status (<code>afk_config.json</code>):</strong> Server IDs, User IDs, AFK reasons, timestamps, and previous nicknames while AFK is active (cleared automatically upon returning).</li>
@@ -170,7 +174,7 @@
       </ul>
 
       <h2>3. Transient Processing, HTML Transcripts &amp; Web Dashboard OAuth2</h2>
-      <p>Message content and timestamps are inspected <strong>temporarily in memory</strong> to process prefix commands, run AutoMod filters, match AutoResponder triggers, apply XP cooldowns, detect AFK pings, and enforce rate limits. Ordinary chat messages are not stored in a database or used to train AI/ML models.</p>
+      <p>Message content and timestamps are inspected <strong>temporarily in memory</strong> to process prefix commands, run AutoMod filters, match AutoResponder triggers, count Starboard reactions, apply XP cooldowns, detect AFK pings, and enforce rate limits. Ordinary chat messages are not stored in a database or used to train AI/ML models. EventLogger notices (message edits/deletes, member, voice, channel, and role updates) are forwarded transiently to your server's configured Discord audit log channels without persistent chat archives on disk.</p>
       <p>When closing or exporting a ticket, Vedica reads up to the most recent <code>500</code> messages in that ticket channel in memory to generate a self-contained HTML transcript file uploaded directly into that server's configured archive channel (and DMed to the ticket opener only when enabled by server staff). No copy of ticket messages stays on disk after delivery.</p>
       <p>If your bot host enables the optional live <strong>Web Dashboard</strong>, signing in via Discord OAuth2 uses <code>identify</code> and <code>guilds</code> scopes to verify your Discord user ID, username, and manageable server permissions, storing a short-lived HMAC-signed session (via <code>vedica_sid</code> cookie or browser <code>sessionStorage</code> Bearer token) and CSRF token until timeout or logout.</p>
 
@@ -179,7 +183,7 @@
 
       <h2 id="retention">5. Retention &amp; Data Deletion</h2>
       <ul>
-        <li>You can delete records directly inside Discord using <code>/access</code>, <code>/backup delete</code>, <code>/automod word clear</code>, <code>/autoresponder remove</code>, <code>/delwarn</code>, <code>/clearwarns</code>, <code>/unquarantine</code>, <code>/ticket delete</code>, or by sending a message to clear your AFK status.</li>
+        <li>You can delete records directly inside Discord using <code>/access</code>, <code>/backup delete</code>, <code>/automod word clear</code>, <code>/warnrule clear</code>, <code>/autoresponder remove</code>, <code>/temprole remove</code>, <code>/sticky remove</code>, <code>/eventlog toggle</code>, <code>/starboard ignore</code>, <code>/delwarn</code>, <code>/clearwarns</code>, <code>/unquarantine</code>, <code>/ticket delete</code>, or by sending a message to clear your AFK status.</li>
         <li>To request full removal of remaining stored server configuration records, remove Vedica from your server and contact the developer.</li>
       </ul>
 

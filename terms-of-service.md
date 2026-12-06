@@ -1,7 +1,7 @@
 # Terms of Service — Vedica Discord Bot
 
 **Effective Date:** November 29, 2026  
-**Last Updated:** December 2, 2026
+**Last Updated:** December 6, 2026
 
 By inviting **Vedica** ("the Bot") to a Discord server, configuring its settings, or interacting with any of its commands, panels, optional Web Dashboard, or automated features, you agree to these Terms of Service. If you do not agree, do not use the Bot and remove it from your server.
 
@@ -19,13 +19,13 @@ By inviting **Vedica** ("the Bot") to a Discord server, configuring its settings
 
 Vedica provides server protection, moderation, and community management tools, including:
 - **Access Hub & Two-Factor Whitelisting (`/access`, `/setup`):** Role- and user-based permission delegation (`Extra Owner`, `Trusted Admin`, and per-module whitelists).
-- **Moderation & Isolation (`Moderation`, `Quarantine`):** Kick, ban, unban, timeout, purge, warning tracking, and self-defending Quarantine isolation with role backup/restore.
-- **Automated Protection (`AutoMod`, `AntiNuke`, `Backup`):** Automated message filters, raid-rate detection (`ban` or `quarantine` response mode), and compressed SQLite server snapshots/restoration via Backup Codes.
-- **Community Workflows (`Tickets`, `AutoResponder`, `SelfRoles`, `Levels`, `Welcomer`, `Giveaway`, `Utility`, `Fun`):** Support ticket panels and HTML transcripts, auto-replies, reaction role boards, XP leveling, welcome cards/auto-roles, giveaways, custom prefixes, reminders, and utility/fun commands.
+- **Moderation, Staff Tools & Isolation (`Moderation`, `StaffTools`, `Quarantine`):** Kick, ban, unban, timeout, purge, warning tracking & automated escalation rules (`/warnrule`), temporary role assignments (`/temprole`), sticky channel notices (`/sticky`), and self-defending Quarantine isolation with role backup/restore.
+- **Verification Gate & Automated Protection (`SecurityGate`, `AutoMod`, `AntiNuke`, `Backup`):** Member verification gates (`button` or traced image `CAPTCHA`), minimum account-age screening, Anti-Raid join-burst lockdown (`quarantine`, `kick`, or `alert`), AutoMod message filters, Anti-Nuke protection (`ban` or `quarantine`), and compressed SQLite server snapshots/restoration via Backup Codes.
+- **Audit Logging & Community Workflows (`EventLogger`, `Community`, `Tickets`, `AutoResponder`, `SelfRoles`, `Levels`, `Welcomer`, `Giveaway`, `Utility`, `Fun`):** Categorized server event logging (`/eventlog`), Community Suggestions (`/suggest`, `/suggestions`) and reaction Starboard (`/starboard`), support ticket panels & HTML transcripts, auto-replies, reaction role boards, XP leveling, welcome cards/auto-roles, giveaways, custom prefixes, reminders, and utility/fun commands.
 
 Server Owners and delegated staff (`Extra Owners`, `Trusted Admins`, support agents, and whitelisted moderators) are **solely responsible** for:
-1. Reviewing and configuring Access Hub whitelists, support roles, log channels, and Anti-Nuke/AutoMod rules carefully.
-2. Any moderation actions, quarantines, bans, role changes, giveaways, ticket archives, or auto-replies triggered by their server configuration or staff team.
+1. Reviewing and configuring Access Hub whitelists, Verification Gate roles/channel overwrites, minimum account-age filters, Anti-Raid enforcement actions, support roles, log channels, and Anti-Nuke/AutoMod rules carefully.
+2. Any moderation actions, verification approvals/kicks, raid lockdowns, temporary role expirations, sticky messages, quarantines, bans, role changes, giveaways, ticket archives, or auto-replies triggered by their server configuration or staff team.
 3. Ensuring they have proper authority inside their Discord server before running destructive actions such as Clean Rebuild restores (`/backup load ... clean`), `/antinuke restore`, `/nuke`, or `/ticket delete`.
 4. Keeping Backup Codes restricted to authorized Server Owners and snapshot creators—Anti-Nuke and Backup Vault features operate on a best-effort basis within Discord API limits, and snapshots must not be sold, redistributed, or abused across unauthorized servers.
 

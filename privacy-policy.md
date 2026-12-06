@@ -1,7 +1,7 @@
 # Privacy Policy — Vedica Discord Bot
 
 **Effective Date:** November 29, 2026  
-**Last Updated:** December 2, 2026
+**Last Updated:** December 6, 2026
 
 This Privacy Policy explains what data **Vedica** ("the Bot") collects when invited to or used on Discord or its optional Web Dashboard, why that data is needed, how it is protected, and how server administrators or users can manage or request deletion of stored records.
 
@@ -13,12 +13,16 @@ Vedica stores only the minimum configuration and operational data required for i
 
 - **Server Settings & Log Routing (`prefixes.json`, `guild_logs.json`):** Server IDs, custom command prefixes, and configured moderation or security log channel IDs.
 - **Access Hub & Whitelists (`permissions_config.json`):** Server IDs, User IDs, and Role IDs granted access via `/access` (Extra Owners, Trusted Admins, and 16 per-module command/panel whitelists).
-- **Moderation Warnings (`warnings.json`):** Server IDs, warned User IDs, moderator User IDs, warning IDs, reason text, and timestamps created by `/warn`.
+- **Moderation Warnings & Escalation Rules (`warnings.json`, `warn_rules.json`):** Server IDs, warned User IDs, moderator User IDs, warning IDs, reason text, timestamps, and automated escalation rules configured via `/warnrule`.
+- **Verification Gate & Anti-Raid (`security_config.json`):** Server IDs, enabled flag, gate mode (`button` or `captcha`), Verification Channel & Panel Message IDs, Verified/Unverified/Main Role IDs, minimum account-age filter (`min_age_days`), and Anti-Raid join threshold, window, enforcement mode (`quarantine`, `kick`, or `alert`), and lockdown timestamps. Traced CAPTCHA answers remain strictly transient in memory until solved or expired.
+- **Server Event Logs (`event_logs.json`):** Server IDs, enabled toggle, default and per-category log Channel IDs (`messages`, `members`, `voice`, `server`), per-event boolean toggles, and ignored Channel IDs.
 - **AutoMod Configuration (`automod_config.json`):** Server IDs, toggle states, threshold numbers, exempt Role/Channel IDs, and custom blocked words/phrases added via `/automod`.
 - **Anti-Nuke & Multi-Slot SQLite Backups (`antinuke_config.json`, `data/vedica_backups.db`):** Server IDs, creator/owner User IDs on backup slots, auto-backup schedules, enforcement mode (`ban` or `quarantine`), and compressed structural server snapshots indexed by Backup Codes (roles, categories, channels, settings, and channel permission overwrites—never user message histories).
 - **Quarantine State & Role Backups (`quarantine.json`):** Server IDs, Quarantine Role IDs, optional Appeal Channel IDs, and—only while a member is quarantined—the quarantined User ID, reason, timestamp, and their prior Role IDs so roles can be restored on `/unquarantine`.
+- **Temporary Roles & Sticky Messages (`temproles.json`, `sticky_messages.json`):** Active scheduled role-removal timers (Server ID, User ID, Role ID, expiry timestamp) until removed or expired, and per-channel sticky notice text/message IDs configured via `/sticky`.
 - **AutoResponder Rules (`autoresponders.json`):** Server IDs, trigger phrases, configured reply templates, match modes (`contains`, `exact`, `startswith`), and display styles (`text` or `embed`).
 - **Support Ticket Desk (`tickets.json`):** Server IDs, Ticket/Closed Category IDs, Transcript Archive Channel IDs, Support Role IDs, per-user open limits, panel definitions, and ticket records (ticket number, Channel ID, opener User ID, assigned staff User ID, added participant IDs, topic, initial summary/reason, and open/close timestamps).
+- **Community Suggestions & Starboard (`community_config.json`):** Server IDs, Suggestions Channel ID, submitted suggestions (author User ID, suggestion text, status, message ID, and voter User IDs), Starboard Channel ID, reaction threshold/emoji, `self_star` flag, ignored Channel IDs, and posted Starboard Message IDs.
 - **Self Roles, Levels, Welcomer & Reminders:** Server IDs, Self-Role reaction boards (`selfroles.json`), chat XP totals and level role rewards (`levels.json`), join/leave greeting settings (`welcomer.json`), and user-scheduled reminder timestamps/text (`reminders.json`).
 - **Giveaways (`giveaways.json`):** Server IDs, Channel/Message IDs, host User IDs, prize text, winner counts, end timestamps, and entrant User IDs for active/recent giveaways.
 - **AFK Status (`afk_config.json`):** Server IDs, User IDs, AFK reason text, timestamps, and previous nickname. Stored only while AFK is active and cleared automatically when the member sends a message.
