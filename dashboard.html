@@ -928,6 +928,10 @@
         { name: "mod_log", placeholder: "#mod-logs", optional: true },
         { name: "security_log", placeholder: "#security-alerts", optional: true }
       ] },
+      { mod: "Manage & Setup", cmd: "setup audit", aliases: ["su scan", "su leaks"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Scan roles, channel overwrites, and defenses for security leaks with 1-click safe fixes.", args: [] },
+      { mod: "Manage & Setup", cmd: "setup preset", aliases: ["su apply", "su profile"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Apply a 1-click protection preset (strict, community, or gaming) across AutoMod, Anti-Nuke, Anti-Raid & Logs.", args: [
+        { name: "profile", placeholder: "strict" }
+      ] },
 
       // Moderation
       { mod: "Moderation", cmd: "kick", aliases: ["k"], access: "staff", accessLabel: "Kick Whitelist + Kick", desc: "Kick a member from the server and post a moderation log card.", args: [
@@ -1357,6 +1361,7 @@
         { name: "reason", placeholder: "Grabbing food", optional: true }
       ] },
       { mod: "Utility", cmd: "ping", aliases: ["latency"], access: "everyone", accessLabel: "Everyone", desc: "Check Vedica's WebSocket latency and response time.", args: [] },
+      { mod: "Utility", cmd: "botstats", aliases: ["stats", "botinfo"], access: "everyone", accessLabel: "Everyone", desc: "View Vedica's live health, runtime, cache footprint, codebase, and latency graph.", args: [] },
       { mod: "Utility", cmd: "userinfo", aliases: ["ui", "whois"], access: "everyone", accessLabel: "Everyone", desc: "Display member join date, account creation date, ID, and roles.", args: [
         { name: "member", placeholder: "@user", optional: true }
       ] },
@@ -1973,6 +1978,48 @@
           </div>
         </div>
 
+        ${(() => {
+          const aud = g.audit || {};
+          if (!aud.allowed) return "";
+          const finds = aud.findings || [];
+          const presets = aud.presets || [];
+          const aScore = Number(aud.audit_score ?? 100);
+          return `
+            <div class="surface-card" style="margin-bottom:18px;">
+              <div class="section-title-bar">
+                <div>
+                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Security Leak Scanner &amp; 1-Click Presets</strong>
+                    <span class="pill mod" style="${Number(aud.critical_count || 0) > 0 ? "background:rgba(248,113,113,0.18);color:#fecaca;" : (aScore >= 85 ? "background:rgba(52,211,153,0.16);color:var(--emerald);" : "")}">Audit ${aScore}/100</span>
+                    <span class="muted" style="font-size:12px;">${Number(aud.critical_count || 0)} critical &bull; ${Number(aud.high_count || 0)} high &bull; ${Number(aud.medium_count || 0)} medium (${Number(aud.scanned_roles || 0)} roles, ${Number(aud.scanned_channels || 0)} channels)</span>
+                  </div>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="ovFixLeaksBtn" class="btn sm primary" type="button" ${aud.can_apply && Number(aud.fixable_count || 0) > 0 ? "" : "disabled"}>${Number(aud.fixable_count || 0) > 0 ? `Auto-Fix ${Number(aud.fixable_count)} Safe Leak(s)` : "No Auto-Fixable Leaks"}</button>
+                </div>
+              </div>
+              <div class="card-grid" style="margin-top:8px;margin-bottom:14px;">
+                ${finds.length ? finds.slice(0, 6).map(f => `
+                  <div class="subcard">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                      <span class="pill mod" style="${f.severity === "critical" ? "background:rgba(248,113,113,0.18);color:#fecaca;" : (f.severity === "high" ? "background:rgba(251,191,36,0.18);color:var(--amber);" : "")}">${escapeHtml(String(f.severity || "info").toUpperCase())}</span>
+                      ${f.auto_fixable ? `<span class="pill mod">Auto-Fix</span>` : ""}
+                    </div>
+                    <strong style="font-size:13.2px;">${escapeHtml(f.title)}</strong>
+                    <span class="muted" style="font-size:12px;">${escapeHtml(f.detail)}</span>
+                  </div>
+                `).join("") : `<div class="muted">Zero permission leaks or missing defense baselines detected across roles &amp; channels.</div>`}
+              </div>
+              <div style="border-top:1px solid var(--border);padding-top:12px;">
+                <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">1-Click Protection Presets</div>
+                <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                  ${presets.map(p => `<button class="btn sm ov-preset-btn" data-preset="${escapeHtml(p.key)}" title="${escapeHtml(p.summary)}" type="button" ${aud.can_apply ? "" : "disabled"}>Apply ${escapeHtml(p.label)}</button>`).join("")}
+                </div>
+              </div>
+            </div>
+          `;
+        })()}
+
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
           <strong style="font-size:12.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);">Quick Systems Control</strong>
           <div style="display:flex;align-items:center;gap:8px;">
@@ -2163,6 +2210,27 @@
           await loadGuild();
         } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
       };
+      const fixLeaksBtn = document.getElementById("ovFixLeaksBtn");
+      if (fixLeaksBtn) {
+        fixLeaksBtn.onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/security_audit`, { method: "POST", body: JSON.stringify({ action: "fix_leaks" }) });
+            const cnt = (res.applied || []).length;
+            showToast(cnt ? `Applied ${cnt} safe security fix(es)!` : "Checked — no safe fixes needed.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      }
+      document.querySelectorAll(".ov-preset-btn").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/security_audit`, { method: "POST", body: JSON.stringify({ action: "apply_preset", preset: btn.dataset.preset }) });
+            const label = (res.result || {}).preset_label || btn.dataset.preset;
+            showToast(`Applied ${label} preset!`);
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
     }
 
     function renderGeneral(g) {

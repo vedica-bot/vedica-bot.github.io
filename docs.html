@@ -744,9 +744,11 @@
           <h2>Recommended Onboarding Checklist</h2>
           <div class="code-row"><span class="cmd-ex" data-cmd="setup">/setup</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
           <div class="code-row"><span class="cmd-ex" data-cmd="setup check">/setup check</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <div class="code-row"><span class="cmd-ex" data-cmd="setup audit">/setup audit</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
+          <div class="code-row"><span class="cmd-ex" data-cmd="setup preset strict">/setup preset &lt;strict|community|gaming&gt;</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
           <div class="code-row"><span class="cmd-ex" data-cmd="access">/access</span><button class="btn btn-sm copy-btn" type="button">Copy</button></div>
           <p>1. <strong>Move Vedica's Role Near the Top:</strong> In Discord <em>Server Settings &rarr; Roles</em>, drag Vedica's highest role above member roles, Ticket channels, and any role you want <code>/role</code> or <code>/quarantine</code> to manage.</p>
-          <p>2. <strong>Run Interactive Setup:</strong> Run <code class="cmd-ex" data-cmd="setup">/setup</code> to automatically create/lock the <code>Quarantined</code> role, detect/assign Mod-Log &amp; Security Alert channels, and create an instant SQLite backup slot.</p>
+          <p>2. <strong>Run Interactive Setup, Leak Audit or Presets:</strong> Run <code class="cmd-ex" data-cmd="setup">/setup</code> to configure Quarantine &amp; logs, <code class="cmd-ex" data-cmd="setup audit">/setup audit</code> to scan roles/channels for permission leaks with 1-click safe fixes, or <code class="cmd-ex" data-cmd="setup preset community">/setup preset</code> to arm AutoMod, Anti-Nuke, Anti-Raid &amp; Event Logs in seconds.</p>
           <p>3. <strong>Delegate Staff Cleanly:</strong> Open <code class="cmd-ex" data-cmd="access">/access</code> to add Extra Owners, Trusted Admins, or per-module whitelists without handing out Server Owner powers.</p>
         </div>
 
@@ -1085,7 +1087,7 @@
               <thead><tr><th>Command</th><th>Aliases</th><th>Purpose</th></tr></thead>
               <tbody>
                 <tr><td><code>commands</code> / <code>dashboard</code> / <code>invite</code></td><td><code>help</code>, <code>h</code> / <code>dash</code> / <code>inv</code></td><td>Interactive Command Book, Web Dashboard launcher, and OAuth2 presets.</td></tr>
-                <tr><td><code>prefix</code> / <code>ping</code></td><td><code>px</code> / <code>latency</code></td><td>View/edit server prefix or inspect Discord WebSocket latency.</td></tr>
+                <tr><td><code>prefix</code> / <code>ping</code> / <code>botstats</code></td><td><code>px</code> / <code>latency</code> / <code>stats</code>, <code>botinfo</code></td><td>View/edit server prefix, inspect latency, or open live bot telemetry &amp; chart.</td></tr>
                 <tr><td><code>userinfo</code> / <code>serverinfo</code> / <code>membercount</code></td><td><code>ui</code>, <code>whois</code> / <code>si</code> / <code>mc</code></td><td>Inspect member metadata, server overview, and human/bot/boost stats.</td></tr>
                 <tr><td><code>roleinfo</code> / <code>channelinfo</code> / <code>avatar</code></td><td><code>ri</code> / <code>ci</code> / <code>av</code>, <code>pfp</code></td><td>Inspect role permissions, channel config, or high-res user avatar.</td></tr>
                 <tr><td><code>afk</code> / <code>poll</code> / <code>remind</code> / <code>reminders</code></td><td><code>—</code> / <code>remindme</code> / <code>timers</code></td><td>Auto-reply AFK status, 2–5 option reaction polls, and timed DM/channel reminders.</td></tr>
