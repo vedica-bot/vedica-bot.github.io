@@ -752,6 +752,86 @@
       transition: opacity 0.18s ease, transform 0.18s ease;
     }
     .toast.show { opacity: 1; transform: translateY(0); }
+
+    /* Ticket Studio Controls */
+    .tk-back-btn {
+      display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: #0d1527; color: var(--text); font-family: inherit;
+      font-size: 12.5px; font-weight: 650; cursor: pointer; transition: 0.14s ease;
+    }
+    .tk-back-btn:hover { border-color: var(--cyan); color: #fff; }
+    .tk-studio-head { text-align: center; margin-bottom: 18px; }
+    .tk-studio-head h2 { margin: 10px 0 4px; font-size: 24px; }
+    .tk-studio-list { display: flex; flex-direction: column; gap: 10px; margin-top: 12px; }
+    .tk-studio-card {
+      display: grid; grid-template-columns: 54px minmax(0, 1fr) auto; align-items: center; text-align: left;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.09); border-radius: 14px; overflow: hidden;
+      cursor: pointer; color: inherit; font-family: inherit; padding: 0; width: 100%; transition: 0.15s ease;
+    }
+    .tk-studio-card:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+    .tk-studio-num {
+      height: 100%; min-height: 66px; display: grid; place-items: center; font-size: 18px; font-weight: 800;
+      background: linear-gradient(180deg, rgba(77, 227, 255, 0.14), rgba(155, 107, 255, 0.12));
+      border-right: 1px solid rgba(255,255,255,0.08); color: #fff;
+    }
+    .tk-studio-main { padding: 13px 16px; min-width: 0; }
+    .tk-studio-title { font-size: 15px; font-weight: 750; color: #fff; margin-bottom: 2px; }
+    .tk-studio-sub { font-size: 12.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tk-studio-chev { padding: 0 16px; color: var(--muted); font-size: 18px; }
+    .tk-section {
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px;
+      padding: 18px; margin-top: 14px;
+    }
+    .tk-char-count { font-size: 11.5px; color: var(--muted); margin-top: 5px; display: block; }
+    .tk-seg-4 {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; padding: 5px;
+      background: #0c1426; border: 1px solid var(--border); border-radius: 12px;
+    }
+    @media (max-width: 640px) { .tk-seg-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .tk-seg-btn {
+      border: 1px solid transparent; background: transparent; color: var(--muted); font-family: inherit;
+      font-size: 13px; font-weight: 650; padding: 9px 10px; border-radius: 8px; cursor: pointer; transition: 0.14s ease;
+    }
+    .tk-seg-btn:hover { color: #fff; background: rgba(255,255,255,0.04); }
+    .tk-seg-btn.active[data-style="primary"] { background: rgba(88, 101, 242, 0.25); border-color: #6d79ff; color: #fff; }
+    .tk-seg-btn.active[data-style="secondary"] { background: rgba(148, 163, 184, 0.18); border-color: rgba(148, 163, 184, 0.5); color: #fff; }
+    .tk-seg-btn.active[data-style="success"] { background: rgba(67, 229, 156, 0.18); border-color: rgba(67, 229, 156, 0.5); color: #d1fae5; }
+    .tk-seg-btn.active[data-style="danger"] { background: rgba(255, 92, 119, 0.2); border-color: rgba(255, 92, 119, 0.55); color: #ffc2cd; }
+    .tk-role-picker { position: relative; margin-top: 6px; }
+    .tk-role-results {
+      max-height: 150px; overflow-y: auto; margin-top: 6px; border: 1px solid var(--border);
+      border-radius: 10px; background: #0b1324; display: none;
+    }
+    .tk-role-results.open { display: block; }
+    .tk-role-opt {
+      width: 100%; text-align: left; border: none; background: transparent; color: var(--text);
+      padding: 8px 12px; font-family: inherit; font-size: 12.8px; cursor: pointer;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .tk-role-opt:hover { background: rgba(77, 227, 255, 0.10); }
+    .tk-role-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+    .tk-role-chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .tk-role-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px;
+      background: #0d1527; border: 1px solid rgba(255,255,255,0.12); font-size: 12.5px; font-weight: 600;
+    }
+    .tk-role-chip button { border: none; background: none; color: var(--muted); cursor: pointer; font-weight: 700; padding: 0 2px; }
+    .tk-role-chip button:hover { color: var(--crimson); }
+    .tk-var-pill {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; background: rgba(77, 227, 255, 0.12);
+      border: 1px solid rgba(77, 227, 255, 0.25); color: var(--cyan); font-size: 11.5px; font-family: monospace;
+      cursor: pointer; margin: 4px 4px 0 0;
+    }
+    .tk-preview-embed {
+      background: #1a2133; border: 1px solid rgba(255,255,255,0.08); border-left: 4px solid var(--cyan);
+      border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px;
+    }
+    .tk-preview-thumb { width: 64px; height: 64px; border-radius: 8px; object-fit: cover; background: #0d1527; }
+    .tk-preview-img { max-width: 100%; max-height: 220px; border-radius: 8px; margin-top: 10px; object-fit: cover; }
+    .tk-preview-mention { background: rgba(88, 101, 242, 0.28); color: #c7d2fe; padding: 1px 5px; border-radius: 4px; font-weight: 600; }
+    .tk-q-card {
+      background: #0d1527; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; margin-top: 10px;
+    }
   </style>
 </head>
 <body>
@@ -1111,51 +1191,14 @@
       { mod: "AutoResponder", cmd: "autoresponder list", aliases: ["ar list"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "List all active/disabled autoresponder triggers.", args: [] },
       { mod: "AutoResponder", cmd: "autoresponder clear", aliases: ["ar clear"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Delete every configured autoresponder trigger in the server.", args: [] },
 
-      // Tickets
-      { mod: "Tickets", cmd: "ticket", aliases: ["tickets", "tk", "ticket status"], access: "staff", accessLabel: "Tickets Access Hub", desc: "View Vedica Support Desk status, categories, support roles, and live queue counts.", args: [] },
-      { mod: "Tickets", cmd: "ticket setup", aliases: ["tk setup"], access: "staff", accessLabel: "Tickets Access Hub", desc: "Open interactive Support Desk configurator to pick categories, archive channel, and support roles.", args: [] },
-      { mod: "Tickets", cmd: "ticket panel", aliases: ["tk panel"], access: "staff", accessLabel: "Tickets Access Hub", desc: "Publish a customizable ticket launcher panel with button + optional topic selector dropdown.", args: [
-        { name: "channel", placeholder: "#support", optional: true },
-        { name: "title", placeholder: "Support Desk", optional: true },
-        { name: "topics", placeholder: "Billing | Help with bills, Appeals | Ban review", optional: true }
-      ] },
-      { mod: "Tickets", cmd: "ticket new", aliases: ["ticket open", "ticket create"], access: "everyone", accessLabel: "Everyone", desc: "Open a private support ticket channel immediately.", args: [
-        { name: "reason", placeholder: "Need assistance from staff", optional: true }
-      ] },
-      { mod: "Tickets", cmd: "ticket claim", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Claim the current ticket channel as your assigned case.", args: [] },
-      { mod: "Tickets", cmd: "ticket unclaim", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Release your active claim on the current ticket.", args: [] },
-      { mod: "Tickets", cmd: "ticket add", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Grant another member permission to view and reply in the current ticket.", args: [
-        { name: "member", placeholder: "@user" }
-      ] },
-      { mod: "Tickets", cmd: "ticket remove", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Remove an added member from the current ticket channel.", args: [
-        { name: "member", placeholder: "@user" }
-      ] },
-      { mod: "Tickets", cmd: "ticket rename", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Rename the current ticket channel slug cleanly.", args: [
-        { name: "name", placeholder: "billing-review" }
-      ] },
-      { mod: "Tickets", cmd: "ticket move", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Move this ticket channel into another Discord category.", args: [
-        { name: "category", placeholder: "Escalated Tickets" }
-      ] },
-      { mod: "Tickets", cmd: "ticket close", aliases: [], access: "everyone", accessLabel: "Opener or Staff", desc: "Auto-detect & close the ticket, archive HTML transcript, and show Reopen/Delete controls.", args: [
+      // Tickets (Dashboard-managed types & panels; in-Discord controls + /close & /delete shortcuts)
+      { mod: "Tickets", cmd: "close", aliases: ["cl"], access: "everyone", accessLabel: "Opener or Staff", desc: "Auto-detect and close the current or chosen ticket, archive HTML transcript, and post Reopen/Delete buttons.", args: [
         { name: "channel", placeholder: "#ticket-0001", optional: true },
         { name: "reason", placeholder: "Resolved cleanly", optional: true }
       ] },
-      { mod: "Tickets", cmd: "close", aliases: ["cl"], access: "everyone", accessLabel: "Opener or Staff", desc: "Quick alias (`v.close` / `/close`) to auto-detect and close the current or chosen ticket.", args: [
-        { name: "channel", placeholder: "#ticket-0001", optional: true },
-        { name: "reason", placeholder: "Resolved cleanly", optional: true }
-      ] },
-      { mod: "Tickets", cmd: "ticket reopen", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Reopen a closed ticket and restore participant access.", args: [] },
-      { mod: "Tickets", cmd: "ticket transcript", aliases: [], access: "everyone", accessLabel: "Participant or Staff", desc: "Generate and upload an offline HTML transcript of this ticket.", args: [] },
-      { mod: "Tickets", cmd: "ticket delete", aliases: [], access: "staff", accessLabel: "Ticket Staff", desc: "Auto-detect ticket, save final HTML transcript, and delete the channel permanently.", args: [
+      { mod: "Tickets", cmd: "delete", aliases: ["del"], access: "staff", accessLabel: "Ticket Staff", desc: "Auto-detect ticket, archive final HTML transcript, and permanently delete the channel.", args: [
         { name: "channel", placeholder: "#ticket-0001", optional: true },
         { name: "reason", placeholder: "Cleaned up", optional: true }
-      ] },
-      { mod: "Tickets", cmd: "delete", aliases: ["del"], access: "staff", accessLabel: "Ticket Staff", desc: "Quick alias (`v.delete` / `/delete`) to auto-detect, archive, and delete a ticket channel.", args: [
-        { name: "channel", placeholder: "#ticket-0001", optional: true },
-        { name: "reason", placeholder: "Cleaned up", optional: true }
-      ] },
-      { mod: "Tickets", cmd: "ticket list", aliases: [], access: "staff", accessLabel: "Tickets Access Hub", desc: "List open, closed, or all tracked tickets in this server.", args: [
-        { name: "status", placeholder: "open", optional: true }
       ] },
 
       // SelfRoles
@@ -1468,6 +1511,8 @@
       selfRolePanelId: "roles",
       accessGroup: null,
       ticketSubView: "home",
+      ticketEditTypeId: null,
+      ticketEditPanelId: null,
       unvFilter: ""
     };
 
@@ -1627,6 +1672,8 @@
       state.guildData = null;
       state.accessGroup = null;
       state.ticketSubView = "home";
+      state.ticketEditTypeId = null;
+      state.ticketEditPanelId = null;
       state.unvFilter = "";
       sessionStorage.removeItem(SELECTED_GUILD_KEY);
       renderServerStage();
@@ -1783,6 +1830,8 @@
       if (state.guildId !== String(guildId)) {
         state.accessGroup = null;
         state.ticketSubView = "home";
+        state.ticketEditTypeId = null;
+        state.ticketEditPanelId = null;
         state.unvFilter = "";
       }
       state.guildId = String(guildId);
@@ -3256,6 +3305,11 @@
       });
     }
 
+    function safeHttpsUrl(url) {
+      const s = String(url || "").trim();
+      return /^https:\/\/[^\s]+\.[^\s]+$/i.test(s) ? s : "";
+    }
+
     function renderTickets(g) {
       const t = g.tickets || {};
       if (!t.allowed) {
@@ -3263,109 +3317,127 @@
         return;
       }
       const sub = state.ticketSubView || "home";
-      const openList = t.active_tickets || [];
+      const types = Array.isArray(t.ticket_types) ? t.ticket_types : [];
+      const maxTypes = Number(t.max_types || 8);
+      const panelsMap = t.panels || {};
+      const panelList = Object.values(panelsMap);
+      const openList = Array.isArray(t.active_tickets) ? t.active_tickets : [];
+      const allRoles = Array.isArray(t.roles) ? t.roles : [];
+      const guildEmojis = Array.isArray(t.emojis) ? t.emojis : [];
 
-      srvTabContent.innerHTML = `
-        <div class="surface-card">
-          <div class="split-actions">
-            <div>
-              <h2 style="margin:0;">Tickets Desk</h2>
-              <p class="muted" style="margin:2px 0 0;">Manage categories, limits, transcripts, and live support tickets.</p>
-            </div>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button id="tkExportBtn" class="btn sm" type="button">&darr; Export JSON</button>
-              <button id="tkImportBtn" class="btn sm" type="button">&uarr; Import JSON</button>
-              <input id="tkImportFile" type="file" accept="application/json" class="hidden" />
-            </div>
-          </div>
-
-          <div class="hub-grid" style="margin-top:0;margin-bottom:16px;">
-            <button class="hub-card tk-nav-card" data-sub="home" type="button" style="${sub === "home" ? "border-color:var(--border-strong);" : ""}">
-              <div class="hub-rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg></div>
-              <div class="hub-body">
-                <div><div class="hub-title">Routing &amp; Settings</div><p class="hub-desc">Categories, transcript logs &amp; per-user limits.</p></div>
-                <span class="hub-meta"><span class="pill mod">${sub === "home" ? "Open" : "Edit"}</span></span>
-              </div>
-            </button>
-            <button class="hub-card tk-nav-card" data-sub="active" type="button" style="${sub === "active" ? "border-color:var(--border-strong);" : ""}">
-              <div class="hub-rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"></path></svg></div>
-              <div class="hub-body">
-                <div><div class="hub-title">Tracked Tickets</div><p class="hub-desc">Inspect active support threads &amp; openers.</p></div>
-                <span class="hub-meta"><span class="pill mod">${openList.length}</span><span>&rsaquo;</span></span>
-              </div>
-            </button>
-          </div>
-
-          ${sub === "home" ? `
-            <div class="row">
-              <div class="field"><label>Active Category</label><select id="tCat">${categoryOptions(t.category_id, g.categories)}</select></div>
-              <div class="field"><label>Closed Category</label><select id="tClosedCat">${categoryOptions(t.closed_category_id, g.categories)}</select></div>
-              <div class="field"><label>Transcript Channel</label><select id="tTrans">${channelOptions(t.transcript_channel_id, g.text_channels)}</select></div>
-              <div class="field" style="max-width:140px;"><label>Max Open / User</label><input id="tMax" type="number" min="1" max="10" value="${Number(t.max_open_per_user || 3)}" /></div>
-            </div>
-            <div class="row" style="margin-top:12px;">
-              <label class="toggle-row" style="flex:1;"><span>Ask Reason Modal</span><span class="switch"><input id="tReason" type="checkbox" ${t.ask_reason ? "checked" : ""} /><span class="slider"></span></span></label>
-              <label class="toggle-row" style="flex:1;"><span>DM HTML Transcripts</span><span class="switch"><input id="tDm" type="checkbox" ${t.dm_transcript ? "checked" : ""} /><span class="slider"></span></span></label>
-            </div>
-            <div style="margin-top:14px;"><button id="saveTicketBtn" class="btn primary" type="button">Save Ticket Config</button></div>
-          ` : `
-            <div class="card-grid">
-              ${openList.length ? openList.map(tk => `
-                <div class="subcard">
-                  <strong>Ticket #${String(tk.number).padStart(4, "0")} &mdash; ${escapeHtml(tk.status)}</strong>
-                  <span class="muted">Topic: ${escapeHtml(tk.topic)}</span>
-                  <span class="muted">Opener ID: ${escapeHtml(tk.opener_id)}</span>
-                </div>
-              `).join("") : `<div class="muted">No active tracked tickets right now.</div>`}
-            </div>
-          `}
+      const exportToolbarHtml = `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="tkExportBtn" class="btn sm" type="button">&darr; Export JSON</button>
+          <button id="tkImportBtn" class="btn sm" type="button">&uarr; Import JSON</button>
+          <input id="tkImportFile" type="file" accept="application/json" class="hidden" />
         </div>
       `;
 
-      document.querySelectorAll(".tk-nav-card").forEach(btn => {
-        btn.onclick = () => { state.ticketSubView = btn.dataset.sub; renderTickets(g); };
-      });
-      document.getElementById("tkExportBtn").onclick = () => {
-        const exportObj = {
-          category_id: t.category_id || null,
-          closed_category_id: t.closed_category_id || null,
-          transcript_channel_id: t.transcript_channel_id || null,
-          max_open_per_user: Number(t.max_open_per_user || 3),
-          ask_reason: Boolean(t.ask_reason),
-          dm_transcript: Boolean(t.dm_transcript)
-        };
-        const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = `vedica-tickets-${g.id}.json`;
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(a.href), 1500);
-        showToast("Exported Ticket Desk configuration.");
+      const bindExportImport = () => {
+        const expBtn = document.getElementById("tkExportBtn");
+        if (expBtn) {
+          expBtn.onclick = () => {
+            const exportObj = {
+              category_id: t.category_id || null,
+              closed_category_id: t.closed_category_id || null,
+              transcript_channel_id: t.transcript_channel_id || null,
+              max_open_per_user: Number(t.max_open_per_user || 3),
+              dm_transcript: Boolean(t.dm_transcript),
+              ticket_types: types,
+              panels: panelsMap
+            };
+            const blob = new Blob([JSON.stringify(exportObj, null, 2)], { type: "application/json" });
+            const a = document.createElement("a");
+            a.href = URL.createObjectURL(blob);
+            a.download = `vedica-tickets-${g.id}.json`;
+            a.click();
+            setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+            showToast("Exported Ticket Desk configuration.");
+          };
+        }
+        const fileInp = document.getElementById("tkImportFile");
+        const impBtn = document.getElementById("tkImportBtn");
+        if (impBtn && fileInp) {
+          impBtn.onclick = () => fileInp.click();
+          fileInp.onchange = async (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            try {
+              const raw = JSON.parse(await file.text());
+              raw.action = "import_config";
+              await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify(raw) });
+              showToast("Imported Ticket Desk configuration.");
+              await loadGuild();
+            } catch (err) { showToast(`Import failed: ${err.message}`); }
+          };
+        }
       };
-      const fileInp = document.getElementById("tkImportFile");
-      document.getElementById("tkImportBtn").onclick = () => fileInp.click();
-      fileInp.onchange = async (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        try {
-          const raw = JSON.parse(await file.text());
-          await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify(raw) });
-          showToast("Imported Ticket Desk settings.");
-          await loadGuild();
-        } catch (err) { showToast(`Import failed: ${err.message}`); }
-      };
-      const saveBtn = document.getElementById("saveTicketBtn");
-      if (saveBtn) {
-        saveBtn.onclick = async () => {
+
+      if (sub === "home") {
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            <div class="split-actions">
+              <div>
+                <h2 style="margin:0;">Tickets Desk</h2>
+                <p class="muted" style="margin:2px 0 0;">Configure Ticket Types, Intake Forms, Panels, and Routing strictly from the dashboard.</p>
+              </div>
+              ${exportToolbarHtml}
+            </div>
+
+            <div class="hub-grid" style="margin-top:0;margin-bottom:18px;">
+              <button class="hub-card tk-nav-card" data-sub="types" type="button">
+                <div class="hub-rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg></div>
+                <div class="hub-body">
+                  <div><div class="hub-title">Ticket Types</div><p class="hub-desc">Buttons, staff/ping roles, intake modals &amp; welcome cards.</p></div>
+                  <span class="hub-meta"><span class="pill mod">${types.length}/${maxTypes}</span><span>&rsaquo;</span></span>
+                </div>
+              </button>
+              <button class="hub-card tk-nav-card" data-sub="panels" type="button">
+                <div class="hub-rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg></div>
+                <div class="hub-body">
+                  <div><div class="hub-title">Panels</div><p class="hub-desc">Build Buttons or Select-menu panels &amp; send to channels.</p></div>
+                  <span class="hub-meta"><span class="pill mod">${panelList.length}</span><span>&rsaquo;</span></span>
+                </div>
+              </button>
+              <button class="hub-card tk-nav-card" data-sub="active" type="button">
+                <div class="hub-rail"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V9z"></path></svg></div>
+                <div class="hub-body">
+                  <div><div class="hub-title">Tracked Tickets</div><p class="hub-desc">Inspect, close, or delete active support threads.</p></div>
+                  <span class="hub-meta"><span class="pill mod">${openList.length}</span><span>&rsaquo;</span></span>
+                </div>
+              </button>
+            </div>
+
+            <div class="tk-section" style="margin-top:0;">
+              <h3 style="margin:0 0 4px;font-size:15.5px;">Routing &amp; Transcript Defaults</h3>
+              <p class="muted" style="margin:0 0 14px;font-size:12.5px;">Fallback categories, HTML transcript archive channel, and per-member ticket limits.</p>
+              <div class="row">
+                <div class="field"><label>Default Active Category</label><select id="tCat">${categoryOptions(t.category_id, g.categories)}</select></div>
+                <div class="field"><label>Closed Category</label><select id="tClosedCat">${categoryOptions(t.closed_category_id, g.categories)}</select></div>
+                <div class="field"><label>Transcript Archive Channel</label><select id="tTrans">${channelOptions(t.transcript_channel_id, g.text_channels)}</select></div>
+                <div class="field" style="max-width:150px;"><label>Max Open / User</label><input id="tMax" type="number" min="1" max="10" value="${Number(t.max_open_per_user || 3)}" /></div>
+              </div>
+              <div class="row" style="margin-top:12px;">
+                <label class="toggle-row" style="flex:1;"><span>DM HTML Transcripts to Opener on Close</span><span class="switch"><input id="tDm" type="checkbox" ${t.dm_transcript ? "checked" : ""} /><span class="slider"></span></span></label>
+              </div>
+              <div style="margin-top:14px;"><button id="saveTicketBtn" class="btn primary" type="button">Save Ticket Config</button></div>
+            </div>
+          </div>
+        `;
+        document.querySelectorAll(".tk-nav-card").forEach(btn => {
+          btn.onclick = () => { state.ticketSubView = btn.dataset.sub; renderTickets(g); };
+        });
+        bindExportImport();
+        document.getElementById("saveTicketBtn").onclick = async () => {
           try {
             await api(`/api/guild/${g.id}/tickets`, {
               method: "POST",
               body: JSON.stringify({
+                action: "save_settings",
                 category_id: document.getElementById("tCat").value || null,
                 closed_category_id: document.getElementById("tClosedCat").value || null,
                 transcript_channel_id: document.getElementById("tTrans").value || null,
                 max_open_per_user: Number(document.getElementById("tMax").value),
-                ask_reason: document.getElementById("tReason").checked,
                 dm_transcript: document.getElementById("tDm").checked
               })
             });
@@ -3373,7 +3445,789 @@
             await loadGuild();
           } catch (err) { showToast(err.message); }
         };
+        return;
       }
+
+      if (sub === "types") {
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            <div class="tk-studio-head">
+              <button id="tkBackHome" class="tk-back-btn" type="button">&larr; Tickets</button>
+              <h2>Ticket types</h2>
+              <p class="muted" style="margin:0;">Choose a ticket type to edit or create a new one.</p>
+            </div>
+            <div class="split-actions" style="margin-bottom:8px;">
+              <div>
+                <strong style="font-size:15px;">Ticket types</strong>
+                <div class="muted" style="font-size:12.5px;">${types.length}/${maxTypes} configured</div>
+              </div>
+              <button id="tkCreateTypeBtn" class="btn primary" type="button" ${types.length >= maxTypes ? "disabled" : ""}>+ Create ticket type</button>
+            </div>
+            <div class="tk-studio-list">
+              ${types.length ? types.map((tt, idx) => {
+                const sc = Array.isArray(tt.staff_role_ids) ? tt.staff_role_ids.length : 0;
+                const intakeTag = tt.intake_enabled ? " &bull; Intake enabled" : "";
+                return `
+                  <button class="tk-studio-card tk-open-type" data-tid="${escapeHtml(tt.id)}" type="button">
+                    <div class="tk-studio-num">${idx + 1}</div>
+                    <div class="tk-studio-main">
+                      <div class="tk-studio-title">${tt.emoji ? `<span style="margin-right:6px;">${escapeHtml(tt.emoji)}</span>` : ""}${escapeHtml(tt.name)}</div>
+                      <div class="tk-studio-sub">${escapeHtml(tt.button_label || "Open Ticket")} &middot; ${sc} staff role${sc === 1 ? "" : "s"}${intakeTag}</div>
+                    </div>
+                    <div class="tk-studio-chev">&rsaquo;</div>
+                  </button>
+                `;
+              }).join("") : `
+                <div class="tk-section" style="text-align:center;">
+                  <p class="muted" style="margin:0;">No ticket types yet. Create your first ticket type (e.g. Support Ticket) to attach to panels.</p>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+        document.getElementById("tkBackHome").onclick = () => { state.ticketSubView = "home"; renderTickets(g); };
+        document.getElementById("tkCreateTypeBtn").onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({
+                action: "save_type",
+                name: types.length === 0 ? "Support Ticket" : `Ticket Type ${types.length + 1}`,
+                button_label: types.length === 0 ? "Open Support Ticket" : `Open Ticket ${types.length + 1}`,
+                button_style: "secondary",
+                welcome_text: "Welcome {user}. Staff will be with you shortly."
+              })
+            });
+            if (res.ticket_type && res.ticket_type.id) {
+              state.ticketEditTypeId = res.ticket_type.id;
+              state.ticketSubView = "edit_type";
+            }
+            showToast("Created new ticket type.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.querySelectorAll(".tk-open-type").forEach(btn => {
+          btn.onclick = () => {
+            state.ticketEditTypeId = btn.dataset.tid;
+            state.ticketSubView = "edit_type";
+            renderTickets(g);
+          };
+        });
+        return;
+      }
+
+      if (sub === "edit_type") {
+        const src = types.find(x => String(x.id) === String(state.ticketEditTypeId || ""));
+        if (!src) {
+          state.ticketSubView = "types";
+          renderTickets(g);
+          return;
+        }
+        const draft = JSON.parse(JSON.stringify(src));
+        draft.staff_role_ids = Array.isArray(draft.staff_role_ids) ? draft.staff_role_ids.map(String) : [];
+        draft.ping_role_ids = Array.isArray(draft.ping_role_ids) ? draft.ping_role_ids.map(String) : [];
+        draft.intake_questions = Array.isArray(draft.intake_questions) ? draft.intake_questions : [];
+
+        const presetEmojis = ["🎫", "🛡️", "💬", "🎁", "📩", "⚖️", "🛠️", "💎"];
+        const emojiOpts = [
+          `<option value="">No emoji</option>`,
+          ...guildEmojis.map(e => `<option value="${escapeHtml(e.tag)}" ${draft.emoji === e.tag ? "selected" : ""}>:${escapeHtml(e.name)}: (Server)</option>`),
+          ...presetEmojis.map(pe => `<option value="${pe}" ${draft.emoji === pe ? "selected" : ""}>${pe} Standard</option>`)
+        ].join("");
+
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            <div class="tk-studio-head">
+              <button id="tkBackTypes" class="tk-back-btn" type="button">&larr; Ticket types</button>
+              <h2 id="ttHeading">Edit ${escapeHtml(draft.name)}</h2>
+              <p class="muted" style="margin:0;">Configure how members open this type of ticket.</p>
+            </div>
+
+            <div class="tk-section" style="margin-top:0;">
+              <div class="split-actions">
+                <div>
+                  <h3 style="margin:0;font-size:16px;">General</h3>
+                  <p class="muted" style="margin:2px 0 0;font-size:12.5px;">Choose the ticket name and the button members use to open it.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button id="tkSaveTypeBtn" class="btn primary sm" type="button">Save Changes</button>
+                  <button id="tkDupTypeBtn" class="btn sm" type="button" ${types.length >= maxTypes ? "disabled" : ""}>Duplicate</button>
+                  <button id="tkDelTypeBtn" class="btn danger sm" type="button">Delete</button>
+                </div>
+              </div>
+
+              <div class="field">
+                <label>Name</label>
+                <input id="ttName" maxlength="60" value="${escapeHtml(draft.name)}" placeholder="Support Ticket" />
+                <span id="ttNameCount" class="tk-char-count">${(draft.name || "").length}/60 characters</span>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Button label</label>
+                <input id="ttBtnLabel" maxlength="80" value="${escapeHtml(draft.button_label)}" placeholder="Open Support Ticket" />
+              </div>
+
+              <div class="row" style="margin-top:12px;">
+                <div class="field">
+                  <label>Button emoji</label>
+                  <select id="ttEmojiSelect">${emojiOpts}</select>
+                </div>
+                <div class="field">
+                  <label>Or enter a Unicode / custom emoji</label>
+                  <input id="ttEmojiInput" maxlength="64" value="${escapeHtml(draft.emoji || "")}" placeholder="🎫 or <:name:id>" />
+                </div>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Button style</label>
+                <div class="tk-seg-4" id="ttStyleBar">
+                  ${["primary", "secondary", "success", "danger"].map(st => `
+                    <button class="tk-seg-btn ${draft.button_style === st ? "active" : ""}" data-style="${st}" type="button">${st.charAt(0).toUpperCase() + st.slice(1)}</button>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="tk-section">
+              <h3 style="margin:0 0 2px;font-size:16px;">Access</h3>
+              <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Choose the ticket category and the roles that can access or are pinged.</p>
+
+              <div class="field">
+                <label>Ticket category</label>
+                <select id="ttCat">${categoryOptions(draft.category_id, g.categories)}</select>
+                <span class="tk-char-count">New ticket channels are created inside this category.</span>
+              </div>
+
+              <div style="margin-top:14px;">
+                <div class="section-title-bar" style="margin-bottom:4px;">
+                  <label style="font-size:12px;color:var(--muted);font-weight:600;">Staff roles</label>
+                  <span id="ttStaffCount" class="muted" style="font-size:12px;">${draft.staff_role_ids.length}/5</span>
+                </div>
+                <div class="tk-role-picker">
+                  <input id="ttStaffSearch" class="quick-inp" placeholder="Search server roles" />
+                  <div id="ttStaffResults" class="tk-role-results"></div>
+                </div>
+                <div id="ttStaffChips" class="tk-role-chips"></div>
+              </div>
+
+              <div style="margin-top:14px;">
+                <div class="section-title-bar" style="margin-bottom:4px;">
+                  <label style="font-size:12px;color:var(--muted);font-weight:600;">Ping roles</label>
+                  <span id="ttPingCount" class="muted" style="font-size:12px;">${draft.ping_role_ids.length}/5</span>
+                </div>
+                <div class="tk-role-picker">
+                  <input id="ttPingSearch" class="quick-inp" placeholder="Search server roles" />
+                  <div id="ttPingResults" class="tk-role-results"></div>
+                </div>
+                <div id="ttPingChips" class="tk-role-chips"></div>
+              </div>
+            </div>
+
+            <div class="tk-section">
+              <div class="split-actions" style="margin-bottom:4px;">
+                <div>
+                  <h3 style="margin:0;font-size:16px;">Intake form</h3>
+                  <p class="muted" style="margin:2px 0 0;font-size:12.5px;">Set up questions members answer in a modal before opening this ticket.</p>
+                </div>
+                <label style="display:inline-flex;align-items:center;gap:10px;cursor:pointer;">
+                  <span id="ttIntakeBadge" class="pill mod" style="${draft.intake_enabled ? "background:rgba(52,211,153,0.16);color:var(--emerald);" : ""}">${draft.intake_enabled ? "Enabled" : "Disabled"}</span>
+                  <span class="switch"><input id="ttIntakeToggle" type="checkbox" ${draft.intake_enabled ? "checked" : ""} /><span class="slider"></span></span>
+                </label>
+              </div>
+              <div id="ttIntakeEditor" class="${draft.intake_enabled ? "" : "hidden"}">
+                <div id="ttQuestionsList"></div>
+                <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;">
+                  <span id="ttQCount" class="muted" style="font-size:12px;">${draft.intake_questions.length}/5 questions</span>
+                  <button id="ttAddQBtn" class="btn sm" type="button">+ Add Question</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="tk-section">
+              <h3 style="margin:0 0 2px;font-size:16px;">Container welcome message</h3>
+              <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Customize the message members see inside a new ticket.</p>
+
+              <div class="field">
+                <label>Welcome text</label>
+                <textarea id="ttWelcomeText" rows="4" maxlength="3500" placeholder="Welcome {user}. Staff will be with you shortly.">${escapeHtml(draft.welcome_text || "")}</textarea>
+                <span id="ttWelcomeCount" class="tk-char-count">${(draft.welcome_text || "").length}/3500 characters &bull; Variables are supported.</span>
+                <div>
+                  ${["{user}", "{username}", "{server}", "{ticket}", "{type}"].map(v => `<button class="tk-var-pill" data-var="${v}" type="button">${v}</button>`).join("")}
+                </div>
+              </div>
+
+              <div class="row" style="margin-top:12px;">
+                <div class="field">
+                  <label>Thumbnail URL (HTTPS)</label>
+                  <input id="ttThumbUrl" value="${escapeHtml(draft.welcome_thumbnail_url || "")}" placeholder="https://example.com/icon.png" />
+                </div>
+                <div class="field">
+                  <label>Image URL (HTTPS)</label>
+                  <input id="ttImageUrl" value="${escapeHtml(draft.welcome_image_url || "")}" placeholder="https://example.com/banner.png" />
+                </div>
+              </div>
+
+              <div style="margin-top:16px;">
+                <label style="display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;">Live preview</label>
+                <div id="ttLivePreview"></div>
+              </div>
+            </div>
+
+            <div style="margin-top:16px;display:flex;justify-content:flex-end;gap:10px;">
+              <button id="tkSaveTypeBottomBtn" class="btn primary" type="button">Save Ticket Type</button>
+            </div>
+          </div>
+        `;
+
+        const renderRoleSelector = (listKey, searchId, resultsId, chipsId, countId) => {
+          const searchEl = document.getElementById(searchId);
+          const resEl = document.getElementById(resultsId);
+          const chipsEl = document.getElementById(chipsId);
+          const countEl = document.getElementById(countId);
+
+          const drawChips = () => {
+            const ids = draft[listKey];
+            countEl.textContent = `${ids.length}/5`;
+            chipsEl.innerHTML = ids.map(rid => {
+              const r = allRoles.find(x => String(x.id) === String(rid));
+              const rName = r ? r.name : `Role ${rid}`;
+              const rCol = r && r.color ? r.color : "#7c8ca8";
+              return `<span class="tk-role-chip"><span class="tk-role-dot" style="background:${escapeHtml(rCol)};"></span><span>@${escapeHtml(rName)}</span><button type="button" data-rm-role="${escapeHtml(rid)}">&times;</button></span>`;
+            }).join("") || `<span class="muted" style="font-size:12px;">No roles selected.</span>`;
+            chipsEl.querySelectorAll("[data-rm-role]").forEach(b => {
+              b.onclick = () => {
+                draft[listKey] = draft[listKey].filter(id => id !== b.dataset.rmRole);
+                drawChips();
+                drawDropdown();
+              };
+            });
+          };
+
+          const drawDropdown = () => {
+            const q = (searchEl.value || "").trim().toLowerCase();
+            const chosen = new Set(draft[listKey]);
+            const matches = allRoles.filter(r => !chosen.has(String(r.id)) && (!q || r.name.toLowerCase().includes(q))).slice(0, 12);
+            if (!matches.length) {
+              resEl.innerHTML = `<div style="padding:8px 12px;font-size:12px;color:var(--muted);">No matching roles available.</div>`;
+              return;
+            }
+            resEl.innerHTML = matches.map(r => `
+              <button class="tk-role-opt" data-add-role="${escapeHtml(r.id)}" type="button">
+                <span class="tk-role-dot" style="background:${escapeHtml(r.color || "#7c8ca8")};"></span>
+                <span>@${escapeHtml(r.name)}</span>
+              </button>
+            `).join("");
+            resEl.querySelectorAll("[data-add-role]").forEach(btn => {
+              btn.onclick = () => {
+                if (draft[listKey].length >= 5) {
+                  showToast("Maximum of 5 roles reached.");
+                  return;
+                }
+                draft[listKey].push(btn.dataset.addRole);
+                searchEl.value = "";
+                resEl.classList.remove("open");
+                drawChips();
+              };
+            });
+          };
+
+          searchEl.onfocus = () => { drawDropdown(); resEl.classList.add("open"); };
+          searchEl.oninput = () => { drawDropdown(); resEl.classList.add("open"); };
+          searchEl.onblur = () => setTimeout(() => resEl.classList.remove("open"), 180);
+          drawChips();
+        };
+
+        renderRoleSelector("staff_role_ids", "ttStaffSearch", "ttStaffResults", "ttStaffChips", "ttStaffCount");
+        renderRoleSelector("ping_role_ids", "ttPingSearch", "ttPingResults", "ttPingChips", "ttPingCount");
+
+        const renderQuestions = () => {
+          const listEl = document.getElementById("ttQuestionsList");
+          const countEl = document.getElementById("ttQCount");
+          const addBtn = document.getElementById("ttAddQBtn");
+          countEl.textContent = `${draft.intake_questions.length}/5 questions`;
+          addBtn.disabled = draft.intake_questions.length >= 5;
+          listEl.innerHTML = draft.intake_questions.map((q, idx) => `
+            <div class="tk-q-card">
+              <div class="row">
+                <div class="field">
+                  <label>Question ${idx + 1} Label</label>
+                  <input class="tt-q-label" data-idx="${idx}" maxlength="45" value="${escapeHtml(q.label || "")}" placeholder="What is your issue?" />
+                </div>
+                <div class="field" style="max-width:150px;">
+                  <label>Answer Style</label>
+                  <select class="tt-q-style" data-idx="${idx}">
+                    <option value="short" ${q.style !== "paragraph" ? "selected" : ""}>Short</option>
+                    <option value="paragraph" ${q.style === "paragraph" ? "selected" : ""}>Paragraph</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Placeholder (optional)</label>
+                  <input class="tt-q-ph" data-idx="${idx}" maxlength="100" value="${escapeHtml(q.placeholder || "")}" placeholder="Order ID, details..." />
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;padding-bottom:6px;">
+                  <label style="display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer;">
+                    <input type="checkbox" class="tt-q-req" data-idx="${idx}" ${q.required !== false ? "checked" : ""} style="width:auto;" /> Required
+                  </label>
+                  <button class="btn danger sm tt-q-rm" data-idx="${idx}" type="button">&times;</button>
+                </div>
+              </div>
+            </div>
+          `).join("") || `<div class="muted" style="font-size:12.5px;margin-top:8px;">No intake questions added yet. Click + Add Question below.</div>`;
+          listEl.querySelectorAll(".tt-q-label").forEach(i => { i.oninput = () => { draft.intake_questions[Number(i.dataset.idx)].label = i.value; }; });
+          listEl.querySelectorAll(".tt-q-style").forEach(s => { s.onchange = () => { draft.intake_questions[Number(s.dataset.idx)].style = s.value; }; });
+          listEl.querySelectorAll(".tt-q-ph").forEach(i => { i.oninput = () => { draft.intake_questions[Number(i.dataset.idx)].placeholder = i.value; }; });
+          listEl.querySelectorAll(".tt-q-req").forEach(c => { c.onchange = () => { draft.intake_questions[Number(c.dataset.idx)].required = c.checked; }; });
+          listEl.querySelectorAll(".tt-q-rm").forEach(b => {
+            b.onclick = () => {
+              draft.intake_questions.splice(Number(b.dataset.idx), 1);
+              renderQuestions();
+            };
+          });
+        };
+        renderQuestions();
+
+        document.getElementById("ttIntakeToggle").onchange = (e) => {
+          draft.intake_enabled = e.target.checked;
+          const badge = document.getElementById("ttIntakeBadge");
+          badge.textContent = draft.intake_enabled ? "Enabled" : "Disabled";
+          badge.style.background = draft.intake_enabled ? "rgba(52,211,153,0.16)" : "";
+          badge.style.color = draft.intake_enabled ? "var(--emerald)" : "";
+          document.getElementById("ttIntakeEditor").classList.toggle("hidden", !draft.intake_enabled);
+          if (draft.intake_enabled && !draft.intake_questions.length) {
+            draft.intake_questions.push({ label: "How can our team help?", placeholder: "Share context or IDs...", style: "paragraph", required: true });
+            renderQuestions();
+          }
+        };
+        document.getElementById("ttAddQBtn").onclick = () => {
+          if (draft.intake_questions.length >= 5) return;
+          draft.intake_questions.push({ label: "", placeholder: "", style: "short", required: true });
+          renderQuestions();
+        };
+
+        const renderLivePreview = () => {
+          const previewEl = document.getElementById("ttLivePreview");
+          const rawTxt = document.getElementById("ttWelcomeText").value || "Welcome {user}. Staff will be with you shortly.";
+          const nameVal = document.getElementById("ttName").value || draft.name || "Support Ticket";
+          const safeThumb = safeHttpsUrl(document.getElementById("ttThumbUrl").value);
+          const safeImg = safeHttpsUrl(document.getElementById("ttImageUrl").value);
+          const formatted = escapeHtml(rawTxt)
+            .replace(/\n/g, "<br>")
+            .replace(/\{user\}/g, `<span class="tk-preview-mention">@Member</span>`)
+            .replace(/\{username\}/g, `<strong>Member</strong>`)
+            .replace(/\{server\}/g, `<strong>${escapeHtml(g.name)}</strong>`)
+            .replace(/\{ticket\}/g, `<code>#0001</code>`)
+            .replace(/\{type\}/g, `<strong>${escapeHtml(nameVal)}</strong>`)
+            .replace(/\{topic\}/g, `<strong>${escapeHtml(nameVal)}</strong>`);
+          previewEl.innerHTML = `
+            <div class="tk-preview-embed">
+              <div style="min-width:0;">
+                <div style="font-size:14.5px;font-weight:750;color:#fff;margin-bottom:6px;">Ticket #0001 &mdash; ${escapeHtml(nameVal)}</div>
+                <div style="font-size:13.2px;color:#e2e8f0;line-height:1.5;word-break:break-word;">${formatted}</div>
+                ${safeImg ? `<img class="tk-preview-img" src="${escapeHtml(safeImg)}" alt="Preview banner" />` : ""}
+              </div>
+              ${safeThumb ? `<img class="tk-preview-thumb" src="${escapeHtml(safeThumb)}" alt="Thumbnail" />` : ""}
+            </div>
+          `;
+        };
+        renderLivePreview();
+
+        document.getElementById("ttName").oninput = (e) => {
+          draft.name = e.target.value;
+          document.getElementById("ttNameCount").textContent = `${e.target.value.length}/60 characters`;
+          document.getElementById("ttHeading").textContent = `Edit ${e.target.value || "Ticket Type"}`;
+          renderLivePreview();
+        };
+        document.getElementById("ttBtnLabel").oninput = (e) => { draft.button_label = e.target.value; };
+        document.getElementById("ttEmojiSelect").onchange = (e) => {
+          draft.emoji = e.target.value;
+          document.getElementById("ttEmojiInput").value = e.target.value;
+        };
+        document.getElementById("ttEmojiInput").oninput = (e) => { draft.emoji = e.target.value; };
+        document.querySelectorAll("#ttStyleBar .tk-seg-btn").forEach(btn => {
+          btn.onclick = () => {
+            draft.button_style = btn.dataset.style;
+            document.querySelectorAll("#ttStyleBar .tk-seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+          };
+        });
+        document.getElementById("ttWelcomeText").oninput = (e) => {
+          document.getElementById("ttWelcomeCount").innerHTML = `${e.target.value.length}/3500 characters &bull; Variables are supported.`;
+          renderLivePreview();
+        };
+        document.getElementById("ttThumbUrl").oninput = renderLivePreview;
+        document.getElementById("ttImageUrl").oninput = renderLivePreview;
+        document.querySelectorAll(".tk-var-pill").forEach(btn => {
+          btn.onclick = () => {
+            const ta = document.getElementById("ttWelcomeText");
+            const pos = ta.selectionStart ?? ta.value.length;
+            ta.value = ta.value.slice(0, pos) + btn.dataset.var + ta.value.slice(pos);
+            ta.dispatchEvent(new Event("input"));
+          };
+        });
+
+        const saveCurrentType = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({
+                action: "save_type",
+                type_id: draft.id,
+                name: document.getElementById("ttName").value,
+                button_label: document.getElementById("ttBtnLabel").value,
+                emoji: document.getElementById("ttEmojiInput").value.trim(),
+                button_style: draft.button_style,
+                category_id: document.getElementById("ttCat").value || null,
+                staff_role_ids: draft.staff_role_ids,
+                ping_role_ids: draft.ping_role_ids,
+                intake_enabled: draft.intake_enabled,
+                intake_questions: draft.intake_questions,
+                welcome_text: document.getElementById("ttWelcomeText").value,
+                welcome_thumbnail_url: document.getElementById("ttThumbUrl").value.trim(),
+                welcome_image_url: document.getElementById("ttImageUrl").value.trim()
+              })
+            });
+            showToast("Saved ticket type.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+
+        document.getElementById("tkBackTypes").onclick = () => { state.ticketSubView = "types"; renderTickets(g); };
+        document.getElementById("tkSaveTypeBtn").onclick = saveCurrentType;
+        document.getElementById("tkSaveTypeBottomBtn").onclick = saveCurrentType;
+        document.getElementById("tkDupTypeBtn").onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({ action: "duplicate_type", type_id: draft.id })
+            });
+            if (res.ticket_type && res.ticket_type.id) state.ticketEditTypeId = res.ticket_type.id;
+            showToast("Duplicated ticket type.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.getElementById("tkDelTypeBtn").onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({ action: "delete_type", type_id: draft.id })
+            });
+            state.ticketEditTypeId = null;
+            state.ticketSubView = "types";
+            showToast("Deleted ticket type.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        return;
+      }
+
+      if (sub === "panels") {
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            <div class="tk-studio-head">
+              <button id="tkBackHome" class="tk-back-btn" type="button">&larr; Tickets</button>
+              <h2>Panels</h2>
+              <p class="muted" style="margin:0;">Create interactive panels members can use to open tickets.</p>
+            </div>
+            <div class="split-actions" style="margin-bottom:8px;">
+              <div>
+                <strong style="font-size:15px;">Configured Panels</strong>
+                <div class="muted" style="font-size:12.5px;">${panelList.length}/10 configured</div>
+              </div>
+              <button id="tkCreatePanelBtn" class="btn primary" type="button" ${panelList.length >= 10 ? "disabled" : ""}>+ Create panel</button>
+            </div>
+            <div class="tk-studio-list">
+              ${panelList.length ? panelList.map((p, idx) => {
+                const modeLabel = p.mode === "select" ? "Select menu" : "Buttons";
+                const chObj = (g.text_channels || []).find(c => String(c.id) === String(p.channel_id || ""));
+                const chLabel = chObj ? `#${chObj.name}` : "Not sent yet";
+                const tCount = Array.isArray(p.type_ids) && p.type_ids.length ? p.type_ids.length : types.length;
+                return `
+                  <button class="tk-studio-card tk-open-panel" data-pid="${escapeHtml(p.panel_id)}" type="button">
+                    <div class="tk-studio-num">${idx + 1}</div>
+                    <div class="tk-studio-main">
+                      <div class="tk-studio-title">${escapeHtml(p.name || p.panel_id)}</div>
+                      <div class="tk-studio-sub">${modeLabel} &middot; ${tCount} ticket type${tCount === 1 ? "" : "s"} &middot; ${escapeHtml(chLabel)}</div>
+                    </div>
+                    <div class="tk-studio-chev">&rsaquo;</div>
+                  </button>
+                `;
+              }).join("") : `
+                <div class="tk-section" style="text-align:center;">
+                  <p class="muted" style="margin:0;">No panels created yet. Click <strong>+ Create panel</strong> to build your ticket panel.</p>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+        document.getElementById("tkBackHome").onclick = () => { state.ticketSubView = "home"; renderTickets(g); };
+        document.getElementById("tkCreatePanelBtn").onclick = async () => {
+          try {
+            const res = await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({
+                action: "save_panel",
+                name: panelList.length === 0 ? "Tickets" : `Tickets ${panelList.length + 1}`,
+                title: "{panel.name}",
+                mode: types.length > 1 ? "select" : "buttons",
+                placeholder: "Choose a ticket type",
+                description: "Need assistance from our team? Select a ticket option below to open a private conversation.",
+                type_ids: types.map(x => String(x.id))
+              })
+            });
+            if (res.panel && res.panel.panel_id) {
+              state.ticketEditPanelId = res.panel.panel_id;
+              state.ticketSubView = "edit_panel";
+            }
+            showToast("Created ticket panel.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.querySelectorAll(".tk-open-panel").forEach(btn => {
+          btn.onclick = () => {
+            state.ticketEditPanelId = btn.dataset.pid;
+            state.ticketSubView = "edit_panel";
+            renderTickets(g);
+          };
+        });
+        return;
+      }
+
+      if (sub === "edit_panel") {
+        const src = panelsMap[String(state.ticketEditPanelId || "")];
+        if (!src) {
+          state.ticketSubView = "panels";
+          renderTickets(g);
+          return;
+        }
+        const draft = JSON.parse(JSON.stringify(src));
+        draft.mode = draft.mode === "select" ? "select" : "buttons";
+        draft.type_ids = Array.isArray(draft.type_ids) ? draft.type_ids.map(String) : types.map(x => String(x.id));
+
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            <div class="tk-studio-head">
+              <button id="tkBackPanels" class="tk-back-btn" type="button">&larr; Panels</button>
+              <h2 id="tpHeading">Edit ${escapeHtml(draft.name || draft.panel_id)}</h2>
+              <p class="muted" style="margin:0;">Configure a panel members can use to open tickets.</p>
+              <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
+                <select id="tpSendChannel" class="quick-inp" style="max-width:210px;">${channelOptions(draft.channel_id, g.text_channels)}</select>
+                <button id="tkSendPanelBtn" class="btn primary sm" type="button">Send to channel</button>
+                <button id="tkLinkPanelBtn" class="btn sm" type="button" ${draft.message_id ? "" : "disabled"}>Replace with link</button>
+                <button id="tkSavePanelBtn" class="btn sm" type="button">Save Changes</button>
+                <button id="tkDelPanelBtn" class="btn danger sm" type="button">Delete</button>
+              </div>
+            </div>
+
+            <div class="tk-section" style="margin-top:0;">
+              <h3 style="margin:0 0 2px;font-size:16px;">Panel</h3>
+              <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Set the panel name and the message shown above its ticket options.</p>
+
+              <div class="field">
+                <label>Name</label>
+                <input id="tpName" maxlength="60" value="${escapeHtml(draft.name || "")}" placeholder="Tickets" />
+                <span id="tpNameCount" class="tk-char-count">${(draft.name || "").length}/60 characters</span>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Panel title</label>
+                <input id="tpTitle" maxlength="100" value="${escapeHtml(draft.title ?? "{panel.name}")}" placeholder="{panel.name}" />
+                <span class="tk-char-count">Leave empty to hide it. Supports {panel.name} and {title.default}.</span>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Mode</label>
+                <div class="seg-pills" id="tpModeBar">
+                  <button class="seg-pill ${draft.mode === "buttons" ? "active" : ""}" data-mode="buttons" type="button">Buttons</button>
+                  <button class="seg-pill ${draft.mode === "select" ? "active" : ""}" data-mode="select" type="button">Select menu</button>
+                </div>
+              </div>
+
+              <div id="tpPlaceholderWrap" class="field ${draft.mode === "select" ? "" : "hidden"}" style="margin-top:12px;">
+                <label>Select-menu placeholder</label>
+                <input id="tpPlaceholder" maxlength="150" value="${escapeHtml(draft.placeholder || "Choose a ticket type")}" placeholder="Choose a ticket type" />
+                <span id="tpPhCount" class="tk-char-count">${(draft.placeholder || "Choose a ticket type").length}/150 characters</span>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Message</label>
+                <textarea id="tpDesc" rows="4" maxlength="2000" placeholder="Need assistance from our team? Choose a ticket option below.">${escapeHtml(draft.description || "")}</textarea>
+              </div>
+
+              <div style="margin-top:14px;">
+                <label style="display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;">Included Ticket Types</label>
+                <div id="tpTypePills" class="ev-pill-grid">
+                  ${types.length ? types.map(tt => {
+                    const active = draft.type_ids.includes(String(tt.id));
+                    return `<button class="ev-pill ${active ? "on" : ""}" data-tid="${escapeHtml(tt.id)}" type="button">${tt.emoji ? escapeHtml(tt.emoji) + " " : ""}${escapeHtml(tt.name)}</button>`;
+                  }).join("") : `<span class="muted" style="font-size:12.5px;">Create at least one Ticket Type first.</span>`}
+                </div>
+              </div>
+
+              <div style="margin-top:16px;">
+                <label style="display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;">Live panel preview</label>
+                <div id="tpLivePreview"></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        const renderPanelPreview = () => {
+          const prevEl = document.getElementById("tpLivePreview");
+          const rawTitle = (document.getElementById("tpTitle").value || "").trim();
+          const pName = document.getElementById("tpName").value || "Tickets";
+          const resolvedTitle = rawTitle.replace(/\{panel\.name\}/g, pName).replace(/\{title\.default\}/g, "Vedica Support Desk");
+          const msgBody = document.getElementById("tpDesc").value || "";
+          const chosenTypes = types.filter(x => draft.type_ids.includes(String(x.id)));
+          const activeTypes = chosenTypes.length ? chosenTypes : types;
+          const styleColors = { primary: "#5865f2", secondary: "#4f545c", success: "#248046", danger: "#da373c" };
+          const controlsHtml = draft.mode === "select"
+            ? `<div style="margin-top:10px;background:#111827;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:9px 12px;color:#cbd5e1;font-size:13px;display:flex;justify-content:space-between;align-items:center;"><span>${escapeHtml(document.getElementById("tpPlaceholder").value || "Choose a ticket type")}</span><span>&#9662;</span></div>`
+            : `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">${activeTypes.map(tt => `<span style="background:${styleColors[tt.button_style] || "#4f545c"};color:#fff;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:650;">${tt.emoji ? escapeHtml(tt.emoji) + " " : ""}${escapeHtml(tt.button_label || tt.name)}</span>`).join("") || `<span class="muted" style="font-size:12px;">No ticket types selected</span>`}</div>`;
+
+          prevEl.innerHTML = `
+            <div class="tk-preview-embed" style="grid-template-columns:1fr;">
+              <div>
+                ${resolvedTitle ? `<div style="font-size:15px;font-weight:750;color:#fff;margin-bottom:5px;">${escapeHtml(resolvedTitle)}</div>` : ""}
+                <div style="font-size:13.2px;color:#e2e8f0;line-height:1.5;">${escapeHtml(msgBody).replace(/\n/g, "<br>")}</div>
+                ${controlsHtml}
+              </div>
+            </div>
+          `;
+        };
+        renderPanelPreview();
+
+        document.getElementById("tpName").oninput = (e) => {
+          draft.name = e.target.value;
+          document.getElementById("tpNameCount").textContent = `${e.target.value.length}/60 characters`;
+          document.getElementById("tpHeading").textContent = `Edit ${e.target.value || "Panel"}`;
+          renderPanelPreview();
+        };
+        document.getElementById("tpTitle").oninput = renderPanelPreview;
+        document.getElementById("tpDesc").oninput = renderPanelPreview;
+        document.getElementById("tpPlaceholder").oninput = (e) => {
+          document.getElementById("tpPhCount").textContent = `${e.target.value.length}/150 characters`;
+          renderPanelPreview();
+        };
+        document.querySelectorAll("#tpModeBar .seg-pill").forEach(btn => {
+          btn.onclick = () => {
+            draft.mode = btn.dataset.mode;
+            document.querySelectorAll("#tpModeBar .seg-pill").forEach(b => b.classList.toggle("active", b === btn));
+            document.getElementById("tpPlaceholderWrap").classList.toggle("hidden", draft.mode !== "select");
+            renderPanelPreview();
+          };
+        });
+        document.querySelectorAll("#tpTypePills .ev-pill").forEach(btn => {
+          btn.onclick = () => {
+            const tid = btn.dataset.tid;
+            if (draft.type_ids.includes(tid)) draft.type_ids = draft.type_ids.filter(x => x !== tid);
+            else draft.type_ids.push(tid);
+            btn.classList.toggle("on");
+            renderPanelPreview();
+          };
+        });
+
+        const buildPanelPayload = (actionName, extra = {}) => Object.assign({
+          action: actionName,
+          panel_id: draft.panel_id,
+          name: document.getElementById("tpName").value,
+          title: document.getElementById("tpTitle").value,
+          mode: draft.mode,
+          placeholder: document.getElementById("tpPlaceholder").value,
+          description: document.getElementById("tpDesc").value,
+          type_ids: draft.type_ids,
+          channel_id: document.getElementById("tpSendChannel").value || null
+        }, extra);
+
+        document.getElementById("tkBackPanels").onclick = () => { state.ticketSubView = "panels"; renderTickets(g); };
+        document.getElementById("tkSavePanelBtn").onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify(buildPanelPayload("save_panel")) });
+            showToast("Saved panel settings.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.getElementById("tkSendPanelBtn").onclick = async () => {
+          const chVal = document.getElementById("tpSendChannel").value;
+          if (!chVal) { showToast("Select a destination text channel first."); return; }
+          try {
+            const res = await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify(buildPanelPayload("publish_panel", { channel_id: chVal }))
+            });
+            showToast(res.message || "Sent ticket panel to channel.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.getElementById("tkLinkPanelBtn").onclick = async () => {
+          const chVal = document.getElementById("tpSendChannel").value;
+          if (!chVal) { showToast("Select a destination text channel first."); return; }
+          try {
+            const res = await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify(buildPanelPayload("publish_panel", { channel_id: chVal, replace_with_link: true }))
+            });
+            showToast(res.message || "Sent panel link card to channel.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        document.getElementById("tkDelPanelBtn").onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, {
+              method: "POST",
+              body: JSON.stringify({ action: "delete_panel", panel_id: draft.panel_id })
+            });
+            state.ticketEditPanelId = null;
+            state.ticketSubView = "panels";
+            showToast("Deleted panel.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+        return;
+      }
+
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          <div class="tk-studio-head">
+            <button id="tkBackHome" class="tk-back-btn" type="button">&larr; Tickets</button>
+            <h2>Tracked Tickets</h2>
+            <p class="muted" style="margin:0;">Inspect active or recently closed tickets and close/delete threads cleanly.</p>
+          </div>
+          <div class="card-grid">
+            ${openList.length ? openList.map(tk => `
+              <div class="subcard">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+                  <strong>Ticket #${String(tk.number).padStart(4, "0")}</strong>
+                  <span class="pill mod" style="${tk.status === "open" ? "background:rgba(52,211,153,0.16);color:var(--emerald);" : ""}">${escapeHtml(tk.status)}</span>
+                </div>
+                <span class="muted">Topic: ${escapeHtml(tk.topic)}</span>
+                <span class="muted">Opener ID: <code>${escapeHtml(tk.opener_id)}</code></span>
+                <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap;">
+                  ${tk.status === "open" && tk.channel_id ? `<button class="btn sm tk-act-close" data-cid="${escapeHtml(tk.channel_id)}" type="button">Close</button>` : ""}
+                  ${tk.channel_id ? `<button class="btn danger sm tk-act-del" data-cid="${escapeHtml(tk.channel_id)}" type="button">Delete</button>` : ""}
+                </div>
+              </div>
+            `).join("") : `<div class="muted">No active tracked tickets right now.</div>`}
+          </div>
+        </div>
+      `;
+      document.getElementById("tkBackHome").onclick = () => { state.ticketSubView = "home"; renderTickets(g); };
+      document.querySelectorAll(".tk-act-close").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify({ action: "close_ticket", channel_id: btn.dataset.cid }) });
+            showToast("Closed ticket and archived transcript.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
+      document.querySelectorAll(".tk-act-del").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify({ action: "delete_ticket", channel_id: btn.dataset.cid }) });
+            showToast("Archived transcript and deleted ticket channel.");
+            await loadGuild();
+          } catch (err) { showToast(err.message); }
+        };
+      });
     }
 
     function renderSelfRoles(g) {

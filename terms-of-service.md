@@ -26,7 +26,7 @@ Vedica provides server protection, moderation, and community management tools, i
 Server Owners and delegated staff (`Extra Owners`, `Trusted Admins`, support agents, and whitelisted moderators) are **solely responsible** for:
 1. Reviewing and configuring Access Hub whitelists, Verification Gate roles/channel overwrites, minimum account-age filters, Anti-Raid enforcement actions, support roles, log channels, and Anti-Nuke/AutoMod rules carefully.
 2. Any moderation actions, verification approvals/kicks, raid lockdowns, temporary role expirations, sticky messages, quarantines, bans, role changes, giveaways, ticket archives, or auto-replies triggered by their server configuration or staff team.
-3. Ensuring they have proper authority inside their Discord server before running destructive actions such as Clean Rebuild restores (`/backup load ... clean`), `/antinuke restore`, `/nuke`, or `/ticket delete`.
+3. Ensuring they have proper authority inside their Discord server before running destructive actions such as Clean Rebuild restores (`/backup load ... clean`), `/antinuke restore`, `/nuke`, or `/delete`.
 4. Keeping Backup Codes restricted to authorized Server Owners and snapshot creators—Anti-Nuke and Backup Vault features operate on a best-effort basis within Discord API limits, and snapshots must not be sold, redistributed, or abused across unauthorized servers.
 
 ---
