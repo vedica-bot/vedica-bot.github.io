@@ -3042,30 +3042,53 @@
         srvTabContent.innerHTML = `<div class="surface-card"><h2>Anti-Nuke Guardian</h2><div class="notice">Only Server Owners or Extra Owners can edit Anti-Nuke settings here.</div></div>`;
         return;
       }
+      const cfg = an.config || {};
+      const strictOn = cfg.strict_mode !== false;
+      const revertGuildOn = cfg.revert_server_edits !== false;
+      const blockEscOn = cfg.block_role_escalation !== false;
+      const antiBotOn = cfg.anti_bot_add !== false;
       srvTabContent.innerHTML = `
         <div class="surface-card">
-          <h2>Anti-Nuke Guardian</h2>
-          <p class="muted" style="margin-bottom:14px;">Stop rogue admins wiping channels, roles, webhooks, or mass-banning members.</p>
+          <h2>Anti-Nuke Guardian (Wick-Strict)</h2>
+          <p class="muted" style="margin-bottom:14px;">Stop rogue admins wiping channels, roles, webhooks, editing server settings, escalating role permissions, adding bots, or mass-banning members.</p>
           <div class="row">
             <label class="toggle-row" style="flex:1;min-width:240px;">
               <span style="font-weight:650;">Anti-Nuke Protection Enabled</span>
               <span class="switch">
-                <input id="anEnabled" type="checkbox" ${an.config.enabled ? "checked" : ""} ${an.can_disable ? "" : "disabled"} />
+                <input id="anEnabled" type="checkbox" ${cfg.enabled ? "checked" : ""} ${an.can_disable ? "" : "disabled"} />
                 <span class="slider"></span>
               </span>
             </label>
             <div class="field">
               <label>Punishment Mode</label>
               <div class="seg-pills" id="anModePills">
-                <button class="seg-pill danger ${an.config.action_mode === "ban" ? "active" : ""}" data-mode="ban" type="button">Immediate Ban</button>
-                <button class="seg-pill ${an.config.action_mode !== "ban" ? "active" : ""}" data-mode="quarantine" type="button">Quarantine Isolation</button>
+                <button class="seg-pill danger ${cfg.action_mode === "ban" ? "active" : ""}" data-mode="ban" type="button">Immediate Ban</button>
+                <button class="seg-pill ${cfg.action_mode !== "ban" ? "active" : ""}" data-mode="quarantine" type="button">Quarantine Isolation</button>
               </div>
-              <input id="anMode" type="hidden" value="${escapeHtml(an.config.action_mode || "quarantine")}" />
+              <input id="anMode" type="hidden" value="${escapeHtml(cfg.action_mode || "ban")}" />
             </div>
           </div>
+          <div class="card-grid" style="margin-top:12px;">
+            <label class="toggle-row">
+              <div><div style="font-size:13.5px;font-weight:650;">Wick Zero-Tolerance Mode</div><div class="muted" style="font-size:11.5px;">1-strike ban/quarantine on deletions, bans, webhooks, prunes &amp; tampering.</div></div>
+              <span class="switch"><input id="anStrict" type="checkbox" ${strictOn ? "checked" : ""} /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div><div style="font-size:13.5px;font-weight:650;">Auto-Revert Server Edits</div><div class="muted" style="font-size:11.5px;">Revert unauthorized server name, verification &amp; filter edits immediately.</div></div>
+              <span class="switch"><input id="anRevertGuild" type="checkbox" ${revertGuildOn ? "checked" : ""} /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div><div style="font-size:13.5px;font-weight:650;">Block Role Escalation</div><div class="muted" style="font-size:11.5px;">Strip self-granted / dangerous roles &amp; revert role perm edits immediately.</div></div>
+              <span class="switch"><input id="anBlockEsc" type="checkbox" ${blockEscOn ? "checked" : ""} /><span class="slider"></span></span>
+            </label>
+            <label class="toggle-row">
+              <div><div style="font-size:13.5px;font-weight:650;">Anti-Bot-Add Shield</div><div class="muted" style="font-size:11.5px;">Auto-ban unauthorized bots invited by non-whitelisted admins &amp; punish inviter.</div></div>
+              <span class="switch"><input id="anAntiBot" type="checkbox" ${antiBotOn ? "checked" : ""} /><span class="slider"></span></span>
+            </label>
+          </div>
           <div class="row" style="margin-top:12px;">
-            <div class="field"><label>Burst Threshold (1-20 actions)</label><input id="anThreshold" type="number" min="1" max="20" value="${Number(an.config.threshold || 3)}" /></div>
-            <div class="field"><label>Time Window (5-60 seconds)</label><input id="anWindow" type="number" min="5" max="60" value="${Number(an.config.window_seconds || 15)}" /></div>
+            <div class="field"><label>Burst Threshold (1-20 actions)</label><input id="anThreshold" type="number" min="1" max="20" value="${Number(cfg.threshold || 3)}" /></div>
+            <div class="field"><label>Time Window (5-60 seconds)</label><input id="anWindow" type="number" min="5" max="60" value="${Number(cfg.window_seconds || 15)}" /></div>
           </div>
           <div style="margin-top:16px;"><button id="saveAnBtn" class="btn primary" type="button">Save Anti-Nuke Config</button></div>
         </div>
@@ -3083,6 +3106,10 @@
             body: JSON.stringify({
               enabled: document.getElementById("anEnabled").checked,
               action_mode: document.getElementById("anMode").value,
+              strict_mode: document.getElementById("anStrict").checked,
+              revert_server_edits: document.getElementById("anRevertGuild").checked,
+              block_role_escalation: document.getElementById("anBlockEsc").checked,
+              anti_bot_add: document.getElementById("anAntiBot").checked,
               threshold: Number(document.getElementById("anThreshold").value),
               window_seconds: Number(document.getElementById("anWindow").value)
             })
