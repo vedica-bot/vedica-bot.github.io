@@ -86,4 +86,4 @@ Vedica is intended solely for users who meet the minimum age required to use Dis
 ## 9. Contact & Policy Updates
 
 We may update this Privacy Policy as new features are added; the **Last Updated** date at the top indicates the latest revision.  
-For privacy questions or data deletion requests, contact the developer on Discord at **`@soxhmmm`**.
+For privacy questions or data deletion requests, contact the developer on Discord at **`@soxhmmm`** or join the [Vedica Support Server](https://discord.gg/PqX3YXfh3g).

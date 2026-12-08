@@ -60,4 +60,4 @@ Server Owners and delegated staff (`Extra Owners`, `Trusted Admins`, support age
 ## 7. Governing Changes & Contact
 
 - Continued use of Vedica after updates to these Terms constitutes acceptance of the revised Terms.
-- For questions, bug reports, or support inquiries, contact the developer on Discord at **`@soxhmmm`**.
+- For questions, bug reports, or support inquiries, contact the developer on Discord at **`@soxhmmm`** or join the [Vedica Support Server](https://discord.gg/PqX3YXfh3g).

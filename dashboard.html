@@ -853,6 +853,14 @@
         <a class="nav-pill" href="./docs.html#privacy-policy">Privacy Policy</a>
         <a class="nav-pill" href="./docs.html#terms-of-service">Terms of Service</a>
         <a
+          class="nav-pill"
+          href="https://discord.gg/PqX3YXfh3g"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Support Server
+        </a>
+        <a
           class="nav-pill invite-cta"
           href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands"
           target="_blank"
@@ -4026,6 +4034,7 @@
           return;
         }
         const draft = JSON.parse(JSON.stringify(src));
+        draft.style = draft.style === "embed" ? "embed" : "container";
         draft.mode = draft.mode === "select" ? "select" : "buttons";
         draft.type_ids = Array.isArray(draft.type_ids) ? draft.type_ids.map(String) : types.map(x => String(x.id));
 
@@ -4038,6 +4047,7 @@
               <div style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px;">
                 <select id="tpSendChannel" class="quick-inp" style="max-width:210px;">${channelOptions(draft.channel_id, g.text_channels)}</select>
                 <button id="tkSendPanelBtn" class="btn primary sm" type="button">Send to channel</button>
+                <button id="tkUpdatePanelBtn" class="btn sm" type="button" ${draft.message_id ? "" : "disabled"}>Update live</button>
                 <button id="tkLinkPanelBtn" class="btn sm" type="button" ${draft.message_id ? "" : "disabled"}>Replace with link</button>
                 <button id="tkSavePanelBtn" class="btn sm" type="button">Save Changes</button>
                 <button id="tkDelPanelBtn" class="btn danger sm" type="button">Delete</button>
@@ -4046,12 +4056,21 @@
 
             <div class="tk-section" style="margin-top:0;">
               <h3 style="margin:0 0 2px;font-size:16px;">Panel</h3>
-              <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Set the panel name and the message shown above its ticket options.</p>
+              <p class="muted" style="margin:0 0 12px;font-size:12.5px;">Design your panel with Discord Components V2 Containers, full Markdown, banner images, and buttons or dropdowns.</p>
 
               <div class="field">
                 <label>Name</label>
                 <input id="tpName" maxlength="60" value="${escapeHtml(draft.name || "")}" placeholder="Tickets" />
                 <span id="tpNameCount" class="tk-char-count">${(draft.name || "").length}/60 characters</span>
+              </div>
+
+              <div class="field" style="margin-top:12px;">
+                <label>Panel Style</label>
+                <div class="seg-pills" id="tpStyleBar">
+                  <button class="seg-pill ${draft.style === "container" ? "active" : ""}" data-style="container" type="button">Modern Container</button>
+                  <button class="seg-pill ${draft.style === "embed" ? "active" : ""}" data-style="embed" type="button">Classic Embed</button>
+                </div>
+                <span class="tk-char-count">Modern Container renders Discord Components V2 (rounded card, banner gallery, inline dropdown/buttons, and muted footer).</span>
               </div>
 
               <div class="field" style="margin-top:12px;">
@@ -4075,9 +4094,38 @@
               </div>
 
               <div class="field" style="margin-top:12px;">
-                <label>Message</label>
-                <textarea id="tpDesc" rows="4" maxlength="2000" placeholder="Need assistance from our team? Choose a ticket option below.">${escapeHtml(draft.description || "")}</textarea>
+                <label>Message (Markdown supported: ## Heading, &gt; Quote, **Bold**, &lt;:emoji:id&gt;)</label>
+                <textarea id="tpDesc" rows="5" maxlength="3500" placeholder="Need assistance from our team? Choose a ticket option below.">${escapeHtml(draft.description || "")}</textarea>
+                <span id="tpDescCount" class="tk-char-count">${(draft.description || "").length}/3500 characters</span>
               </div>
+
+              <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:12px;">
+                <div class="field">
+                  <label>Banner Image URL (HTTPS)</label>
+                  <input id="tpImageUrl" type="url" maxlength="500" value="${escapeHtml(draft.image_url || "")}" placeholder="https://example.com/tickets-banner.png" />
+                </div>
+                <div class="field">
+                  <label>Thumbnail URL (Optional, HTTPS)</label>
+                  <input id="tpThumbUrl" type="url" maxlength="500" value="${escapeHtml(draft.thumbnail_url || "")}" placeholder="https://example.com/icon.png" />
+                </div>
+                <div class="field">
+                  <label>Footer Text</label>
+                  <input id="tpFooter" maxlength="120" value="${escapeHtml(draft.footer_text ?? "Powered by Vedica")}" placeholder="Powered by Vedica" />
+                </div>
+                <div class="field">
+                  <label>Accent Color (Optional #RRGGBB)</label>
+                  <div style="display:flex;gap:8px;align-items:center;">
+                    <input id="tpAccentPick" type="color" value="${/^#[0-9a-f]{6}$/i.test(draft.accent_color || "") ? escapeHtml(draft.accent_color) : "#5865f2"}" style="width:42px;height:36px;padding:2px;border-radius:8px;cursor:pointer;" />
+                    <input id="tpAccent" maxlength="7" value="${escapeHtml(draft.accent_color || "")}" placeholder="Default" style="flex:1;" />
+                    <button id="tpAccentClear" class="btn sm" type="button">Clear</button>
+                  </div>
+                </div>
+              </div>
+
+              <label class="toggle-row" style="margin-top:12px;">
+                <span>Auto-append Available Ticket Types list inside panel body</span>
+                <input id="tpShowTypes" type="checkbox" ${draft.show_types_list ? "checked" : ""} />
+              </label>
 
               <div style="margin-top:14px;">
                 <label style="display:block;font-size:12px;color:var(--muted);font-weight:600;margin-bottom:6px;">Included Ticket Types</label>
@@ -4097,26 +4145,81 @@
           </div>
         `;
 
+        const safeHttpsUrl = (raw) => {
+          const val = String(raw || "").trim();
+          return /^https:\/\/[^\s<>"']+$/i.test(val) ? val : "";
+        };
+
+        const formatDiscordMdPreview = (raw) => {
+          const lines = String(raw || "").split("\n");
+          let out = "";
+          let inQuote = false;
+          const inlineMd = (s) => escapeHtml(s)
+            .replace(/&lt;(a?):([a-zA-Z0-9_]+):(\d+)&gt;/g, (_, a, name, id) => `<img src="https://cdn.discordapp.com/emojis/${id}.${a ? "gif" : "png"}?size=40" alt=":${escapeHtml(name)}:" style="width:18px;height:18px;vertical-align:-3px;" />`)
+            .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>")
+            .replace(/\*(.+?)\*/g, "<em>$1</em>")
+            .replace(/`([^`]+)`/g, '<code style="background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:4px;font-size:12px;">$1</code>');
+          for (const line of lines) {
+            if (line.startsWith("&gt; ") || line.startsWith("> ")) {
+              if (!inQuote) {
+                out += '<div style="border-left:3px solid rgba(255,255,255,0.28);padding-left:10px;margin:4px 0;color:#cbd5e1;">';
+                inQuote = true;
+              }
+              out += `<div>${inlineMd(line.replace(/^>\s?/, ""))}</div>`;
+              continue;
+            }
+            if (inQuote) { out += "</div>"; inQuote = false; }
+            if (line.startsWith("## ")) {
+              out += `<div style="font-size:15px;font-weight:750;color:#fff;margin:4px 0;">${inlineMd(line.slice(3))}</div>`;
+            } else if (line.startsWith("### ")) {
+              out += `<div style="font-size:13.8px;font-weight:700;color:#f8fafc;margin:3px 0;">${inlineMd(line.slice(4))}</div>`;
+            } else if (line.startsWith("-# ")) {
+              out += `<div style="font-size:11.5px;color:#94a3b8;margin-top:3px;">${inlineMd(line.slice(3))}</div>`;
+            } else if (!line.trim()) {
+              out += '<div style="height:6px;"></div>';
+            } else {
+              out += `<div>${inlineMd(line)}</div>`;
+            }
+          }
+          if (inQuote) out += "</div>";
+          return out;
+        };
+
         const renderPanelPreview = () => {
           const prevEl = document.getElementById("tpLivePreview");
           const rawTitle = (document.getElementById("tpTitle").value || "").trim();
           const pName = document.getElementById("tpName").value || "Tickets";
           const resolvedTitle = rawTitle.replace(/\{panel\.name\}/g, pName).replace(/\{title\.default\}/g, "Vedica Support Desk");
           const msgBody = document.getElementById("tpDesc").value || "";
+          const safeBanner = safeHttpsUrl(document.getElementById("tpImageUrl").value);
+          const safeThumb = safeHttpsUrl(document.getElementById("tpThumbUrl").value);
+          const footerVal = (document.getElementById("tpFooter").value || "").trim();
+          const accentVal = (document.getElementById("tpAccent").value || "").trim();
+          const showAuto = document.getElementById("tpShowTypes").checked;
           const chosenTypes = types.filter(x => draft.type_ids.includes(String(x.id)));
           const activeTypes = chosenTypes.length ? chosenTypes : types;
           const styleColors = { primary: "#5865f2", secondary: "#4f545c", success: "#248046", danger: "#da373c" };
+          const autoListHtml = (showAuto && activeTypes.length)
+            ? `<div style="margin-top:8px;"><strong>Available Ticket Types</strong>${activeTypes.map(tt => `<div style="margin-top:2px;">${tt.emoji ? escapeHtml(tt.emoji) + " " : "&bull; "}<strong>${escapeHtml(tt.name)}</strong></div>`).join("")}</div>`
+            : "";
           const controlsHtml = draft.mode === "select"
-            ? `<div style="margin-top:10px;background:#111827;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:9px 12px;color:#cbd5e1;font-size:13px;display:flex;justify-content:space-between;align-items:center;"><span>${escapeHtml(document.getElementById("tpPlaceholder").value || "Choose a ticket type")}</span><span>&#9662;</span></div>`
-            : `<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">${activeTypes.map(tt => `<span style="background:${styleColors[tt.button_style] || "#4f545c"};color:#fff;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:650;">${tt.emoji ? escapeHtml(tt.emoji) + " " : ""}${escapeHtml(tt.button_label || tt.name)}</span>`).join("") || `<span class="muted" style="font-size:12px;">No ticket types selected</span>`}</div>`;
+            ? `<div style="margin-top:12px;background:#111827;border:1px solid rgba(255,255,255,0.14);border-radius:8px;padding:9px 12px;color:#cbd5e1;font-size:13px;display:flex;justify-content:space-between;align-items:center;"><span>${escapeHtml(document.getElementById("tpPlaceholder").value || "Choose a ticket type")}</span><span>&#9662;</span></div>`
+            : `<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">${activeTypes.map(tt => `<span style="background:${styleColors[tt.button_style] || "#4f545c"};color:#fff;padding:6px 12px;border-radius:6px;font-size:12.5px;font-weight:650;">${tt.emoji ? escapeHtml(tt.emoji) + " " : ""}${escapeHtml(tt.button_label || tt.name)}</span>`).join("") || `<span class="muted" style="font-size:12px;">No ticket types selected</span>`}</div>`;
+
+          const borderLeft = draft.style === "embed"
+            ? `4px solid ${/^#[0-9a-f]{6}$/i.test(accentVal) ? accentVal : "var(--cyan)"}`
+            : (/^#[0-9a-f]{6}$/i.test(accentVal) ? `4px solid ${accentVal}` : "1px solid rgba(255,255,255,0.09)");
 
           prevEl.innerHTML = `
-            <div class="tk-preview-embed" style="grid-template-columns:1fr;">
-              <div>
-                ${resolvedTitle ? `<div style="font-size:15px;font-weight:750;color:#fff;margin-bottom:5px;">${escapeHtml(resolvedTitle)}</div>` : ""}
-                <div style="font-size:13.2px;color:#e2e8f0;line-height:1.5;">${escapeHtml(msgBody).replace(/\n/g, "<br>")}</div>
+            <div class="tk-preview-embed" style="border-left:${borderLeft};grid-template-columns:${safeThumb ? "minmax(0,1fr) auto" : "1fr"};border-radius:12px;background:#191d28;">
+              <div style="min-width:0;">
+                ${resolvedTitle ? `<div style="font-size:17px;font-weight:800;color:#fff;margin-bottom:6px;">${escapeHtml(resolvedTitle)}</div>` : ""}
+                <div style="font-size:13.3px;color:#e2e8f0;line-height:1.5;">${formatDiscordMdPreview(msgBody)}${autoListHtml}</div>
+                ${safeBanner ? `<img class="tk-preview-img" src="${escapeHtml(safeBanner)}" alt="Panel banner" style="width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:12px;" />` : ""}
                 ${controlsHtml}
+                ${footerVal ? `<div style="margin-top:10px;font-size:11.5px;color:#94a3b8;">${escapeHtml(footerVal)}</div>` : ""}
               </div>
+              ${safeThumb ? `<img class="tk-preview-thumb" src="${escapeHtml(safeThumb)}" alt="Thumbnail" />` : ""}
             </div>
           `;
         };
@@ -4129,11 +4232,34 @@
           renderPanelPreview();
         };
         document.getElementById("tpTitle").oninput = renderPanelPreview;
-        document.getElementById("tpDesc").oninput = renderPanelPreview;
+        document.getElementById("tpDesc").oninput = (e) => {
+          document.getElementById("tpDescCount").textContent = `${e.target.value.length}/3500 characters`;
+          renderPanelPreview();
+        };
+        document.getElementById("tpImageUrl").oninput = renderPanelPreview;
+        document.getElementById("tpThumbUrl").oninput = renderPanelPreview;
+        document.getElementById("tpFooter").oninput = renderPanelPreview;
+        document.getElementById("tpAccentPick").oninput = (e) => {
+          document.getElementById("tpAccent").value = e.target.value;
+          renderPanelPreview();
+        };
+        document.getElementById("tpAccent").oninput = renderPanelPreview;
+        document.getElementById("tpAccentClear").onclick = () => {
+          document.getElementById("tpAccent").value = "";
+          renderPanelPreview();
+        };
+        document.getElementById("tpShowTypes").onchange = renderPanelPreview;
         document.getElementById("tpPlaceholder").oninput = (e) => {
           document.getElementById("tpPhCount").textContent = `${e.target.value.length}/150 characters`;
           renderPanelPreview();
         };
+        document.querySelectorAll("#tpStyleBar .seg-pill").forEach(btn => {
+          btn.onclick = () => {
+            draft.style = btn.dataset.style;
+            document.querySelectorAll("#tpStyleBar .seg-pill").forEach(b => b.classList.toggle("active", b === btn));
+            renderPanelPreview();
+          };
+        });
         document.querySelectorAll("#tpModeBar .seg-pill").forEach(btn => {
           btn.onclick = () => {
             draft.mode = btn.dataset.mode;
@@ -4157,12 +4283,32 @@
           panel_id: draft.panel_id,
           name: document.getElementById("tpName").value,
           title: document.getElementById("tpTitle").value,
+          style: draft.style,
           mode: draft.mode,
           placeholder: document.getElementById("tpPlaceholder").value,
           description: document.getElementById("tpDesc").value,
+          image_url: document.getElementById("tpImageUrl").value.trim(),
+          thumbnail_url: document.getElementById("tpThumbUrl").value.trim(),
+          footer_text: document.getElementById("tpFooter").value,
+          accent_color: document.getElementById("tpAccent").value.trim(),
+          show_types_list: document.getElementById("tpShowTypes").checked,
           type_ids: draft.type_ids,
           channel_id: document.getElementById("tpSendChannel").value || null
         }, extra);
+
+        const updBtn = document.getElementById("tkUpdatePanelBtn");
+        if (updBtn) {
+          updBtn.onclick = async () => {
+            try {
+              const res = await api(`/api/guild/${g.id}/tickets`, {
+                method: "POST",
+                body: JSON.stringify(buildPanelPayload("publish_panel", { edit_existing: true }))
+              });
+              showToast(res.message || "Updated live ticket panel.");
+              await loadGuild();
+            } catch (err) { showToast(err.message); }
+          };
+        }
 
         document.getElementById("tkBackPanels").onclick = () => { state.ticketSubView = "panels"; renderTickets(g); };
         document.getElementById("tkSavePanelBtn").onclick = async () => {
