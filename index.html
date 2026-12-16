@@ -1136,9 +1136,11 @@
       .stat-cell:nth-child(2) { border-bottom: 1px solid var(--border); }
     }
 
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+    }
     @media (max-width: 720px) {
       .container, .navbar-inner { padding: 0 16px; }
-      .nav-links { display: none; }
       .btn-sm { padding: 6px 10px; font-size: 12.5px; }
       .hero { padding: 52px 0 48px; }
       .hero h1 { font-size: clamp(26px, 7.2vw, 34px); }
@@ -1169,10 +1171,10 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#features">Features</a>
         <a href="#modules">Modules</a>
+        <a href="#showcase-video">Showcase</a>
+        <a href="#faq">FAQ</a>
         <a href="./docs.html">Docs</a>
-        <a href="./dashboard.html">Dashboard</a>
         <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
-        <a href="#invite">Invite</a>
       </nav>
 
       <div class="nav-actions">
@@ -1203,8 +1205,9 @@
           </div>
           <div class="hero-meta">
             <span>Prefix <code>v.</code> &amp; slash commands</span>
-            <span>70+ structured commands</span>
+            <span>170+ structured commands</span>
             <span>SQLite schema snapshots</span>
+            <span id="liveBotStatus">24/7 Discord Guardian</span>
           </div>
         </div>
 
@@ -1541,6 +1544,80 @@
       </div>
     </section>
 
+    <section class="section section-band" id="showcase-video">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">Video Walkthrough</div>
+          <h2>Watch Vedica in Action</h2>
+          <p>See Anti-Nuke protection, Quarantine isolation, Components V2 ticket panels, and the Web Dashboard working together live.</p>
+        </div>
+        <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:14px;border:1px solid var(--border);background:#080c16;">
+          <iframe
+            src="https://www.youtube.com/embed/iaKoZEMo2k4"
+            title="Vedica Discord Bot Showcase"
+            style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="changelog">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">What's New</div>
+          <h2>Recent Releases &amp; New Modules</h2>
+          <p>Active updates shipped directly from community feedback and <code>/bugreport</code>.</p>
+        </div>
+        <div class="modules-grid">
+          <div class="module-card">
+            <h3>Web Appeals &amp; Bug Reports</h3>
+            <p>Private single-use HMAC links for <code>/appeal</code> (Ban &amp; Quarantine review buttons) and <code>/bugreport</code> Aurora Crystal form.</p>
+          </div>
+          <div class="module-card">
+            <h3>Invite Tracker &amp; Alt Link</h3>
+            <p><code>/invites</code> tracks member-to-inviter attribution, leaves, and flags suspicious new accounts (<code>&lt; 7d</code>) on join.</p>
+          </div>
+          <div class="module-card">
+            <h3>Join-to-Create TempVC</h3>
+            <p><code>/tempvc setup</code> spawns private voice rooms with live Lock, Hide, Limit, Rename, and Claim Ownership controls.</p>
+          </div>
+          <div class="module-card">
+            <h3>Cases, Notes &amp; Boosters</h3>
+            <p><code>/case</code> history, <code>/notes</code> staff records, <code>/schedule</code> recurring posts, <code>/booster</code> custom roles, and Onboarding-safe Anti-Nuke.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-band" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <div class="kicker">FAQ</div>
+          <h2>Common Questions</h2>
+          <p>Quick answers on permissions, Anti-Nuke safety, and server backups.</p>
+        </div>
+        <div class="modules-grid">
+          <div class="module-card">
+            <h3>Why should Vedica's role sit near the top?</h3>
+            <p>Discord only lets Vedica ban, quarantine, or strip roles from accounts whose highest role sits below Vedica's top role.</p>
+          </div>
+          <div class="module-card">
+            <h3>How does 2FA / Access Hub protect commands?</h3>
+            <p>Sensitive commands require both native Discord permissions and explicit user/role approval inside <code>/access</code> (or Extra Owner status).</p>
+          </div>
+          <div class="module-card">
+            <h3>Will Discord Onboarding trigger Anti-Nuke?</h3>
+            <p>No — regular members choosing non-dangerous Onboarding or Channels &amp; Roles tags are automatically allowed while privilege escalation stays blocked.</p>
+          </div>
+          <div class="module-card">
+            <h3>Can I restore a layout into another server?</h3>
+            <p>Yes. Save a compressed SQLite snapshot with <code>/backup create</code>, copy your 8-char Backup Code, and run <code>/backup load</code> in the target server.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section class="closing-cta" id="bottom-cta">
       <div class="container">
         <h2>Ready when your server is.</h2>
@@ -1599,8 +1676,7 @@
           <h4>Documentation &amp; Legal</h4>
           <ul>
             <li><a href="./docs.html">Documentation Home</a></li>
-            <li><a href="./docs.html#privacy-policy">Privacy Policy (Docs)</a></li>
-            <li><a href="./docs.html#terms-of-service">Terms of Service (Docs)</a></li>
+            <li><a href="./docs.html#faq">FAQ &amp; Troubleshooting</a></li>
             <li><a href="./privacy-policy.html">Privacy Policy</a></li>
             <li><a href="./terms-of-service.html">Terms of Service</a></li>
           </ul>

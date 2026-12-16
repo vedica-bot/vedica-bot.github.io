@@ -975,15 +975,17 @@
           <label class="ctrl-label" for="searchInput">Search All Commands (press <code>/</code>)</label>
           <input id="searchInput" type="text" placeholder="Search by command, subcommand, alias, permission, or description..." />
         </div>
-        <div>
-          <label class="ctrl-label" for="prefixInput">Prefix</label>
-          <input id="prefixInput" type="text" maxlength="4" value="v." style="width: 90px;" />
-        </div>
-        <div>
-          <label class="ctrl-label">Command Style</label>
-          <div class="seg-group" role="group" aria-label="Command style">
-            <button id="modeSlash" class="seg-btn active" type="button">Slash (/)</button>
-            <button id="modePrefix" class="seg-btn" type="button">Prefix</button>
+        <div style="display:flex;gap:12px;align-items:end;flex-wrap:wrap;grid-column:span 2;">
+          <div>
+            <label class="ctrl-label" for="prefixInput">Prefix</label>
+            <input id="prefixInput" type="text" maxlength="4" value="v." style="width: 90px;" />
+          </div>
+          <div>
+            <label class="ctrl-label">Command Style</label>
+            <div class="seg-group" role="group" aria-label="Command style">
+              <button id="modeSlash" class="seg-btn active" type="button">Slash (/)</button>
+              <button id="modePrefix" class="seg-btn" type="button">Prefix</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1399,6 +1401,60 @@
       { mod: "Community", cmd: "starboard toggle", aliases: ["star toggle"], access: "staff", accessLabel: "Manage Server", desc: "Enable or disable the Starboard module.", args: [
         { name: "state", placeholder: "on", optional: true }
       ] },
+      { mod: "Community", cmd: "booster", aliases: ["boostrole", "vanityrole"], access: "everyone", accessLabel: "Server Boosters", desc: "Claim or customize your personal Server Booster vanity role & color.", args: [
+        { name: "name", placeholder: "Phoenix", optional: true },
+        { name: "color", placeholder: "#4de3ff", optional: true }
+      ] },
+      { mod: "Community", cmd: "booster setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Enable/disable Booster Custom Roles and optionally set a hierarchy anchor role.", args: [
+        { name: "state", placeholder: "on" },
+        { name: "anchor_role", placeholder: "@Booster", optional: true }
+      ] },
+      { mod: "Community", cmd: "booster remove", aliases: [], access: "everyone", accessLabel: "Server Boosters", desc: "Delete your custom Server Booster role.", args: [] },
+
+      // Moderation & Cases
+      { mod: "Moderation", cmd: "case", aliases: ["modcase", "cases"], access: "staff", accessLabel: "Warn Access", desc: "Inspect a moderation case by ID or view recent server cases.", args: [
+        { name: "case_id", placeholder: "12", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "case list", aliases: [], access: "staff", accessLabel: "Warn Access", desc: "List moderation cases for the server or a specific member.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Moderation", cmd: "case edit", aliases: [], access: "staff", accessLabel: "Warn Access", desc: "Update the reason recorded on an existing moderation case.", args: [
+        { name: "case_id", placeholder: "12" },
+        { name: "reason", placeholder: "Updated context" }
+      ] },
+      { mod: "Moderation", cmd: "notes", aliases: ["note", "staffnote"], access: "staff", accessLabel: "Warn Access", desc: "View private staff-only notes recorded on a member.", args: [
+        { name: "member", placeholder: "@user" }
+      ] },
+      { mod: "Moderation", cmd: "notes add", aliases: [], access: "staff", accessLabel: "Warn Access", desc: "Add a private staff note to a member's record.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "note", placeholder: "Spammed invite links in VC chat" }
+      ] },
+      { mod: "Moderation", cmd: "notes remove", aliases: [], access: "staff", accessLabel: "Warn Access", desc: "Remove a specific staff note by ID.", args: [
+        { name: "member", placeholder: "@user" },
+        { name: "note_id", placeholder: "1" }
+      ] },
+
+      // Appeals & Invites & TempVC
+      { mod: "Appeals & Invites", cmd: "appeal", aliases: ["appeals"], access: "everyone", accessLabel: "Everyone", desc: "Get a private single-use appeal link or form to appeal a Ban or Quarantine.", args: [
+        { name: "server_id", placeholder: "123456789012345678", optional: true }
+      ] },
+      { mod: "Appeals & Invites", cmd: "appeal setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Set the staff review channel for Ban & Quarantine Appeal cards.", args: [
+        { name: "channel", placeholder: "#appeal-reviews" },
+        { name: "dm_on_punish", placeholder: "true", optional: true }
+      ] },
+      { mod: "Appeals & Invites", cmd: "appeal status", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "View pending Ban & Quarantine appeals awaiting staff review.", args: [] },
+      { mod: "Appeals & Invites", cmd: "invites", aliases: ["invtracker", "invitetracker"], access: "everyone", accessLabel: "Everyone", desc: "Check net invites, leaves, suspicious fake/alt invites, and who invited a member.", args: [
+        { name: "member", placeholder: "@user", optional: true }
+      ] },
+      { mod: "Appeals & Invites", cmd: "invites leaderboard", aliases: ["invtracker lb"], access: "everyone", accessLabel: "Everyone", desc: "Show the server's top inviters leaderboard.", args: [] },
+      { mod: "Appeals & Invites", cmd: "invites setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Set the log channel for invite tracking & suspicious new-account alerts.", args: [
+        { name: "channel", placeholder: "#invite-logs", optional: true }
+      ] },
+      { mod: "Appeals & Invites", cmd: "tempvc", aliases: ["jtc", "vc"], access: "everyone", accessLabel: "Everyone", desc: "Show Join-to-Create TempVC status or open live controls for your active voice room.", args: [] },
+      { mod: "Appeals & Invites", cmd: "tempvc setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Set the Join-to-Create hub voice channel for automatic temporary voice rooms.", args: [
+        { name: "hub_channel", placeholder: "Join to Create" }
+      ] },
+      { mod: "Appeals & Invites", cmd: "tempvc disable", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Disable Join-to-Create temporary voice rooms.", args: [] },
 
       // Utility
       { mod: "Utility", cmd: "dashboard", aliases: ["dash", "web"], access: "everyone", accessLabel: "Everyone", desc: "Open Vedica's interactive Web Command Dashboard and policy links.", args: [] },
@@ -1434,6 +1490,18 @@
       { mod: "Utility", cmd: "embed", aliases: ["announce"], access: "staff", accessLabel: "Channel Control", desc: "Design and send a stylized announcement embed via modal designer.", args: [
         { name: "channel", placeholder: "#announcements", optional: true }
       ] },
+      { mod: "Utility", cmd: "schedule", aliases: ["sched", "autopost"], access: "staff", accessLabel: "Manage Server", desc: "List active scheduled or recurring announcements.", args: [] },
+      { mod: "Utility", cmd: "schedule add", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Schedule a one-time or recurring announcement to any channel.", args: [
+        { name: "channel", placeholder: "#announcements" },
+        { name: "delay", placeholder: "2h" },
+        { name: "message", placeholder: "Event starts soon!" },
+        { name: "repeat_every", placeholder: "24h", optional: true }
+      ] },
+      { mod: "Utility", cmd: "schedule remove", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Cancel a scheduled announcement by ID.", args: [
+        { name: "post_id", placeholder: "1" }
+      ] },
+      { mod: "Utility", cmd: "bugreport", aliases: ["bug", "reportbug"], access: "everyone", accessLabel: "Everyone", desc: "Open a private single-use web form or Discord modal to report a bug.", args: [] },
+      { mod: "Utility", cmd: "team", aliases: ["staffteam", "teamvedica"], access: "everyone", accessLabel: "Everyone", desc: "Display the official Team Vedica Founders & Staff card.", args: [] },
       { mod: "Utility", cmd: "steal", aliases: ["addemoji", "stealemoji", "yoink"], access: "staff", accessLabel: "Manage Expressions", desc: "Add custom emoji(s) from another server (or by replying with v.steal) to this server.", args: [
         { name: "emoji", placeholder: "<:emoji:id>", optional: true },
         { name: "name", placeholder: "custom_name", optional: true }
@@ -2878,6 +2946,10 @@
       const evLabels = ev.event_labels || {};
       const sug = comm.suggestions || {};
       const star = comm.starboard || {};
+      const booster = comm.booster || {};
+      const appeals = comm.appeals || {};
+      const invites = comm.invites || {};
+      const tempvc = comm.tempvc || {};
 
       srvTabContent.innerHTML = `
         <div class="surface-card" style="margin-bottom:16px;">
@@ -2954,6 +3026,40 @@
             </div>
             <label class="toggle-row" style="margin-top:10px;"><span>Allow Self-Starring</span><span class="switch"><input id="starSelf" type="checkbox" ${star.self_star ? "checked" : ""} /><span class="slider"></span></span></label>
             <div style="margin-top:14px;"><button id="saveStarBtn" class="btn primary" type="button">Save Starboard</button></div>
+          </div>
+        </div>
+
+        <div class="desk-grid" style="margin-top:16px;">
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">Appeals, Invites, Booster &amp; TempVC</h3>
+            <p class="muted" style="margin:0 0 12px;font-size:12px;">Quick-configure review channels, Join-to-Create hub VC, and Server Booster perks.</p>
+            <div class="row">
+              <div class="field"><label>Appeal Review Channel</label><select id="appRevChan">${channelOptions(appeals.review_channel_id, g.text_channels)}</select></div>
+              <div class="field"><label>Invite Tracker Log Channel</label><select id="invLogChan">${channelOptions(invites.log_channel_id, g.text_channels)}</select></div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <div class="field"><label>TempVC Join-to-Create Hub</label><select id="tvcHubChan">${channelOptions(tempvc.hub_channel_id, g.voice_channels || [])}</select></div>
+              <div class="field"><label>Booster Role Anchor</label><select id="boostAnchor"><option value="">Bot Top Role</option>${(g.selfroles?.roles || []).map(r => `<option value="${escapeHtml(r.id)}" ${String(booster.anchor_role_id || "") === String(r.id) ? "selected" : ""}>@${escapeHtml(r.name)}</option>`).join("")}</select></div>
+            </div>
+            <div class="row" style="margin-top:10px;">
+              <label class="toggle-row" style="flex:1;"><span>Auto-DM Appeal Link</span><span class="switch"><input id="appDmOn" type="checkbox" ${appeals.dm_on_punish !== false ? "checked" : ""} /><span class="slider"></span></span></label>
+              <label class="toggle-row" style="flex:1;"><span>Booster Custom Roles</span><span class="switch"><input id="boostOn" type="checkbox" ${booster.enabled ? "checked" : ""} /><span class="slider"></span></span></label>
+              <label class="toggle-row" style="flex:1;"><span>TempVC Enabled</span><span class="switch"><input id="tvcOn" type="checkbox" ${tempvc.enabled ? "checked" : ""} /><span class="slider"></span></span></label>
+            </div>
+            <div style="margin-top:14px;"><button id="saveExtrasBtn" class="btn primary" type="button">Save Module Channels</button></div>
+          </div>
+
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">Announcement &amp; Embed Composer</h3>
+            <p class="muted" style="margin:0 0 12px;font-size:12px;">Compose and send a styled Vedica announcement embed straight to any channel.</p>
+            <div class="row">
+              <div class="field"><label>Target Channel</label><select id="annChan">${channelOptions("", g.text_channels)}</select></div>
+              <div class="field" style="max-width:140px;"><label>Accent Color</label><select id="annColor"><option value="cyan">Aurora Cyan</option><option value="violet">Violet</option><option value="emerald">Emerald</option><option value="amber">Amber</option><option value="crimson">Crimson</option></select></div>
+            </div>
+            <div class="field" style="margin-top:10px;"><label>Heading</label><input id="annTitle" maxlength="120" placeholder="Server Announcement" /></div>
+            <div class="field" style="margin-top:10px;"><label>Message</label><textarea id="annBody" rows="3" maxlength="3000" placeholder="Write your announcement or patch notes here..."></textarea></div>
+            <div class="field" style="margin-top:10px;"><label>Optional Image URL (HTTPS)</label><input id="annImg" type="url" placeholder="https://..." /></div>
+            <div style="margin-top:14px;"><button id="sendAnnBtn" class="btn primary" type="button">Send Announcement</button></div>
           </div>
         </div>
       `;
@@ -3041,6 +3147,50 @@
           });
           showToast("Saved Starboard settings.");
           await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("saveExtrasBtn").onclick = async () => {
+        try {
+          await api(`/api/guild/${g.id}/community`, {
+            method: "POST",
+            body: JSON.stringify({
+              appeals: {
+                review_channel_id: document.getElementById("appRevChan").value || null,
+                dm_on_punish: document.getElementById("appDmOn").checked
+              },
+              invites: {
+                log_channel_id: document.getElementById("invLogChan").value || null
+              },
+              tempvc: {
+                enabled: document.getElementById("tvcOn").checked,
+                hub_channel_id: document.getElementById("tvcHubChan").value || null
+              },
+              booster: {
+                enabled: document.getElementById("boostOn").checked,
+                anchor_role_id: document.getElementById("boostAnchor").value || null
+              }
+            })
+          });
+          showToast("Saved Appeals, Invites, Booster & TempVC settings.");
+          await loadGuild();
+        } catch (err) { showToast(err.message); }
+      };
+      document.getElementById("sendAnnBtn").onclick = async () => {
+        const channel_id = document.getElementById("annChan").value;
+        if (!channel_id) { showToast("Choose a target channel first."); return; }
+        try {
+          await api(`/api/guild/${g.id}/announce`, {
+            method: "POST",
+            body: JSON.stringify({
+              channel_id,
+              color: document.getElementById("annColor").value,
+              title: document.getElementById("annTitle").value.trim(),
+              message: document.getElementById("annBody").value.trim(),
+              image_url: document.getElementById("annImg").value.trim()
+            })
+          });
+          showToast("Announcement sent!");
+          document.getElementById("annBody").value = "";
         } catch (err) { showToast(err.message); }
       };
     }
