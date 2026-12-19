@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedica — Service Status</title>
+  <link rel="canonical" href="https://vedica-bot.github.io/status.html" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --surface: #0c111a;
+      --card: #101622;
+      --card-hover: #141c2b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.38);
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #f43f5e;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(880px 360px at 14% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(640px 320px at 88% 0%, rgba(16, 185, 129, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(7, 10, 16, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #041018;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav a {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .nav a:hover { border-color: var(--border-cyan); color: #fff; }
+    .nav a.active {
+      border-color: var(--border-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      color: #ecfeff;
+    }
+    .nav a.cta {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      border-color: transparent;
+      color: #041018;
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 44px 20px 80px;
+      animation: fadeUp 0.35s var(--ease) both;
+    }
+    .head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .head h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .head p { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), transform 0.14s var(--ease);
+    }
+    .btn:hover { border-color: var(--border-cyan); transform: translateY(-1px); }
+    .btn:active { transform: scale(0.97); }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      transition: border-color 0.18s var(--ease);
+    }
+    .card:hover { border-color: rgba(148, 163, 184, 0.28); }
+
+    .banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-left: 4px solid var(--emerald);
+    }
+    .banner.warn { border-left-color: var(--amber); }
+    .banner.down { border-left-color: var(--crimson); }
+    .banner-left { display: flex; align-items: center; gap: 14px; }
+    .pulse {
+      width: 12px;
+      height: 12px;
+      border-radius: 999px;
+      background: var(--emerald);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .pulse.warn { background: var(--amber); }
+    .pulse.down { background: var(--crimson); }
+    .banner-label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-weight: 600; }
+    .banner-title { font-size: 20px; font-weight: 700; }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    @media (max-width: 720px) { .kpi-grid { grid-template-columns: 1fr; } }
+    .kpi { margin-bottom: 0; }
+    .kpi .lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+    .kpi .val { font-size: 26px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
+    .kpi .sub { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .sec-title {
+      margin: 28px 0 12px;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--cyan);
+    }
+    .comp-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .comp-name { font-weight: 600; font-size: 15px; }
+    .comp-desc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #6ee7b7;
+    }
+    .status-pill.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.35);
+      color: #fcd34d;
+    }
+    .status-pill.down {
+      background: rgba(244, 63, 94, 0.12);
+      border-color: rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: currentColor; }
+
+    .bar-strip {
+      display: grid;
+      grid-template-columns: repeat(30, minmax(0, 1fr));
+      gap: 3px;
+      margin-top: 12px;
+    }
+    .bar-strip span {
+      height: 16px;
+      border-radius: 3px;
+      background: rgba(16, 185, 129, 0.85);
+    }
+    .bar-strip span.muted { background: rgba(148, 163, 184, 0.18); }
+    .bar-strip span.down { background: rgba(244, 63, 94, 0.85); }
+    .bar-strip span.warn { background: rgba(245, 158, 11, 0.85); }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .event-item {
+      display: grid;
+      grid-template-columns: 120px minmax(0, 1fr);
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .event-item:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (max-width: 600px) { .event-item { grid-template-columns: 1fr; gap: 4px; } }
+    .event-date { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .event-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .event-body { font-size: 13.5px; color: #cbd5e1; margin: 0; }
+    .tag {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .tag.ok { border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-dot">V</span>
+      <span>Vedica</span>
+    </a>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="./index.html">Home</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./dashboard.html">Dashboard</a>
+      <a href="./updates.html">Updates</a>
+      <a class="active" href="./status.html">Status</a>
+      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
+      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="head">
+      <div>
+        <h1>Service Status</h1>
+        <p id="statusDate">Live check of Vedica's bot, relay, and web services.</p>
+      </div>
+      <button id="refreshBtn" class="btn" type="button">Check Now</button>
+    </div>
+
+    <section id="overallBanner" class="card banner">
+      <div class="banner-left">
+        <span id="overallPulse" class="pulse warn"></span>
+        <div>
+          <div class="banner-label">Current Status</div>
+          <div id="overallTitle" class="banner-title">Checking live services...</div>
+        </div>
+      </div>
+      <div style="text-align:right;">
+        <div class="banner-label">Relay Latency</div>
+        <div id="relayPingVal" style="font-size:20px;font-weight:800;">-- ms</div>
+      </div>
+    </section>
+
+    <div class="kpi-grid">
+      <div class="card kpi">
+        <div class="lbl">Bot Region</div>
+        <div class="val">US East</div>
+        <div class="sub">Ashburn (~23 ms Discord WS)</div>
+      </div>
+      <div class="card kpi">
+        <div class="lbl">HTTPS Relay</div>
+        <div id="relayStateVal" class="val">Checking</div>
+        <div class="sub">bot-hosting.net TLS bridge</div>
+      </div>
+      <div class="card kpi">
+        <div class="lbl">Bot Link</div>
+        <div id="botStateVal" class="val">Checking</div>
+        <div class="sub">Outbound WebSocket tunnel</div>
+      </div>
+    </div>
+
+    <div class="sec-title">Core Services</div>
+
+    <div class="card">
+      <div class="comp-row">
+        <div>
+          <div class="comp-name">Discord Bot Gateway</div>
+          <div class="comp-desc">Slash &amp; prefix commands, Anti-Nuke, AutoMod, Backups</div>
+        </div>
+        <span id="pillBot" class="status-pill warn"><span class="status-dot"></span>Checking</span>
+      </div>
+      <div class="bar-strip" id="barsBot"></div>
+      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Live probe</span></div>
+    </div>
+
+    <div class="card">
+      <div class="comp-row">
+        <div>
+          <div class="comp-name">Web Dashboard &amp; HTTPS Relay</div>
+          <div class="comp-desc">OAuth2 login, server settings API, appeals &amp; bug reports</div>
+        </div>
+        <span id="pillRelay" class="status-pill warn"><span class="status-dot"></span>Checking</span>
+      </div>
+      <div class="bar-strip" id="barsRelay"></div>
+      <div class="bar-meta"><span>Recent checks</span><span id="metaRelay">Live probe</span></div>
+    </div>
+
+    <div class="card">
+      <div class="comp-row">
+        <div>
+          <div class="comp-name">Website &amp; Documentation</div>
+          <div class="comp-desc">Static hosting via GitHub Pages (HTTPS)</div>
+        </div>
+        <span class="status-pill"><span class="status-dot"></span>Operational</span>
+      </div>
+      <div class="bar-strip" id="barsSite"></div>
+      <div class="bar-meta"><span>GitHub Pages</span><span>Always on</span></div>
+    </div>
+
+    <div class="sec-title">Recent Maintenance &amp; Milestones</div>
+    <div class="card">
+      <div class="event-item">
+        <div class="event-date">19 Dec 2026</div>
+        <div>
+          <div class="event-title">HTTPS Relay &amp; Dashboard v3 Deployed</div>
+          <p class="event-body">Connected the Ashburn bot container to a dedicated HTTPS relay so the Web Dashboard stays online without exposing raw HTTP ports.</p>
+          <span class="tag ok">Resolved</span><span class="tag">relay</span><span class="tag">dashboard</span>
+        </div>
+      </div>
+      <div class="event-item">
+        <div class="event-date">18 Dec 2026</div>
+        <div>
+          <div class="event-title">Migrated Bot to US East (Ashburn)</div>
+          <p class="event-body">Moved Vedica from Europe (~150 ms) to Ashburn, Virginia, dropping Discord WebSocket ping to ~23 ms.</p>
+          <span class="tag ok">Completed</span><span class="tag">gateway</span><span class="tag">infra</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>Vedica Discord Bot • Status checks run directly from your browser against the live relay health endpoint.</footer>
+
+  <script>
+    const RELAY_HEALTH = "https://a71h9mc65p.apps.bot-hosting.cloud/_vedica_relay_health";
+    const HISTORY_KEY = "vedica_status_checks_v1";
+
+    function loadHistory(key) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}");
+        return Array.isArray(raw[key]) ? raw[key] : [];
+      } catch { return []; }
+    }
+
+    function saveHistory(key, status) {
+      try {
+        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}");
+        const arr = Array.isArray(raw[key]) ? raw[key] : [];
+        arr.push(status);
+        raw[key] = arr.slice(-30);
+        localStorage.setItem(HISTORY_KEY, JSON.stringify(raw));
+      } catch {}
+    }
+
+    function renderBars(elId, history, fallbackStatus) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      const items = history.slice(-30);
+      const padCount = Math.max(0, 30 - items.length);
+      let html = "";
+      for (let i = 0; i < padCount; i++) html += `<span class="${fallbackStatus === 'ok' ? '' : 'muted'}"></span>`;
+      for (const s of items) {
+        const cls = s === "ok" ? "" : s === "warn" ? "warn" : "down";
+        html += `<span class="${cls}"></span>`;
+      }
+      el.innerHTML = html;
+    }
+
+    function setPill(id, cls, label) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.className = "status-pill" + (cls ? " " + cls : "");
+      el.innerHTML = `<span class="status-dot"></span>${label}`;
+    }
+
+    async function runCheck() {
+      const banner = document.getElementById("overallBanner");
+      const pulse = document.getElementById("overallPulse");
+      const title = document.getElementById("overallTitle");
+      const pingEl = document.getElementById("relayPingVal");
+      const relayState = document.getElementById("relayStateVal");
+      const botState = document.getElementById("botStateVal");
+
+      document.getElementById("statusDate").textContent =
+        "Last checked: " + new Date().toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+
+      const start = performance.now();
+      try {
+        const res = await fetch(RELAY_HEALTH, { cache: "no-store" });
+        const ms = Math.round(performance.now() - start);
+        const data = await res.json();
+        pingEl.textContent = `${ms} ms`;
+
+        if (res.ok && data.ok && data.bot_connected) {
+          banner.className = "card banner";
+          pulse.className = "pulse";
+          title.textContent = "All Systems Operational";
+          relayState.textContent = "Online";
+          botState.textContent = "Connected";
+          setPill("pillBot", "", "Operational");
+          setPill("pillRelay", "", "Operational");
+          saveHistory("bot", "ok");
+          saveHistory("relay", "ok");
+          document.getElementById("metaBot").textContent = "Connected to relay";
+          document.getElementById("metaRelay").textContent = `${ms} ms HTTP`;
+        } else if (res.ok && data.ok) {
+          banner.className = "card banner warn";
+          pulse.className = "pulse warn";
+          title.textContent = "Relay Online — Bot Reconnecting";
+          relayState.textContent = "Online";
+          botState.textContent = "Reconnecting";
+          setPill("pillBot", "warn", "Reconnecting");
+          setPill("pillRelay", "", "Operational");
+          saveHistory("bot", "warn");
+          saveHistory("relay", "ok");
+        } else {
+          throw new Error("Bad response");
+        }
+      } catch {
+        pingEl.textContent = "Offline";
+        banner.className = "card banner down";
+        pulse.className = "pulse down";
+        title.textContent = "Relay Unreachable";
+        relayState.textContent = "Offline";
+        botState.textContent = "Unknown";
+        setPill("pillBot", "warn", "Unverified");
+        setPill("pillRelay", "down", "Offline");
+        saveHistory("relay", "down");
+      }
+
+      renderBars("barsBot", loadHistory("bot"), "muted");
+      renderBars("barsRelay", loadHistory("relay"), "muted");
+      renderBars("barsSite", [], "ok");
+    }
+
+    document.getElementById("refreshBtn").addEventListener("click", runCheck);
+    renderBars("barsSite", [], "ok");
+    runCheck();
+  </script>
+</body>
+</html>

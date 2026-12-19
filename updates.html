@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vedica — Update Logs</title>
+  <link rel="canonical" href="https://vedica-bot.github.io/updates.html" />
+  <style>
+    :root {
+      --bg: #070a10;
+      --card: #101622;
+      --card-hover: #151e2e;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.38);
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --amber: #f59e0b;
+      --crimson: #f43f5e;
+      --violet: #a78bfa;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background:
+        radial-gradient(880px 360px at 14% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
+        radial-gradient(640px 320px at 88% 0%, rgba(167, 139, 250, 0.07), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(7, 10, 16, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #041018;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav a {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .nav a:hover { border-color: var(--border-cyan); color: #fff; }
+    .nav a.active {
+      border-color: var(--border-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      color: #ecfeff;
+    }
+    .nav a.cta {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      border-color: transparent;
+      color: #041018;
+      font-weight: 700;
+    }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 46px 20px 80px;
+      animation: fadeUp 0.35s var(--ease) both;
+    }
+    .hero { text-align: center; margin-bottom: 30px; }
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 4.4vw, 46px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+    }
+    .hero p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    .filter-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 22px;
+    }
+    .search-input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #090e17;
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+      transition: border-color 0.18s var(--ease);
+    }
+    .search-input:focus { outline: none; border-color: var(--border-cyan); }
+    .filter-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cbd5e1;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease), color 0.16s var(--ease);
+    }
+    .pill:hover { border-color: var(--border-cyan); color: #fff; }
+    .pill.active {
+      border-color: var(--cyan);
+      background: rgba(34, 211, 238, 0.14);
+      color: #ecfeff;
+    }
+    .count { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
+
+    .u-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .u-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-cyan);
+      background: var(--card-hover);
+    }
+    .u-card.featured {
+      grid-column: 1 / -1;
+      border-color: rgba(34, 211, 238, 0.3);
+      background: linear-gradient(135deg, #101928 0%, #0d1420 100%);
+    }
+    .u-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .badge.Security { border-color: rgba(244, 63, 94, 0.4); background: rgba(244, 63, 94, 0.1); color: #fda4af; }
+    .badge.Infra { border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.1); color: #67e8f9; }
+    .badge.Dashboard { border-color: rgba(167, 139, 250, 0.4); background: rgba(167, 139, 250, 0.1); color: #ddd6fe; }
+    .badge.Commands { border-color: rgba(16, 185, 129, 0.4); background: rgba(16, 185, 129, 0.1); color: #6ee7b7; }
+    .badge.UI { border-color: rgba(245, 158, 11, 0.4); background: rgba(245, 158, 11, 0.1); color: #fcd34d; }
+
+    .u-title { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; }
+    .u-card.featured .u-title { font-size: 24px; }
+    .u-sum { margin: 0; color: var(--muted); font-size: 13.8px; flex: 1; }
+    .u-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+    }
+    .u-btn:hover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+
+    .modal-back {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 7, 12, 0.84);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-back.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 600px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: #0e1420;
+      border: 1px solid var(--border-cyan);
+      border-radius: 18px;
+      padding: 24px;
+      animation: fadeUp 0.22s var(--ease) both;
+    }
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .modal-head h2 { margin: 4px 0 0; font-size: 22px; }
+    .close-btn {
+      border: 1px solid var(--border);
+      background: #141c2b;
+      color: var(--text);
+      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .modal ul { padding-left: 18px; color: #cbd5e1; font-size: 14px; }
+    .modal li { margin-bottom: 8px; }
+    code {
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.22);
+      color: #a5f3fc;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12.5px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./index.html">
+      <span class="brand-dot">V</span>
+      <span>Vedica</span>
+    </a>
+    <nav class="nav" aria-label="Site navigation">
+      <a href="./index.html">Home</a>
+      <a href="./docs.html">Docs</a>
+      <a href="./dashboard.html">Dashboard</a>
+      <a class="active" href="./updates.html">Updates</a>
+      <a href="./status.html">Status</a>
+      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
+      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Update Logs</h1>
+      <p>New features, performance upgrades, and fixes shipped for Vedica.</p>
+    </div>
+
+    <section class="filter-card" aria-label="Filter updates">
+      <input id="searchInput" class="search-input" type="search" placeholder="Search updates..." />
+      <div class="filter-row">
+        <div id="catPills" class="pills"></div>
+        <span id="resultCount" class="count"></span>
+      </div>
+    </section>
+
+    <section id="updatesGrid" class="grid"></section>
+  </main>
+
+  <div id="modalBack" class="modal-back" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <div id="modalMeta" style="font-size:12px;color:var(--muted);"></div>
+          <h2 id="modalTitle"></h2>
+        </div>
+        <button id="modalClose" class="close-btn" type="button" aria-label="Close">&times;</button>
+      </div>
+      <div id="modalBadges" class="badges" style="margin-bottom:14px;"></div>
+      <ul id="modalPoints"></ul>
+    </div>
+  </div>
+
+  <footer>Vedica Discord Bot • Official Changelog &amp; Release Notes</footer>
+
+  <script>
+    const UPDATES = [
+      {
+        num: 8,
+        date: "2026-12-19",
+        title: "Low-Latency US East Migration & HTTPS Relay",
+        summary: "Moved Vedica to Ashburn (~23 ms WS ping) and brought the Web Dashboard back online via a dedicated HTTPS WebSocket relay.",
+        tags: ["Infra", "Dashboard"],
+        points: [
+          "Migrated the Discord bot host from Europe (~150 ms) to <code>Ashburn, US East</code> (~23 ms WebSocket ping).",
+          "Built a standalone HTTPS reverse relay (<code>relay_server.py</code> + <code>cogs/relay_client.py</code>) so the bot keeps zero-latency speed while the dashboard stays on permanent HTTPS.",
+          "Redesigned <code>dashboard.html</code> with a full-bleed app shell, sticky grouped sidebar, centered page headers, and smooth GPU-friendly transitions.",
+          "Removed duplicate Command Explorer tab — navigation links now go directly to <code>docs.html</code>.",
+          "Renamed navigation labels from Command Dashboard to <code>Dashboard</code> and added live <code>Status</code> &amp; <code>Updates</code> pages."
+        ]
+      },
+      {
+        num: 7,
+        date: "2026-12-19",
+        title: "AFK Scope Picker & Cleaner Command UI",
+        summary: "Choose Server-only or Global AFK with custom emoji buttons, plus shorter blockquote embeds across core cogs.",
+        tags: ["Commands", "UI"],
+        points: [
+          "Upgraded <code>/afk</code> with interactive <strong>This Server</strong> / <strong>Globally</strong> custom emoji buttons.",
+          "Added quick shortcuts: <code>/afk scope:</code> and prefix flags <code>-g</code> / <code>--global</code> and <code>-s</code> / <code>--server</code>.",
+          "Added per-server typo detection toggle via <code>/unknowncmd [on|off]</code> with smart <code>Did you mean...?</code> suggestions.",
+          "Restyled <code>/help</code>, AFK, Moderation, Anti-Nuke, AutoMod, Quarantine, and all shared notice/error embeds into a compact blockquote layout.",
+          "Converted owner-only <code>setavatar</code> and <code>setbanner</code> to prefix-only commands."
+        ]
+      },
+      {
+        num: 6,
+        date: "2026-12-18",
+        title: "DM-Only Backups & Winter Stealth Branding",
+        summary: "Server backups now deliver strictly to the Server Owner's DMs when enabled, alongside the Cyber-Falcon winter logo and banner.",
+        tags: ["Security", "UI"],
+        points: [
+          "Auto-backups now skip servers that do not have Anti-Nuke or Backup configured.",
+          "Backup summaries are delivered strictly to the Server Owner's DMs for stronger protection.",
+          "Updated Vedica's avatar and banner assets to the Winter Cyber-Falcon stealth theme."
+        ]
+      },
+      {
+        num: 5,
+        date: "2026-12-17",
+        title: "Role Ping Permissions & Custom Shortcut Commands",
+        summary: "Control exactly which roles can ping specific roles, and create fast shortcuts like v.gwping.",
+        tags: ["Commands", "Security"],
+        points: [
+          "Added <code>cogs/roleping.py</code> so Server Owners and Extra Owners can restrict role pings per role.",
+          "Added custom shortcut commands (e.g., <code>v.gwping</code>) to mention approved announcement roles cleanly."
+        ]
+      },
+      {
+        num: 4,
+        date: "2026-12-16",
+        title: "Appeals, TempVC, Invites, Cases & Notes",
+        summary: "Major feature expansion adding ban appeals, temporary voice channels, invite tracking, mod cases, and staff notes.",
+        tags: ["Commands", "Dashboard"],
+        points: [
+          "Added <code>/appeal</code> web flow with private appeal submission links.",
+          "Added <code>cogs/tempvc.py</code> for automatic temporary voice channels.",
+          "Added <code>cogs/invites.py</code> invite tracking and <code>/case</code> + <code>/notes</code> moderation tools.",
+          "Added <code>/schedule</code>, <code>/team</code>, and <code>/booster</code> community utilities."
+        ]
+      },
+      {
+        num: 3,
+        date: "2026-12-14",
+        title: "Onboarding Anti-Nuke Fix & Audit Actors",
+        summary: "Stopped member onboarding role selections from tripping Anti-Nuke and added clearer actor attribution in logs.",
+        tags: ["Security"],
+        points: [
+          "Fixed Anti-Nuke false positives when members selected self-roles during Discord Onboarding.",
+          "Improved role-change audit logs to clearly show who performed the action."
+        ]
+      },
+      {
+        num: 2,
+        date: "2026-12-09",
+        title: "Private Single-Use Bug Reports",
+        summary: "Added /bugreport with expiring single-use web links and website submission support.",
+        tags: ["Commands", "Dashboard"],
+        points: [
+          "Running <code>/bugreport</code> generates a private, account-bound link expiring in 15 minutes.",
+          "Every report receives a tracking ID and routes directly to the developer team."
+        ]
+      },
+      {
+        num: 1,
+        date: "2026-12-08",
+        title: "Strict Anti-Nuke & Unquarantine Role Restore",
+        summary: "Tightened Anti-Nuke to zero-tolerance enforcement and fixed full role restoration on unquarantine.",
+        tags: ["Security"],
+        points: [
+          "Upgraded Anti-Nuke to strict 1-strike enforcement on critical actions (self/dangerous role grants, server edits, permission escalation).",
+          "Fixed unquarantine so all saved roles are properly restored."
+        ]
+      }
+    ];
+
+    const CATS = ["All", "Security", "Infra", "Dashboard", "Commands", "UI"];
+    let activeCat = "All";
+    let query = "";
+
+    const pillsEl = document.getElementById("catPills");
+    const gridEl = document.getElementById("updatesGrid");
+    const countEl = document.getElementById("resultCount");
+    const modalBack = document.getElementById("modalBack");
+
+    function renderPills() {
+      pillsEl.innerHTML = CATS.map(c =>
+        `<button class="pill${c === activeCat ? " active" : ""}" data-cat="${c}" type="button">${c}</button>`
+      ).join("");
+      pillsEl.querySelectorAll(".pill").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeCat = btn.dataset.cat;
+          renderPills();
+          renderGrid();
+        });
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modalMeta").textContent = `${item.date} • Update ${item.num}`;
+      document.getElementById("modalTitle").textContent = item.title;
+      document.getElementById("modalBadges").innerHTML = item.tags.map(t => `<span class="badge ${t}">${t}</span>`).join("");
+      document.getElementById("modalPoints").innerHTML = item.points.map(p => `<li>${p}</li>`).join("");
+      modalBack.classList.add("open");
+    }
+
+    function renderGrid() {
+      const q = query.trim().toLowerCase();
+      const filtered = UPDATES.filter(u => {
+        const catOk = activeCat === "All" || u.tags.includes(activeCat);
+        const text = (u.title + " " + u.summary + " " + u.points.join(" ")).toLowerCase();
+        return catOk && (!q || text.includes(q));
+      });
+      countEl.textContent = `${filtered.length} update${filtered.length === 1 ? "" : "s"}`;
+      if (!filtered.length) {
+        gridEl.innerHTML = `<div class="u-card featured" style="text-align:center;"><p class="u-sum">No matching updates found.</p></div>`;
+        return;
+      }
+      gridEl.innerHTML = filtered.map((u, idx) => `
+        <article class="u-card${idx === 0 && activeCat === "All" && !q ? " featured" : ""}">
+          <div class="u-meta">
+            <span>${u.date} • Update ${u.num}</span>
+            <div class="badges">${u.tags.map(t => `<span class="badge ${t}">${t}</span>`).join("")}</div>
+          </div>
+          <h2 class="u-title">${u.title}</h2>
+          <p class="u-sum">${u.summary}</p>
+          <button class="u-btn" data-num="${u.num}" type="button">View details →</button>
+        </article>
+      `).join("");
+      gridEl.querySelectorAll(".u-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const found = UPDATES.find(x => String(x.num) === btn.dataset.num);
+          if (found) openModal(found);
+        });
+      });
+    }
+
+    document.getElementById("searchInput").addEventListener("input", e => {
+      query = e.target.value;
+      renderGrid();
+    });
+    document.getElementById("modalClose").addEventListener("click", () => modalBack.classList.remove("open"));
+    modalBack.addEventListener("click", e => { if (e.target === modalBack) modalBack.classList.remove("open"); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") modalBack.classList.remove("open"); });
+
+    renderPills();
+    renderGrid();
+  </script>
+</body>
+</html>
