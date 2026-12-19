@@ -1138,6 +1138,161 @@
         transition-duration: 0.01ms !important;
       }
     }
+    /* =====================================================================
+       VEDICA AURORA v3 — Full-Bleed App Shell & Centered Hero Layout
+       ===================================================================== */
+    .shell {
+      max-width: 100%;
+      padding: 0;
+    }
+
+    /* Collapse double header into a sleek single top utility bar */
+    .topbar {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 10px 24px;
+      background: rgba(7, 10, 16, 0.88);
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+    .workspace-bar {
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+      border-top: none;
+      padding: 8px 24px;
+      background: rgba(10, 14, 22, 0.72);
+    }
+
+    /* Server Picker & Command Explorer stay nicely centered */
+    #serverPickerStage,
+    #commandsView {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px 72px;
+    }
+
+    /* Full-bleed App Shell when a server is open */
+    #guildWorkspace.dash-shell {
+      display: grid;
+      grid-template-columns: 248px minmax(0, 1fr);
+      gap: 0;
+      align-items: start;
+      min-height: calc(100vh - 120px);
+    }
+    @media (max-width: 960px) {
+      #guildWorkspace.dash-shell {
+        grid-template-columns: 1fr;
+      }
+      #guildWorkspace .dash-sidebar {
+        position: static;
+        height: auto;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+      }
+    }
+
+    /* Edge-to-edge Minimal Sidebar */
+    #guildWorkspace .dash-sidebar {
+      border-radius: 0;
+      border-top: none;
+      border-left: none;
+      border-bottom: none;
+      border-right: 1px solid var(--border);
+      background: rgba(6, 9, 14, 0.96);
+      padding: 18px 14px 32px;
+      min-height: calc(100vh - 118px);
+      position: sticky;
+      top: 66px;
+      box-shadow: none;
+    }
+    #guildWorkspace .active-guild-card {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    /* Spacious Centered Content Canvas */
+    #srvTabContent {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 40px 32px 84px;
+    }
+    @media (max-width: 640px) {
+      #srvTabContent { padding: 24px 16px 64px; }
+    }
+
+    /* Bold Centered Page Hero (injected above every server tab) */
+    .vedica-page-hero {
+      text-align: center;
+      margin: 0 auto 34px;
+      max-width: 680px;
+      animation: vedicaHeroIn 0.4s var(--vedica-ease) both;
+    }
+    .vedica-page-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      color: var(--cyan);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .vedica-page-title {
+      margin: 0 0 8px;
+      font-size: clamp(32px, 4.4vw, 48px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .vedica-page-sub {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* Clean Spacious Cards inside the App Shell */
+    #srvTabContent .surface-card {
+      background: rgba(16, 20, 28, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 18px;
+      box-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+    }
+    #srvTabContent .surface-card:hover {
+      border-color: rgba(34, 211, 238, 0.28);
+      transform: translateY(-2px);
+    }
+
+    /* Clean Monochrome-friendly Toggles with Vedica Emerald/Cyan Glow */
+    #srvTabContent .switch input:checked + .slider,
+    #srvTabContent .toggle input:checked + .slider {
+      background: linear-gradient(135deg, #10b981, #22d3ee);
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.45);
+    }
+
+    @keyframes vedicaHeroIn {
+      from { opacity: 0; transform: translateY(-8px) scale(0.985); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
   </style>
 </head>
 <body>
@@ -2357,6 +2512,23 @@
       ).join("");
     }
 
+    const TAB_HERO_META = {
+      overview: { group: "General", title: "Overview", sub: "Live health score, protection status, and server snapshot." },
+      general: { group: "Server", title: "Prefix & Logs", sub: "Set your command prefix and moderation log destination." },
+      access: { group: "Server", title: "Whitelist Hub", sub: "Manage trusted owners, staff roles, and command access." },
+      security: { group: "Protection", title: "Verification", sub: "Gate new members with Captcha, Button, or Anti-Raid checks." },
+      automod: { group: "Protection", title: "AutoMod", sub: "Tune automated filters for spam, links, invites, and mentions." },
+      antinuke: { group: "Protection", title: "Anti-Nuke", sub: "Zero-tolerance protection against rogue edits, raids, and wipes." },
+      backups: { group: "Server", title: "Server Backup", sub: "Create, inspect, schedule, and restore encrypted snapshots." },
+      quarantine: { group: "Protection", title: "Quarantine", sub: "Isolate suspicious members and safely restore their roles." },
+      tickets: { group: "Community", title: "Tickets", sub: "Configure support panels, topics, staff roles, and transcripts." },
+      selfroles: { group: "Community", title: "Self Roles", sub: "Build button and dropdown role panels for your members." },
+      community: { group: "Community", title: "Events & Starboard", sub: "Manage giveaways, suggestions, polls, and starboard alerts." },
+      autoresponder: { group: "Community", title: "Auto Responder", sub: "Create instant keyword replies with text or embed styling." },
+      levels: { group: "Community", title: "Leveling", sub: "Reward server activity with XP, leaderboards, and role rewards." },
+      welcomer: { group: "Community", title: "Welcomer", sub: "Customize join/leave cards and automatic member roles." },
+    };
+
     function renderActiveGuildTab() {
       const g = state.guildData;
       if (!g) return;
@@ -2380,6 +2552,18 @@
       else if (state.srvTab === "tickets") renderTickets(g);
       else if (state.srvTab === "levels") renderLevels(g);
       else if (state.srvTab === "welcomer") renderWelcomer(g);
+
+      const meta = TAB_HERO_META[state.srvTab];
+      if (host && meta && !host.querySelector(".vedica-page-hero")) {
+        const hero = document.createElement("div");
+        hero.className = "vedica-page-hero";
+        hero.innerHTML = `
+          <div class="vedica-page-eyebrow">${escapeHtml(meta.group)}</div>
+          <h2 class="vedica-page-title">${escapeHtml(meta.title)}</h2>
+          <p class="vedica-page-sub">${escapeHtml(meta.sub)}</p>
+        `;
+        host.prepend(hero);
+      }
     }
 
     function renderOverview(g) {
