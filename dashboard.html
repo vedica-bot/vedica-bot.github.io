@@ -1320,7 +1320,7 @@
     <section class="workspace-bar">
       <div class="seg-group" role="tablist" aria-label="Dashboard mode">
         <button id="viewServersBtn" class="seg-btn active" type="button">Manage Servers</button>
-        <button id="viewCommandsBtn" class="seg-btn" type="button">Command Explorer</button>
+        <a class="seg-btn" href="./docs.html" style="text-decoration:none;">Documentation</a>
       </div>
       <div class="workspace-right">
         <div id="liveStatusPill" class="ping-pill"><span class="ping-dot"></span> Connecting...</div>
@@ -2153,14 +2153,14 @@
 
     function setMainView(viewName) {
       state.view = viewName === "commands" ? "commands" : "servers";
-      viewServersBtn.classList.toggle("active", state.view === "servers");
-      viewCommandsBtn.classList.toggle("active", state.view === "commands");
+      viewServersBtn?.classList.toggle("active", state.view === "servers");
+      viewCommandsBtn?.classList.toggle("active", state.view === "commands");
       serverView.classList.toggle("hidden", state.view !== "servers");
       commandsView.classList.toggle("hidden", state.view !== "commands");
     }
 
-    viewServersBtn.addEventListener("click", () => setMainView("servers"));
-    viewCommandsBtn.addEventListener("click", () => setMainView("commands"));
+    viewServersBtn?.addEventListener("click", () => setMainView("servers"));
+    viewCommandsBtn?.addEventListener("click", () => setMainView("commands"));
 
     function renderDashboardAuth() {
       const s = state.status;
@@ -2251,12 +2251,11 @@
               </p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
                 <button id="retryConnBtn" class="btn primary" type="button">&#x21bb; Retry Connection</button>
-                <button id="openCmdsFallbackBtn" class="btn" type="button">Browse Command Explorer</button>
+                <a class="btn" href="./docs.html" style="text-decoration:none;">View Documentation</a>
               </div>
             </div>
           `;
           document.getElementById("retryConnBtn").onclick = () => bootDashboard(true);
-          document.getElementById("openCmdsFallbackBtn").onclick = () => setMainView("commands");
         }
         return;
       }
@@ -2271,10 +2270,9 @@
             <p class="muted" style="max-width:52ch;margin:0 auto 20px;">
               Bot OAuth2 credentials are missing on the host (set <code>DISCORD_CLIENT_SECRET</code> and <code>DASHBOARD_BASE_URL</code> in host environment variables, plus the callback redirect in Discord Developer Portal).
             </p>
-            <button id="browseCmdOauthBtn" class="btn primary" type="button">Browse Command Explorer</button>
+            <a class="btn primary" href="./docs.html" style="text-decoration:none;">View Documentation</a>
           </div>
         `;
-        document.getElementById("browseCmdOauthBtn").onclick = () => setMainView("commands");
         return;
       }
 
@@ -2296,7 +2294,8 @@
             </div>
           </div>
         `;
-        document.getElementById("heroExploreCmdBtn").onclick = () => setMainView("commands");
+        const heroBtn = document.getElementById("heroExploreCmdBtn");
+        if (heroBtn) heroBtn.onclick = () => { window.location.href = "./docs.html"; };
         return;
       }
 
