@@ -5382,7 +5382,7 @@
         if (!query) return showToast("Enter a YouTube @handle or link first.");
         if (!channel_id) return showToast("Select a Discord channel first.");
         try {
-          const res = await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+          const res = await api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
             method: "POST",
             body: JSON.stringify({ action: "add_youtube", query, channel_id, ping_type, ping_role_id, message }),
           });
@@ -5397,7 +5397,7 @@
       host.querySelectorAll("[data-yt-del]").forEach(btn => {
         btn.onclick = async () => {
           try {
-            const res = await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+            const res = await api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
               method: "POST",
               body: JSON.stringify({ action: "remove_youtube", youtube_channel_id: btn.dataset.ytDel }),
             });
@@ -5413,7 +5413,7 @@
       host.querySelectorAll("[data-yt-test]").forEach(btn => {
         btn.onclick = async () => {
           try {
-            await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+            await api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
               method: "POST",
               body: JSON.stringify({ action: "test_youtube", youtube_channel_id: btn.dataset.ytTest }),
             });
