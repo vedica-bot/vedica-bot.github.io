@@ -1407,6 +1407,9 @@
               <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path><path d="M18 2H6v7a6 6 0 0 0 12 0V2z"></path></svg><span>Levels &amp; XP</span></span>
               <span class="nav-status-dot" id="srvDotLevels"></span>
             </button>
+            <button class="srv-nav-btn" data-srv-tab="notifications" type="button">
+              <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg><span>Notifications</span></span>
+            </button>
             <button class="srv-nav-btn" data-srv-tab="welcomer" type="button">
               <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg><span>Welcomer &amp; Auto-Role</span></span>
               <span class="nav-status-dot" id="srvDotWelcomer"></span>
@@ -2513,6 +2516,7 @@
       autoresponder: { group: "Community", title: "Auto Responder", sub: "Create instant keyword replies with text or embed styling." },
       levels: { group: "Community", title: "Leveling", sub: "Reward server activity with XP, leaderboards, and role rewards." },
       welcomer: { group: "Community", title: "Welcomer", sub: "Customize join/leave cards and automatic member roles." },
+      notifications: { group: "Community", title: "Notifications", sub: "Send automatic Discord alerts when creators post new videos." },
     };
 
     function renderActiveGuildTab() {
@@ -2538,6 +2542,7 @@
       else if (state.srvTab === "tickets") renderTickets(g);
       else if (state.srvTab === "levels") renderLevels(g);
       else if (state.srvTab === "welcomer") renderWelcomer(g);
+      else if (state.srvTab === "notifications") renderNotifications(g);
 
       const meta = TAB_HERO_META[state.srvTab];
       if (host && meta && !host.querySelector(".vedica-page-hero")) {
@@ -5277,6 +5282,149 @@
             showToast("Removed level reward.");
             await loadGuild();
           } catch (err) { showToast(err.message); }
+        };
+      });
+    }
+
+    function renderNotifications(g) {
+      const host = document.getElementById("srvTabContent");
+      const n = g.notifications || { youtube: [], max_youtube: 3, poll_minutes: 4 };
+      const feeds = Array.isArray(n.youtube) ? n.youtube : [];
+      const maxYt = Number(n.max_youtube || 3);
+      const chOptions = (g.channels || []).map(c =>
+        `<option value="${escapeHtml(c.id)}">#${escapeHtml(c.name)}</option>`
+      ).join("");
+      const roleOptions = (g.roles || []).map(r =>
+        `<option value="${escapeHtml(r.id)}">@${escapeHtml(r.name)}</option>`
+      ).join("");
+
+      const rows = feeds.map(f => `
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:12px;background:#0c111b;margin-top:10px;">
+          <div>
+            <div style="font-weight:700;font-size:14.5px;">${escapeHtml(f.creator_name || f.channel_id)}</div>
+            <div class="muted" style="font-size:12px;">Channel ID: ${escapeHtml(f.channel_id)} &bull; Ping: <code>${escapeHtml(f.ping_type || "none")}</code></div>
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn sm" data-yt-test="${escapeHtml(f.channel_id)}" type="button">Send Test</button>
+            <button class="btn sm" data-yt-del="${escapeHtml(f.channel_id)}" style="border-color:rgba(244,63,94,0.4);color:#fda4af;" type="button">Remove</button>
+          </div>
+        </div>
+      `).join("");
+
+      host.innerHTML = `
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px;">
+          <div class="surface-card" style="margin-bottom:0;border-color:rgba(34,211,238,0.35);">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>YouTube</strong>
+              <span class="pill mod">${feeds.length} / ${maxYt} tracked</span>
+            </div>
+            <p class="muted" style="margin:0;font-size:12.5px;">Free RSS upload alerts every ${Number(n.poll_minutes || 4)}m with thumbnail &amp; Watch button.</p>
+          </div>
+          <div class="surface-card" style="margin-bottom:0;opacity:0.7;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Twitch</strong>
+              <span class="pill">Coming Soon</span>
+            </div>
+            <p class="muted" style="margin:0;font-size:12.5px;">Live stream alerts planned in a future update.</p>
+          </div>
+          <div class="surface-card" style="margin-bottom:0;opacity:0.7;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+              <strong>Kick</strong>
+              <span class="pill">Coming Soon</span>
+            </div>
+            <p class="muted" style="margin:0;font-size:12.5px;">Live stream alerts planned in a future update.</p>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="margin:0 0 6px;">Add YouTube Channel</h3>
+          <p class="muted" style="margin:0 0 14px;font-size:13px;">Enter a <code>@handle</code>, channel link, or <code>UC...</code> ID. No API key required.</p>
+          <div style="display:grid;grid-template-columns:1.4fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label class="ctrl-label" for="ytQuery">YouTube Account</label>
+              <input id="ytQuery" type="text" placeholder="@handle or https://youtube.com/@creator" />
+            </div>
+            <div>
+              <label class="ctrl-label" for="ytChannel">Discord Channel</label>
+              <select id="ytChannel">${chOptions}</select>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;">
+            <div>
+              <label class="ctrl-label" for="ytPingType">Ping</label>
+              <select id="ytPingType">
+                <option value="none">No Ping</option>
+                <option value="everyone">@everyone</option>
+                <option value="here">@here</option>
+                <option value="role">Specific Role</option>
+              </select>
+            </div>
+            <div>
+              <label class="ctrl-label" for="ytPingRole">Role (if Specific Role)</label>
+              <select id="ytPingRole"><option value="">Select role...</option>${roleOptions}</select>
+            </div>
+          </div>
+          <div style="margin-bottom:14px;">
+            <label class="ctrl-label" for="ytMsg">Custom Message (optional)</label>
+            <input id="ytMsg" type="text" placeholder="Check the new video from {creator}!" />
+            <div class="muted" style="font-size:11.5px;margin-top:4px;">Variables: <code>{creator}</code>, <code>{title}</code>, <code>{url}</code>, <code>{platform}</code></div>
+          </div>
+          <button id="ytAddBtn" class="btn primary" type="button">+ Track YouTube Channel</button>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="margin:0 0 6px;">Tracked YouTube Channels (${feeds.length} / ${maxYt})</h3>
+          ${rows || `<p class="muted" style="margin:8px 0 0;font-size:13px;">No YouTube channels tracked yet. Add one above to get started.</p>`}
+        </div>
+      `;
+
+      document.getElementById("ytAddBtn").onclick = async () => {
+        const query = document.getElementById("ytQuery").value.trim();
+        const channel_id = document.getElementById("ytChannel").value;
+        const ping_type = document.getElementById("ytPingType").value;
+        const ping_role_id = document.getElementById("ytPingRole").value;
+        const message = document.getElementById("ytMsg").value.trim();
+        if (!query) return showToast("Enter a YouTube @handle or link first.");
+        try {
+          const res = await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+            method: "POST",
+            body: JSON.stringify({ action: "add_youtube", query, channel_id, ping_type, ping_role_id, message }),
+          });
+          g.notifications = res.notifications;
+          showToast(res.message || "YouTube channel tracked!");
+          renderActiveGuildTab();
+        } catch (err) {
+          showToast(err.message || "Failed to add YouTube channel.");
+        }
+      };
+
+      host.querySelectorAll("[data-yt-del]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            const res = await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+              method: "POST",
+              body: JSON.stringify({ action: "remove_youtube", youtube_channel_id: btn.dataset.ytDel }),
+            });
+            g.notifications = res.notifications;
+            showToast("Removed YouTube channel.");
+            renderActiveGuildTab();
+          } catch (err) {
+            showToast(err.message || "Failed to remove channel.");
+          }
+        };
+      });
+
+      host.querySelectorAll("[data-yt-test]").forEach(btn => {
+        btn.onclick = async () => {
+          try {
+            await apiFetch(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+              method: "POST",
+              body: JSON.stringify({ action: "test_youtube", youtube_channel_id: btn.dataset.ytTest }),
+            });
+            showToast("Test YouTube alert sent!");
+          } catch (err) {
+            showToast(err.message || "Failed to send test alert.");
+          }
         };
       });
     }
