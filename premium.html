@@ -510,19 +510,26 @@
       if (isMonthly) {
         plusPrice.textContent = "₹99";
         plusPeriod.textContent = "/ month";
-        plusNote.textContent = "~$1 USD / month • Razorpay checkout launching soon";
+        plusNote.textContent = "~$1 USD / month • Secure checkout via Razorpay";
+        buyPlusBtn.textContent = "Buy Vedica Plus";
+        buyPlusBtn.href = "https://rzp.io/rzp/Qac0tHp";
+        buyPlusBtn.style.pointerEvents = "";
+        buyPlusBtn.style.opacity = "";
         modalSummary.textContent = "Plan: Vedica Plus (Monthly — ₹99 / ~$1 per month)";
       } else {
         plusPrice.textContent = "₹999";
         plusPeriod.textContent = "/ year";
-        plusNote.textContent = "~$10 USD / year — save ~15% • Razorpay checkout launching soon";
+        plusNote.textContent = "~$10 USD / year — save ~15% • Yearly checkout coming soon";
+        buyPlusBtn.textContent = "Yearly Coming Soon";
+        buyPlusBtn.removeAttribute("href");
+        buyPlusBtn.style.pointerEvents = "none";
+        buyPlusBtn.style.opacity = "0.55";
         modalSummary.textContent = "Plan: Vedica Plus (Yearly — ₹999 / ~$10 per year)";
       }
     }
 
     btnMonthly.addEventListener("click", () => setBilling("monthly"));
     btnYearly.addEventListener("click", () => setBilling("yearly"));
-    buyPlusBtn.addEventListener("click", () => buyModal.classList.add("open"));
     closeModalBtn.addEventListener("click", () => buyModal.classList.remove("open"));
     buyModal.addEventListener("click", (e) => {
       if (e.target === buyModal) buyModal.classList.remove("open");
