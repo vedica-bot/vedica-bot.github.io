@@ -1278,6 +1278,154 @@
       from { opacity: 0; transform: translateY(-8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+    /* Vedica Setup Wizard */
+    .wz-steps {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 680px) {
+      .wz-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .wz-step {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+    .wz-step.active {
+      border-color: rgba(34, 211, 238, 0.55);
+      background: rgba(34, 211, 238, 0.1);
+      color: #ecfeff;
+    }
+    .wz-step.done {
+      border-color: rgba(52, 211, 153, 0.42);
+      color: #a7f3d0;
+    }
+    .wz-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      font-weight: 800;
+      border: 1px solid currentColor;
+      flex-shrink: 0;
+    }
+    .wz-presets {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) {
+      .wz-presets { grid-template-columns: 1fr; }
+    }
+    .wz-preset {
+      text-align: left;
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.65);
+      color: var(--text);
+      cursor: pointer;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.12s ease;
+    }
+    .wz-preset:hover {
+      border-color: rgba(34, 211, 238, 0.45);
+      transform: translateY(-1px);
+    }
+    .wz-preset.selected {
+      border-color: #22d3ee;
+      background: rgba(34, 211, 238, 0.1);
+    }
+    .wz-preset-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+    .wz-preset-desc {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+    .wz-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    @media (max-width: 680px) {
+      .wz-toggle-grid { grid-template-columns: 1fr; }
+    }
+    .wz-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .wz-check input {
+      margin-top: 2px;
+      accent-color: #22d3ee;
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+    .wz-check small {
+      display: block;
+      color: var(--muted);
+      font-size: 11.5px;
+      margin-top: 2px;
+    }
+    .wz-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .wz-review-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .wz-result-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .wz-result-item.ok { border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
+    .wz-result-item.warn { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; }
+    .wz-result-item.err { border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
   </style>
 </head>
 <body>
@@ -1325,7 +1473,6 @@
         <a class="seg-btn" href="./docs.html" style="text-decoration:none;">Documentation</a>
       </div>
       <div class="workspace-right">
-        <div id="liveStatusPill" class="ping-pill"><span class="ping-dot"></span> Connecting...</div>
         <button id="openSiteBugBtn" class="btn" type="button">Report a Bug</button>
         <div id="dashAuthControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
       </div>
@@ -1358,6 +1505,10 @@
           <nav id="srvSideNav" class="srv-nav" aria-label="Server modules">
             <button class="srv-nav-btn active" data-srv-tab="overview" type="button">
               <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg><span>Overview</span></span>
+            </button>
+            <button class="srv-nav-btn" data-srv-tab="wizard" type="button">
+              <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6L12 2z"></path></svg><span>Setup Wizard</span></span>
+              <span class="srv-pill new">NEW</span>
             </button>
             <button class="srv-nav-btn" data-srv-tab="general" type="button">
               <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.86 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg><span>Prefix &amp; Logs</span></span>
@@ -2170,14 +2321,18 @@
     function renderDashboardAuth() {
       const s = state.status;
       if (!s) {
-        liveStatusPill.className = "ping-pill offline";
-        liveStatusPill.innerHTML = `<span class="ping-dot"></span> ${state.connectError ? "Host Reconnecting" : "Connecting..."}`;
+        if (liveStatusPill) {
+          liveStatusPill.className = "ping-pill offline";
+          liveStatusPill.innerHTML = `<span class="ping-dot"></span> ${state.connectError ? "Host Reconnecting" : "Connecting..."}`;
+        }
         dashAuthControls.innerHTML = "";
         return;
       }
 
-      liveStatusPill.className = "ping-pill online";
-      liveStatusPill.innerHTML = `<span class="ping-dot"></span> Online &bull; ${Number(s.guild_count || 0)} Server(s) &bull; ${Number(s.latency_ms || 0)} ms`;
+      if (liveStatusPill) {
+        liveStatusPill.className = "ping-pill online";
+        liveStatusPill.innerHTML = `<span class="ping-dot"></span> Online &bull; ${Number(s.guild_count || 0)} Server(s) &bull; ${Number(s.latency_ms || 0)} ms`;
+      }
 
       if (!s.oauth_configured) {
         dashAuthControls.innerHTML = `<span class="pill">OAuth2 Pending</span>`;
@@ -2502,6 +2657,7 @@
 
     const TAB_HERO_META = {
       overview: { group: "General", title: "Overview", sub: "Live health score, protection status, and server snapshot." },
+      wizard: { group: "General", title: "Setup Wizard", sub: "Configure prefix, logs, defense, welcome, and your first backup in 60 seconds." },
       general: { group: "Server", title: "Prefix & Logs", sub: "Set your command prefix and moderation log destination." },
       access: { group: "Server", title: "Whitelist Hub", sub: "Manage trusted owners, staff roles, and command access." },
       security: { group: "Protection", title: "Verification", sub: "Gate new members with Captcha, Button, or Anti-Raid checks." },
@@ -2528,6 +2684,7 @@
         host.classList.add("vedica-tab-enter");
       }
       if (state.srvTab === "overview") renderOverview(g);
+      else if (state.srvTab === "wizard") renderSetupWizard(g);
       else if (state.srvTab === "general") renderGeneral(g);
       else if (state.srvTab === "access") renderAccess(g);
       else if (state.srvTab === "security") renderSecurity(g);
@@ -2553,6 +2710,439 @@
           <p class="vedica-page-sub">${escapeHtml(meta.sub)}</p>
         `;
         host.prepend(hero);
+      }
+    }
+
+    // ------------------------------------------------------------------
+    // Vedica Setup Wizard (4-step guided server onboarding)
+    // ------------------------------------------------------------------
+    const WIZARD_PRESETS = {
+      community: {
+        name: "Community Server",
+        badge: "Recommended",
+        desc: "Balanced Anti-Nuke quarantine, smart AutoMod filters, ready for welcome & daily backups.",
+        antinuke_enabled: true,
+        action_mode: "quarantine",
+        threshold: 3,
+        anti_bot_add: true,
+        revert_server_edits: true,
+        block_role_escalation: true,
+        automod_enabled: true,
+        spam_protection: true,
+        link_blocking: true,
+        block_invites: true,
+        mass_ping_protection: true,
+        swear_blocking: false,
+        native_discord_sync: false,
+        create_backup: true,
+        daily_backup: true,
+      },
+      strict: {
+        name: "High-Security Clan",
+        badge: "1-Strike",
+        desc: "Zero-tolerance Anti-Nuke (ban on strike 1), full AutoMod suite, and automatic daily snapshots.",
+        antinuke_enabled: true,
+        action_mode: "ban",
+        threshold: 1,
+        anti_bot_add: true,
+        revert_server_edits: true,
+        block_role_escalation: true,
+        automod_enabled: true,
+        spam_protection: true,
+        link_blocking: true,
+        block_invites: true,
+        mass_ping_protection: true,
+        swear_blocking: true,
+        native_discord_sync: true,
+        create_backup: true,
+        daily_backup: true,
+      },
+      creator: {
+        name: "Creator & Gaming",
+        badge: "Relaxed",
+        desc: "Light anti-raid & spam protection so chat stays lively, with welcome & auto-role ready.",
+        antinuke_enabled: true,
+        action_mode: "quarantine",
+        threshold: 4,
+        anti_bot_add: true,
+        revert_server_edits: false,
+        block_role_escalation: true,
+        automod_enabled: true,
+        spam_protection: true,
+        link_blocking: false,
+        block_invites: true,
+        mass_ping_protection: true,
+        swear_blocking: false,
+        native_discord_sync: false,
+        create_backup: true,
+        daily_backup: false,
+      },
+      custom: {
+        name: "Custom Setup",
+        badge: "Manual",
+        desc: "Start from your server's current settings and customize every toggle yourself.",
+      },
+    };
+
+    function initWizardDraft(g) {
+      const an = g.antinuke || {};
+      const am = g.automod || {};
+      const wl = g.welcomer || {};
+      const bk = g.backups || {};
+      return {
+        step: 1,
+        preset: "community",
+        prefix: String(g.prefix || "v."),
+        modlog_channel_id: String(g.modlog_channel_id || ""),
+        security_channel_id: String(g.security_channel_id || ""),
+        welcome_channel_id: String(wl.welcome_channel_id || ""),
+        autorole_id: String(wl.autorole_id || ""),
+        antinuke_enabled: an.enabled !== undefined ? Boolean(an.enabled) : true,
+        action_mode: an.action_mode === "ban" ? "ban" : "quarantine",
+        threshold: Number(an.threshold || 3),
+        anti_bot_add: an.anti_bot_add !== undefined ? Boolean(an.anti_bot_add) : true,
+        revert_server_edits: an.revert_server_edits !== undefined ? Boolean(an.revert_server_edits) : true,
+        block_role_escalation: an.block_role_escalation !== undefined ? Boolean(an.block_role_escalation) : true,
+        automod_enabled: am.enabled !== undefined ? Boolean(am.enabled) : true,
+        spam_protection: am.spam_protection !== undefined ? Boolean(am.spam_protection) : true,
+        link_blocking: am.link_blocking !== undefined ? Boolean(am.link_blocking) : true,
+        block_invites: am.block_invites !== undefined ? Boolean(am.block_invites) : true,
+        mass_ping_protection: am.mass_ping_protection !== undefined ? Boolean(am.mass_ping_protection) : true,
+        swear_blocking: Boolean(am.swear_blocking),
+        native_discord_sync: Boolean(am.native_discord_sync),
+        create_backup: true,
+        daily_backup: Number((bk.schedule || {}).interval_hours || 0) >= 6 || true,
+        results: null,
+        applying: false,
+      };
+    }
+
+    function applyWizardPreset(d, key) {
+      d.preset = key;
+      const p = WIZARD_PRESETS[key];
+      if (!p || key === "custom") return;
+      [
+        "antinuke_enabled", "action_mode", "threshold", "anti_bot_add",
+        "revert_server_edits", "block_role_escalation", "automod_enabled",
+        "spam_protection", "link_blocking", "block_invites",
+        "mass_ping_protection", "swear_blocking", "native_discord_sync",
+        "create_backup", "daily_backup",
+      ].forEach((k) => {
+        if (p[k] !== undefined) d[k] = p[k];
+      });
+    }
+
+    function renderSetupWizard(g) {
+      if (!state.wizardDraft || state.wizardGuildId !== String(g.id)) {
+        state.wizardGuildId = String(g.id);
+        state.wizardDraft = initWizardDraft(g);
+        applyWizardPreset(state.wizardDraft, "community");
+      }
+      const d = state.wizardDraft;
+      const channels = g.text_channels || [];
+      const roles = g.roles || [];
+      const chName = (id) => {
+        const hit = channels.find(c => String(c.id) === String(id || ""));
+        return hit ? `#${hit.name}` : "Not changed";
+      };
+      const rlName = (id) => {
+        const hit = roles.find(r => String(r.id) === String(id || ""));
+        return hit ? `@${hit.name}` : "None";
+      };
+
+      const stepLabels = ["Preset", "Channels", "Protection", "Review & Apply"];
+      const stepsHtml = stepLabels.map((lbl, i) => {
+        const n = i + 1;
+        const cls = d.step === n ? "active" : (d.step > n ? "done" : "");
+        return `<div class="wz-step ${cls}"><span class="wz-num">${d.step > n ? "&#10003;" : n}</span><span>${lbl}</span></div>`;
+      }).join("");
+
+      let bodyHtml = "";
+      if (d.step === 1) {
+        bodyHtml = `
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">1. Choose a Starting Preset</h3>
+            <p class="muted" style="margin:0 0 14px;font-size:13px;">Pick a profile that matches your server — you can tweak every option in Step 3.</p>
+            <div class="wz-presets">
+              ${Object.entries(WIZARD_PRESETS).map(([key, p]) => `
+                <button class="wz-preset ${d.preset === key ? "selected" : ""}" data-wz-preset="${key}" type="button">
+                  <div class="wz-preset-title">
+                    <span>${escapeHtml(p.name)}</span>
+                    <span class="pill ${key === "community" ? "mod" : ""}">${escapeHtml(p.badge)}</span>
+                  </div>
+                  <div class="wz-preset-desc">${escapeHtml(p.desc)}</div>
+                </button>
+              `).join("")}
+            </div>
+            <div class="field" style="max-width:260px;">
+              <label for="wzPrefix">Command Prefix (1–4 chars)</label>
+              <input id="wzPrefix" type="text" maxlength="4" value="${escapeHtml(d.prefix)}" placeholder="v." />
+            </div>
+            <div class="wz-actions">
+              <span class="muted" style="font-size:12.5px;">Slash commands (<code>/help</code>) always work alongside your prefix.</span>
+              <button id="wzNextBtn" class="btn primary" type="button">Next: Channels &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (d.step === 2) {
+        bodyHtml = `
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">2. Route Logs &amp; Welcome</h3>
+            <p class="muted" style="margin:0 0 16px;font-size:13px;">Choose where Vedica posts moderation alerts, security logs, and new member greetings. Leave any field empty to skip it.</p>
+            <div class="wz-toggle-grid">
+              <div class="field">
+                <label for="wzModLog">Moderation Log Channel</label>
+                <select id="wzModLog">${channelOptions(d.modlog_channel_id, channels)}</select>
+              </div>
+              <div class="field">
+                <label for="wzSecLog">Security / Anti-Nuke Alert Channel</label>
+                <select id="wzSecLog">${channelOptions(d.security_channel_id, channels)}</select>
+              </div>
+              <div class="field">
+                <label for="wzWelcomeCh">Welcome Channel (Optional)</label>
+                <select id="wzWelcomeCh">${channelOptions(d.welcome_channel_id, channels)}</select>
+              </div>
+              <div class="field">
+                <label for="wzAutoRole">Join Auto-Role (Optional)</label>
+                <select id="wzAutoRole">${roleOptions(d.autorole_id, roles, "None (Skip)")}</select>
+              </div>
+            </div>
+            <div class="wz-actions">
+              <button id="wzBackBtn" class="btn" type="button">&larr; Back</button>
+              <button id="wzNextBtn" class="btn primary" type="button">Next: Protection &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else if (d.step === 3) {
+        bodyHtml = `
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">3. Protection &amp; First Backup</h3>
+            <p class="muted" style="margin:0 0 16px;font-size:13px;">Pre-filled from <strong>${escapeHtml((WIZARD_PRESETS[d.preset] || {}).name || "Custom")}</strong>. Toggle anything on or off.</p>
+
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cyan);margin-bottom:8px;">Anti-Nuke Defense</div>
+            <div class="wz-toggle-grid" style="margin-bottom:14px;">
+              <label class="wz-check"><input id="wzAnEnabled" type="checkbox" ${d.antinuke_enabled ? "checked" : ""} /><span><strong>Enable Anti-Nuke</strong><small>Stops mass role/channel wipes automatically.</small></span></label>
+              <label class="wz-check"><input id="wzAnBot" type="checkbox" ${d.anti_bot_add ? "checked" : ""} /><span><strong>Block Unauthorized Bots</strong><small>Catches rogue bot invites immediately.</small></span></label>
+              <label class="wz-check"><input id="wzAnRevert" type="checkbox" ${d.revert_server_edits ? "checked" : ""} /><span><strong>Revert Server Edits</strong><small>Restores server name/settings if tampered.</small></span></label>
+              <label class="wz-check"><input id="wzAnEsc" type="checkbox" ${d.block_role_escalation ? "checked" : ""} /><span><strong>Block Role Escalation</strong><small>Prevents sneaky Admin role grants.</small></span></label>
+              <div class="field">
+                <label for="wzAnMode">Punishment Mode</label>
+                <select id="wzAnMode">
+                  <option value="quarantine" ${d.action_mode === "quarantine" ? "selected" : ""}>Quarantine (Strip roles safely)</option>
+                  <option value="ban" ${d.action_mode === "ban" ? "selected" : ""}>Ban (Zero-mercy)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="wzAnThresh">Strike Threshold (1–20)</label>
+                <input id="wzAnThresh" type="number" min="1" max="20" value="${Number(d.threshold || 3)}" />
+              </div>
+            </div>
+
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cyan);margin-bottom:8px;">AutoMod Filters</div>
+            <div class="wz-toggle-grid" style="margin-bottom:14px;">
+              <label class="wz-check"><input id="wzAmEnabled" type="checkbox" ${d.automod_enabled ? "checked" : ""} /><span><strong>Enable AutoMod</strong><small>Master switch for automated chat filters.</small></span></label>
+              <label class="wz-check"><input id="wzAmSpam" type="checkbox" ${d.spam_protection ? "checked" : ""} /><span><strong>Anti-Spam</strong><small>Stops rapid message flooding.</small></span></label>
+              <label class="wz-check"><input id="wzAmInvites" type="checkbox" ${d.block_invites ? "checked" : ""} /><span><strong>Block Discord Invites</strong><small>Deletes unauthorized server invites.</small></span></label>
+              <label class="wz-check"><input id="wzAmLinks" type="checkbox" ${d.link_blocking ? "checked" : ""} /><span><strong>Block External Links</strong><small>Helps stop phishing &amp; scam links.</small></span></label>
+              <label class="wz-check"><input id="wzAmPing" type="checkbox" ${d.mass_ping_protection ? "checked" : ""} /><span><strong>Mass-Ping Protection</strong><small>Stops mention spam raids.</small></span></label>
+              <label class="wz-check"><input id="wzAmSwear" type="checkbox" ${d.swear_blocking ? "checked" : ""} /><span><strong>Profanity Filter</strong><small>Blocks common slurs &amp; swear words.</small></span></label>
+            </div>
+
+            <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cyan);margin-bottom:8px;">Vedica Vault Backup</div>
+            <div class="wz-toggle-grid">
+              <label class="wz-check"><input id="wzBkNow" type="checkbox" ${d.create_backup ? "checked" : ""} /><span><strong>Create First Snapshot Now</strong><small>Saves roles, channels &amp; permissions immediately.</small></span></label>
+              <label class="wz-check"><input id="wzBkDaily" type="checkbox" ${d.daily_backup ? "checked" : ""} /><span><strong>Daily Auto-Backup</strong><small>Schedules automatic snapshots every 24 hours.</small></span></label>
+            </div>
+
+            <div class="wz-actions">
+              <button id="wzBackBtn" class="btn" type="button">&larr; Back</button>
+              <button id="wzNextBtn" class="btn primary" type="button">Next: Review &rarr;</button>
+            </div>
+          </div>
+        `;
+      } else {
+        const resHtml = Array.isArray(d.results)
+          ? `<div style="display:flex;flex-direction:column;gap:8px;margin-top:16px;">${d.results.map(r => `<div class="wz-result-item ${r.cls}"><strong>${r.icon}</strong><span><strong>${escapeHtml(r.label)}:</strong> ${escapeHtml(r.msg)}</span></div>`).join("")}</div>`
+          : "";
+        bodyHtml = `
+          <div class="surface-card">
+            <h3 style="margin:0 0 6px;">4. Review &amp; Apply Setup</h3>
+            <p class="muted" style="margin:0 0 14px;font-size:13px;">Everything below will be saved directly to <strong>${escapeHtml(g.name)}</strong>.</p>
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="wz-review-row"><span class="muted">Preset</span><strong>${escapeHtml((WIZARD_PRESETS[d.preset] || {}).name || "Custom")}</strong></div>
+              <div class="wz-review-row"><span class="muted">Prefix</span><code>${escapeHtml(d.prefix || "v.")}</code></div>
+              <div class="wz-review-row"><span class="muted">Mod Log / Security Log</span><span>${escapeHtml(chName(d.modlog_channel_id))} / ${escapeHtml(chName(d.security_channel_id))}</span></div>
+              <div class="wz-review-row"><span class="muted">Welcome / Auto-Role</span><span>${escapeHtml(chName(d.welcome_channel_id))} / ${escapeHtml(rlName(d.autorole_id))}</span></div>
+              <div class="wz-review-row"><span class="muted">Anti-Nuke</span><span>${d.antinuke_enabled ? `ON (${escapeHtml(d.action_mode)}, threshold ${Number(d.threshold || 3)})` : "OFF"}</span></div>
+              <div class="wz-review-row"><span class="muted">AutoMod</span><span>${d.automod_enabled ? "ON" : "OFF"}</span></div>
+              <div class="wz-review-row"><span class="muted">Backup Vault</span><span>${d.create_backup ? "Create snapshot now" : "No initial snapshot"}${d.daily_backup ? " + Daily schedule" : ""}</span></div>
+            </div>
+            ${resHtml}
+            <div class="wz-actions">
+              <button id="wzBackBtn" class="btn" type="button" ${d.applying ? "disabled" : ""}>&larr; Back</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                ${d.results ? `<button id="wzDoneBtn" class="btn primary" type="button">View Overview &rarr;</button>` : `<button id="wzApplyBtn" class="btn primary" type="button" ${d.applying ? "disabled" : ""}>${d.applying ? "Applying..." : "Apply Setup"}</button>`}
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      srvTabContent.innerHTML = `<div class="wz-steps">${stepsHtml}</div>${bodyHtml}`;
+
+      // Wire Step 1 events
+      srvTabContent.querySelectorAll("[data-wz-preset]").forEach(btn => {
+        btn.onclick = () => {
+          const pEl = document.getElementById("wzPrefix");
+          if (pEl) d.prefix = pEl.value.trim() || "v.";
+          applyWizardPreset(d, btn.dataset.wzPreset);
+          renderSetupWizard(g);
+        };
+      });
+
+      const backBtn = document.getElementById("wzBackBtn");
+      if (backBtn) backBtn.onclick = () => { d.step = Math.max(1, d.step - 1); d.results = null; renderSetupWizard(g); };
+
+      const nextBtn = document.getElementById("wzNextBtn");
+      if (nextBtn) {
+        nextBtn.onclick = () => {
+          if (d.step === 1) {
+            const p = (document.getElementById("wzPrefix").value || "").trim();
+            if (!p || p.length > 4 || /\s/.test(p)) {
+              showToast("Prefix must be 1 to 4 non-space characters.");
+              return;
+            }
+            d.prefix = p;
+          } else if (d.step === 2) {
+            d.modlog_channel_id = document.getElementById("wzModLog").value || "";
+            d.security_channel_id = document.getElementById("wzSecLog").value || "";
+            d.welcome_channel_id = document.getElementById("wzWelcomeCh").value || "";
+            d.autorole_id = document.getElementById("wzAutoRole").value || "";
+          } else if (d.step === 3) {
+            d.antinuke_enabled = document.getElementById("wzAnEnabled").checked;
+            d.anti_bot_add = document.getElementById("wzAnBot").checked;
+            d.revert_server_edits = document.getElementById("wzAnRevert").checked;
+            d.block_role_escalation = document.getElementById("wzAnEsc").checked;
+            d.action_mode = document.getElementById("wzAnMode").value;
+            d.threshold = Math.max(1, Math.min(20, Number(document.getElementById("wzAnThresh").value || 3)));
+            d.automod_enabled = document.getElementById("wzAmEnabled").checked;
+            d.spam_protection = document.getElementById("wzAmSpam").checked;
+            d.block_invites = document.getElementById("wzAmInvites").checked;
+            d.link_blocking = document.getElementById("wzAmLinks").checked;
+            d.mass_ping_protection = document.getElementById("wzAmPing").checked;
+            d.swear_blocking = document.getElementById("wzAmSwear").checked;
+            d.create_backup = document.getElementById("wzBkNow").checked;
+            d.daily_backup = document.getElementById("wzBkDaily").checked;
+          }
+          d.step = Math.min(4, d.step + 1);
+          renderSetupWizard(g);
+        };
+      }
+
+      const doneBtn = document.getElementById("wzDoneBtn");
+      if (doneBtn) {
+        doneBtn.onclick = () => {
+          state.srvTab = "overview";
+          renderGuildSidebar();
+          renderActiveGuildTab();
+        };
+      }
+
+      const applyBtn = document.getElementById("wzApplyBtn");
+      if (applyBtn) {
+        applyBtn.onclick = async () => {
+          d.applying = true;
+          d.results = [];
+          renderSetupWizard(g);
+
+          const runStep = async (label, fn) => {
+            try {
+              const msg = await fn();
+              d.results.push({ cls: "ok", icon: "✓", label, msg: msg || "Saved" });
+            } catch (err) {
+              const txt = err && err.message ? err.message : String(err);
+              const isPerm = /403|requires|permission|owner/i.test(txt);
+              d.results.push({ cls: isPerm ? "warn" : "err", icon: isPerm ? "!" : "✕", label, msg: txt });
+            }
+          };
+
+          const gid = g.id;
+          await runStep("Prefix & Logs", async () => {
+            const payload = { prefix: d.prefix };
+            if (d.modlog_channel_id) payload.modlog_channel_id = d.modlog_channel_id;
+            if (d.security_channel_id) payload.security_channel_id = d.security_channel_id;
+            await api(`/api/guild/${gid}/general`, { method: "POST", body: JSON.stringify(payload) });
+            return `Prefix set to ${d.prefix}`;
+          });
+
+          await runStep("Anti-Nuke", async () => {
+            await api(`/api/guild/${gid}/antinuke`, {
+              method: "POST",
+              body: JSON.stringify({
+                enabled: d.antinuke_enabled,
+                action_mode: d.action_mode,
+                threshold: d.threshold,
+                anti_bot_add: d.anti_bot_add,
+                revert_server_edits: d.revert_server_edits,
+                block_role_escalation: d.block_role_escalation,
+              }),
+            });
+            return d.antinuke_enabled ? `Enabled (${d.action_mode}, threshold ${d.threshold})` : "Disabled";
+          });
+
+          await runStep("AutoMod", async () => {
+            await api(`/api/guild/${gid}/automod`, {
+              method: "POST",
+              body: JSON.stringify({
+                enabled: d.automod_enabled,
+                spam_protection: d.spam_protection,
+                block_invites: d.block_invites,
+                link_blocking: d.link_blocking,
+                mass_ping_protection: d.mass_ping_protection,
+                swear_blocking: d.swear_blocking,
+              }),
+            });
+            return d.automod_enabled ? "Filters updated" : "Disabled";
+          });
+
+          if (d.welcome_channel_id || d.autorole_id) {
+            await runStep("Welcomer", async () => {
+              const wPayload = {};
+              if (d.welcome_channel_id) {
+                wPayload.welcome_enabled = true;
+                wPayload.welcome_channel_id = d.welcome_channel_id;
+              }
+              if (d.autorole_id) wPayload.autorole_id = d.autorole_id;
+              await api(`/api/guild/${gid}/welcomer`, { method: "POST", body: JSON.stringify(wPayload) });
+              return "Welcome & auto-role configured";
+            });
+          }
+
+          if (d.daily_backup) {
+            await runStep("Auto-Backup Schedule", async () => {
+              await api(`/api/guild/${gid}/backups`, {
+                method: "POST",
+                body: JSON.stringify({ action: "schedule", interval_hours: 24 }),
+              });
+              return "Scheduled every 24 hours";
+            });
+          }
+
+          if (d.create_backup) {
+            await runStep("Initial Backup", async () => {
+              const res = await api(`/api/guild/${gid}/backups`, {
+                method: "POST",
+                body: JSON.stringify({ action: "create", name: "Wizard Initial Snapshot" }),
+              });
+              return res && res.backup_id ? `Snapshot saved (${res.backup_id})` : "Snapshot created";
+            });
+          }
+
+          d.applying = false;
+          try { await loadGuild(); } catch (_) {}
+          showToast("Setup Wizard finished!");
+          renderSetupWizard(state.guildData || g);
+        };
       }
     }
 
@@ -2584,7 +3174,10 @@
           <div class="surface-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
               <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Server Details</strong>
-              <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button id="ovLaunchWizardBtn" class="btn sm primary" type="button">Setup Wizard</button>
+                <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
+              </div>
             </div>
             <div class="kv-grid">
               <div class="kv-cell"><div class="kv-label">Server Name</div><div class="kv-val">${escapeHtml(g.name)}</div></div>
@@ -2801,6 +3394,14 @@
           renderActiveGuildTab();
         };
       });
+      const ovLaunchWiz = document.getElementById("ovLaunchWizardBtn");
+      if (ovLaunchWiz) {
+        ovLaunchWiz.onclick = () => {
+          state.srvTab = "wizard";
+          renderGuildSidebar();
+          renderActiveGuildTab();
+        };
+      }
       document.getElementById("ovCopyIdBtn").onclick = async () => {
         try { await navigator.clipboard.writeText(g.id); showToast(`Copied Server ID ${g.id}`); }
         catch { showToast(`Server ID: ${g.id}`); }
