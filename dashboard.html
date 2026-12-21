@@ -1278,6 +1278,195 @@
       from { opacity: 0; transform: translateY(-8px) scale(0.985); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
+
+    /* =====================================================================
+       VEDICA HYBRID v4 — Graphite Slate + Subtle Midnight Indigo Aurora
+       Zero blur bloat, GPU-only smooth animations, high-contrast readability
+       ===================================================================== */
+    :root {
+      --bg: #11141c;
+      --surface: #151923;
+      --card: #1a1f2b;
+      --card-hover: #212736;
+      --border: #2a3244;
+      --border-strong: #39445c;
+      --cyan: #22d3ee;
+      --indigo: #6366f1;
+      --emerald: #34d399;
+      --amber: #fbbf24;
+      --crimson: #f87171;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --vedica-grad: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
+      --vedica-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      background:
+        radial-gradient(960px 280px at 62% -40px, rgba(34, 211, 238, 0.16), transparent 64%),
+        radial-gradient(760px 260px at 26% -50px, rgba(99, 102, 241, 0.18), transparent 64%),
+        var(--bg) !important;
+      background-color: var(--bg) !important;
+      color: var(--text);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Crisp elevated top bar & workspace strip */
+    .topbar {
+      background: rgba(17, 20, 28, 0.96) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .workspace-bar {
+      background: rgba(21, 25, 35, 0.94) !important;
+      border-bottom: 1px solid var(--border) !important;
+    }
+    .nav-pill {
+      background: rgba(255, 255, 255, 0.03) !important;
+      border-color: var(--border) !important;
+      border-radius: 9px !important;
+      transition: border-color 0.16s var(--vedica-ease), background-color 0.16s var(--vedica-ease), color 0.16s var(--vedica-ease) !important;
+    }
+    .nav-pill:hover, .nav-pill.active {
+      border-color: rgba(34, 211, 238, 0.5) !important;
+      background: rgba(99, 102, 241, 0.14) !important;
+      color: #ffffff !important;
+    }
+    .nav-pill.invite-cta,
+    .btn.primary {
+      background: var(--vedica-grad) !important;
+      border: 1px solid transparent !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
+      transition: transform 0.14s var(--vedica-ease), opacity 0.16s var(--vedica-ease), box-shadow 0.16s var(--vedica-ease) !important;
+    }
+    .nav-pill.invite-cta:hover,
+    .btn.primary:hover:not(:disabled) {
+      transform: translateY(-1px);
+      opacity: 0.94;
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
+      color: #ffffff !important;
+    }
+    .btn.primary:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* Calm Slate Sidebar with Indigo->Cyan Active Pill */
+    #guildWorkspace .dash-sidebar {
+      background: var(--surface) !important;
+      border-right: 1px solid var(--border) !important;
+    }
+    #guildWorkspace .active-guild-card {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+    }
+    .srv-nav-btn {
+      border-radius: 10px !important;
+      transition: background-color 0.15s var(--vedica-ease), color 0.15s var(--vedica-ease), transform 0.12s var(--vedica-ease) !important;
+    }
+    .srv-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #ffffff !important;
+      transform: translateX(2px);
+    }
+    .srv-nav-btn.active {
+      background: var(--vedica-grad) !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      box-shadow: 0 4px 14px rgba(34, 211, 238, 0.2);
+    }
+    .srv-nav-btn.active .srv-pill {
+      background: rgba(255, 255, 255, 0.2) !important;
+      border-color: rgba(255, 255, 255, 0.32) !important;
+      color: #ffffff !important;
+    }
+
+    /* Elevated Readable Graphite Cards */
+    #srvTabContent .surface-card,
+    .surface-card,
+    .guild-card,
+    .subcard,
+    .kv-cell {
+      background: var(--card) !important;
+      border: 1px solid var(--border) !important;
+      border-radius: 14px !important;
+      transition: border-color 0.18s var(--vedica-ease), background-color 0.18s var(--vedica-ease), transform 0.16s var(--vedica-ease) !important;
+    }
+    #srvTabContent .kv-cell,
+    #srvTabContent .subcard {
+      background: #141925 !important;
+      border-radius: 12px !important;
+    }
+    #srvTabContent .surface-card:hover {
+      border-color: var(--border-strong) !important;
+    }
+    .guild-card:hover {
+      background: var(--card-hover) !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
+      transform: translateY(-2px);
+    }
+
+    /* Clean Accessible Inputs, Selects & Focus Rings */
+    input:not([type="checkbox"]):not([type="radio"]),
+    select,
+    textarea {
+      background: #121621 !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      border-radius: 10px !important;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+    }
+    input:not([type="checkbox"]):not([type="radio"]):focus,
+    select:focus,
+    textarea:focus {
+      outline: none !important;
+      border-color: var(--cyan) !important;
+      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16) !important;
+    }
+
+    /* Secondary Buttons */
+    .btn:not(.primary):not(.discord):not(.danger) {
+      background: #212736 !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      border-radius: 10px !important;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease !important;
+    }
+    .btn:not(.primary):not(.discord):not(.danger):hover:not(:disabled) {
+      background: #283044 !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
+      transform: translateY(-1px);
+    }
+
+    /* Clean Eyebrow Pill & Crisp Hero */
+    .vedica-page-eyebrow {
+      background: rgba(99, 102, 241, 0.14) !important;
+      border-color: rgba(99, 102, 241, 0.35) !important;
+      color: #a5b4fc !important;
+    }
+    .vedica-page-title {
+      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    /* Smooth GPU-only Tab Entrance */
+    .vedica-tab-enter {
+      animation: vedicaTabSlide 0.24s var(--vedica-ease) both;
+    }
+    @keyframes vedicaTabSlide {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Smooth Mint Active Toggles */
+    #srvTabContent .switch input:checked + .slider,
+    #srvTabContent .toggle input:checked + .slider {
+      background: var(--vedica-grad) !important;
+      box-shadow: none !important;
+    }
+
     /* Vedica Setup Wizard */
     .wz-steps {
       display: grid;
@@ -3151,7 +3340,7 @@
       const r = 42;
       const circ = 2 * Math.PI * r;
       const offset = circ - (score / 100) * circ;
-      const ringColor = score >= 80 ? "#34d399" : (score >= 50 ? "#4de3ff" : "#fbbf24");
+      const ringColor = score >= 80 ? "url(#vedicaRingGrad)" : (score >= 50 ? "#22d3ee" : "#fbbf24");
 
       const am = g.automod || {};
       const an = g.antinuke || {};
@@ -3194,6 +3383,12 @@
             <div class="ring-panel">
               <div class="ring-wrap">
                 <svg class="ring-svg" viewBox="0 0 102 102">
+                  <defs>
+                    <linearGradient id="vedicaRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#6366f1" />
+                      <stop offset="100%" stop-color="#22d3ee" />
+                    </linearGradient>
+                  </defs>
                   <circle class="ring-bg" cx="51" cy="51" r="${r}" />
                   <circle class="ring-fg" cx="51" cy="51" r="${r}" stroke-dasharray="${circ}" stroke-dashoffset="${offset}" style="stroke:${ringColor};" />
                 </svg>
@@ -6349,52 +6544,7 @@
     bootDashboard(false);
   </script>
 
-  <canvas id="snowCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:999;"></canvas>
-  <script>
-    (function () {
-      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const canvas = document.getElementById("snowCanvas");
-      if (!canvas) return;
-      const ctx = canvas.getContext("2d");
-      if (!ctx) return;
-      let w = 0, h = 0;
-      const flakes = [];
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      resize();
-      window.addEventListener("resize", resize);
-      const count = Math.min(55, Math.max(24, Math.floor(window.innerWidth / 28)));
-      for (let i = 0; i < count; i++) {
-        flakes.push({
-          x: Math.random() * w,
-          y: Math.random() * h,
-          r: 0.9 + Math.random() * 1.9,
-          vy: 0.35 + Math.random() * 0.75,
-          vx: (Math.random() - 0.5) * 0.35,
-          a: 0.18 + Math.random() * 0.28
-        });
-      }
-      function tick() {
-        ctx.clearRect(0, 0, w, h);
-        for (const f of flakes) {
-          f.y += f.vy;
-          f.x += f.vx;
-          if (f.y > h + 4) { f.y = -4; f.x = Math.random() * w; }
-          if (f.x > w + 4) f.x = -4;
-          if (f.x < -4) f.x = w + 4;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-          ctx.fillStyle = "rgba(232, 244, 255, " + f.a + ")";
-          ctx.fill();
-        }
-        requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    })();
-  </script>
-  <footer style="border-top:1px solid rgba(148,163,184,0.14);padding:18px 24px;text-align:center;font-size:12.5px;color:#94a3b8;">© 2026 Team Vedica™. All rights reserved.</footer>
+  <footer style="border-top:1px solid var(--border);padding:18px 24px;text-align:center;font-size:12.5px;color:var(--muted);">© 2026 Team Vedica™. All rights reserved.</footer>
   <script src="./christmas.js" defer></script>
 </body>
 </html>
