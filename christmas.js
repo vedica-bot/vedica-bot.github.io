@@ -23,20 +23,16 @@
       opacity: 0.9;
     }
     .vx-bulb {
-      width: 6px;
-      height: 6px;
+      width: 5px;
+      height: 5px;
       border-radius: 50%;
       margin-top: 2px;
-      animation: vxGlow 2.4s ease-in-out infinite;
+      opacity: 0.85;
     }
-    .vx-bulb.c1 { background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
-    .vx-bulb.c2 { background: #f43f5e; box-shadow: 0 0 8px #f43f5e; animation-delay: 0.6s; }
-    .vx-bulb.c3 { background: #fbbf24; box-shadow: 0 0 8px #fbbf24; animation-delay: 1.2s; }
-    .vx-bulb.c4 { background: #10b981; box-shadow: 0 0 8px #10b981; animation-delay: 1.8s; }
-    @keyframes vxGlow {
-      0%, 100% { opacity: 0.55; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
+    .vx-bulb.c1 { background: #22d3ee; }
+    .vx-bulb.c2 { background: #f43f5e; }
+    .vx-bulb.c3 { background: #fbbf24; }
+    .vx-bulb.c4 { background: #10b981; }
 
     .vx-snow {
       position: fixed;
@@ -44,13 +40,13 @@
       pointer-events: none;
       z-index: 55;
       overflow: hidden;
+      contain: strict;
     }
     .vx-flake {
       position: absolute;
-      top: -16px;
+      top: -12px;
       border-radius: 50%;
-      background: rgba(235, 245, 255, 0.85);
-      will-change: transform;
+      background: rgba(235, 245, 255, 0.7);
       animation: vxFall linear infinite;
     }
     @keyframes vxFall {
@@ -113,7 +109,7 @@
     const snow = document.createElement("div");
     snow.className = "vx-snow";
     snow.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 28; i++) {
+    for (let i = 0; i < 12; i++) {
       const f = document.createElement("span");
       f.className = "vx-flake";
       const size = 2 + Math.random() * 3.5;

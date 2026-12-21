@@ -1114,8 +1114,8 @@
       to { opacity: 1; }
     }
     @keyframes vedicaPulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); opacity: 1; }
-      50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); opacity: 0.82; }
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -1280,109 +1280,348 @@
     }
 
     /* =====================================================================
-       VEDICA HYBRID v4 — Graphite Slate + Subtle Midnight Indigo Aurora
-       Zero blur bloat, GPU-only smooth animations, high-contrast readability
+       VEDICA COMMAND CENTER v5 — Original Asymmetric Bento Architecture
+       Zero blur, zero heavy shadows, locked 60–120fps, left-aligned layout
        ===================================================================== */
     :root {
-      --bg: #11141c;
-      --surface: #151923;
-      --card: #1a1f2b;
-      --card-hover: #212736;
-      --border: #2a3244;
-      --border-strong: #39445c;
+      --bg: #0c0f16;
+      --surface: #10141e;
+      --card: #151a26;
+      --card-hover: #1b2232;
+      --border: #232b3c;
+      --border-strong: #323e57;
       --cyan: #22d3ee;
       --indigo: #6366f1;
       --emerald: #34d399;
       --amber: #fbbf24;
       --crimson: #f87171;
       --text: #f1f5f9;
-      --muted: #94a3b8;
+      --muted: #8b98ae;
       --vedica-grad: linear-gradient(135deg, #6366f1 0%, #22d3ee 100%);
       --vedica-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    *, *::before, *::after {
+      box-shadow: none;
+    }
+
     body {
       background:
-        radial-gradient(960px 280px at 62% -40px, rgba(34, 211, 238, 0.16), transparent 64%),
-        radial-gradient(760px 260px at 26% -50px, rgba(99, 102, 241, 0.18), transparent 64%),
+        radial-gradient(760px 180px at 78% -60px, rgba(34, 211, 238, 0.11), transparent 70%),
+        radial-gradient(620px 180px at 18% -60px, rgba(99, 102, 241, 0.12), transparent 70%),
         var(--bg) !important;
-      background-color: var(--bg) !important;
       color: var(--text);
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Crisp elevated top bar & workspace strip */
+    /* Compact Single-Feel Header */
     .topbar {
-      background: rgba(17, 20, 28, 0.96) !important;
+      padding: 9px 22px !important;
+      background: #0c0f16 !important;
       border-bottom: 1px solid var(--border) !important;
     }
     .workspace-bar {
-      background: rgba(21, 25, 35, 0.94) !important;
+      padding: 7px 22px !important;
+      background: #0f131c !important;
       border-bottom: 1px solid var(--border) !important;
     }
+    .brand-title { font-size: 16.5px !important; }
+    .brand-logo { width: 30px !important; height: 30px !important; border-radius: 7px !important; }
+
+    /* Clean Ghost Nav Links */
     .nav-pill {
-      background: rgba(255, 255, 255, 0.03) !important;
-      border-color: var(--border) !important;
-      border-radius: 9px !important;
-      transition: border-color 0.16s var(--vedica-ease), background-color 0.16s var(--vedica-ease), color 0.16s var(--vedica-ease) !important;
+      padding: 6px 11px !important;
+      background: transparent !important;
+      border: 1px solid transparent !important;
+      border-radius: 8px !important;
+      color: #9aa6ba !important;
+      font-size: 12.5px !important;
+      transition: background-color 0.12s ease, color 0.12s ease !important;
     }
-    .nav-pill:hover, .nav-pill.active {
-      border-color: rgba(34, 211, 238, 0.5) !important;
-      background: rgba(99, 102, 241, 0.14) !important;
-      color: #ffffff !important;
+    .nav-pill:hover {
+      background: rgba(255, 255, 255, 0.05) !important;
+      color: #f8fafc !important;
+      border-color: transparent !important;
     }
+    .nav-pill.active {
+      background: rgba(34, 211, 238, 0.1) !important;
+      border-color: rgba(34, 211, 238, 0.28) !important;
+      color: #ecfeff !important;
+    }
+
+    /* Crisp Primary Buttons (no heavy glow blur) */
     .nav-pill.invite-cta,
     .btn.primary {
       background: var(--vedica-grad) !important;
       border: 1px solid transparent !important;
       color: #ffffff !important;
       font-weight: 700 !important;
-      box-shadow: 0 4px 14px rgba(99, 102, 241, 0.25);
-      transition: transform 0.14s var(--vedica-ease), opacity 0.16s var(--vedica-ease), box-shadow 0.16s var(--vedica-ease) !important;
+      border-radius: 9px !important;
+      box-shadow: none !important;
+      transition: transform 0.12s var(--vedica-ease), opacity 0.12s ease !important;
     }
     .nav-pill.invite-cta:hover,
     .btn.primary:hover:not(:disabled) {
       transform: translateY(-1px);
-      opacity: 0.94;
-      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.28);
-      color: #ffffff !important;
+      opacity: 0.92;
+      box-shadow: none !important;
     }
-    .btn.primary:active:not(:disabled) {
-      transform: translateY(0);
+    .btn:not(.primary):not(.discord):not(.danger) {
+      background: #1a2130 !important;
+      border: 1px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      border-radius: 9px !important;
+      box-shadow: none !important;
+      transition: background-color 0.12s ease, border-color 0.12s ease !important;
+    }
+    .btn:not(.primary):not(.discord):not(.danger):hover:not(:disabled) {
+      background: #222b3e !important;
+      border-color: rgba(34, 211, 238, 0.45) !important;
     }
 
-    /* Calm Slate Sidebar with Indigo->Cyan Active Pill */
+    /* Sleek Narrow App Rail */
+    #guildWorkspace.dash-shell {
+      grid-template-columns: 236px minmax(0, 1fr) !important;
+    }
     #guildWorkspace .dash-sidebar {
       background: var(--surface) !important;
       border-right: 1px solid var(--border) !important;
+      padding: 14px 10px 28px !important;
+      top: 52px !important;
     }
     #guildWorkspace .active-guild-card {
       background: var(--card) !important;
       border: 1px solid var(--border) !important;
+      border-radius: 12px !important;
+      padding: 10px !important;
+    }
+    .srv-nav-sec {
+      padding: 12px 10px 4px !important;
+      font-size: 10px !important;
+      letter-spacing: 0.12em !important;
+      color: #64748b !important;
     }
     .srv-nav-btn {
-      border-radius: 10px !important;
-      transition: background-color 0.15s var(--vedica-ease), color 0.15s var(--vedica-ease), transform 0.12s var(--vedica-ease) !important;
+      padding: 8px 10px !important;
+      border-radius: 8px !important;
+      border: 1px solid transparent !important;
+      color: #9aa6ba !important;
+      font-size: 13px !important;
+      transition: background-color 0.1s ease, color 0.1s ease !important;
     }
     .srv-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.05) !important;
-      color: #ffffff !important;
-      transform: translateX(2px);
+      background: rgba(255, 255, 255, 0.045) !important;
+      color: #f8fafc !important;
+      transform: none !important;
     }
     .srv-nav-btn.active {
-      background: var(--vedica-grad) !important;
-      border-color: transparent !important;
+      background: rgba(99, 102, 241, 0.14) !important;
+      border-color: rgba(99, 102, 241, 0.25) !important;
       color: #ffffff !important;
-      font-weight: 700 !important;
-      box-shadow: 0 4px 14px rgba(34, 211, 238, 0.2);
-    }
-    .srv-nav-btn.active .srv-pill {
-      background: rgba(255, 255, 255, 0.2) !important;
-      border-color: rgba(255, 255, 255, 0.32) !important;
-      color: #ffffff !important;
+      font-weight: 650 !important;
+      box-shadow: inset 3px 0 0 #22d3ee !important;
     }
 
-    /* Elevated Readable Graphite Cards */
+    /* Full-Width Editorial Main Canvas */
+    #srvTabContent {
+      max-width: 1180px !important;
+      padding: 28px 30px 72px !important;
+      margin: 0 auto !important;
+    }
+    @media (max-width: 680px) {
+      #srvTabContent { padding: 18px 14px 56px !important; }
+    }
+
+    /* Left-Aligned Modern SaaS Page Header (kills giant centered ALL-CAPS hero!) */
+    .vedica-page-hero {
+      text-align: left !important;
+      max-width: 100% !important;
+      margin: 0 0 22px !important;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      animation: none !important;
+    }
+    .vedica-page-eyebrow {
+      padding: 2px 8px !important;
+      font-size: 10px !important;
+      background: rgba(34, 211, 238, 0.08) !important;
+      border: 1px solid rgba(34, 211, 238, 0.22) !important;
+      color: var(--cyan) !important;
+      margin-bottom: 8px !important;
+    }
+    .vedica-page-title {
+      font-size: clamp(22px, 2.4vw, 28px) !important;
+      font-weight: 800 !important;
+      text-transform: none !important;
+      letter-spacing: -0.025em !important;
+      background: none !important;
+      -webkit-text-fill-color: #f8fafc !important;
+      color: #f8fafc !important;
+      margin: 0 0 4px !important;
+    }
+    .vedica-page-sub {
+      font-size: 13.5px !important;
+      color: var(--muted) !important;
+    }
+
+    /* Command Center Bento System */
+    .cc-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .cc-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .cc-head-title {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+    .cc-head-meta {
+      font-size: 12.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cc-kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 860px) {
+      .cc-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .cc-kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .cc-kpi-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .cc-kpi-val {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #f8fafc;
+      line-height: 1.1;
+    }
+    .cc-bar {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .cc-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 999px;
+      background: var(--vedica-grad);
+    }
+    .cc-bento {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+      gap: 16px;
+      margin-bottom: 16px;
+      align-items: start;
+    }
+    @media (max-width: 960px) {
+      .cc-bento { grid-template-columns: 1fr; }
+    }
+    .cc-deck {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 640px) {
+      .cc-deck { grid-template-columns: 1fr; }
+    }
+    .cc-mod {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 15px 16px;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .cc-mod:hover {
+      background: var(--card-hover);
+      border-color: var(--border-strong);
+    }
+    .cc-mod-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .cc-mod-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #f8fafc;
+      margin: 0 0 3px;
+    }
+    .cc-mod-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .cc-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cc-badge.on {
+      border-color: rgba(52, 211, 153, 0.35);
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--emerald);
+    }
+    .cc-ring-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .cc-quick-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Clean Unified Surface Cards (no double-shadow lag) */
     #srvTabContent .surface-card,
     .surface-card,
     .guild-card,
@@ -1390,77 +1629,46 @@
     .kv-cell {
       background: var(--card) !important;
       border: 1px solid var(--border) !important;
-      border-radius: 14px !important;
-      transition: border-color 0.18s var(--vedica-ease), background-color 0.18s var(--vedica-ease), transform 0.16s var(--vedica-ease) !important;
+      border-radius: 12px !important;
+      box-shadow: none !important;
+      transition: border-color 0.14s ease, background-color 0.14s ease !important;
     }
     #srvTabContent .kv-cell,
     #srvTabContent .subcard {
-      background: #141925 !important;
-      border-radius: 12px !important;
-    }
-    #srvTabContent .surface-card:hover {
-      border-color: var(--border-strong) !important;
+      background: #111520 !important;
+      border-radius: 10px !important;
     }
     .guild-card:hover {
       background: var(--card-hover) !important;
-      border-color: rgba(34, 211, 238, 0.45) !important;
-      transform: translateY(-2px);
+      border-color: rgba(34, 211, 238, 0.42) !important;
     }
 
-    /* Clean Accessible Inputs, Selects & Focus Rings */
+    /* Accessible Crisp Form Controls */
     input:not([type="checkbox"]):not([type="radio"]),
     select,
     textarea {
-      background: #121621 !important;
+      background: #0e121b !important;
       border: 1px solid var(--border-strong) !important;
       color: var(--text) !important;
-      border-radius: 10px !important;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease !important;
+      border-radius: 9px !important;
+      box-shadow: none !important;
+      transition: border-color 0.12s ease !important;
     }
     input:not([type="checkbox"]):not([type="radio"]):focus,
     select:focus,
     textarea:focus {
       outline: none !important;
       border-color: var(--cyan) !important;
-      box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16) !important;
     }
 
-    /* Secondary Buttons */
-    .btn:not(.primary):not(.discord):not(.danger) {
-      background: #212736 !important;
-      border: 1px solid var(--border-strong) !important;
-      color: var(--text) !important;
-      border-radius: 10px !important;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.12s ease !important;
-    }
-    .btn:not(.primary):not(.discord):not(.danger):hover:not(:disabled) {
-      background: #283044 !important;
-      border-color: rgba(34, 211, 238, 0.45) !important;
-      transform: translateY(-1px);
-    }
-
-    /* Clean Eyebrow Pill & Crisp Hero */
-    .vedica-page-eyebrow {
-      background: rgba(99, 102, 241, 0.14) !important;
-      border-color: rgba(99, 102, 241, 0.35) !important;
-      color: #a5b4fc !important;
-    }
-    .vedica-page-title {
-      background: linear-gradient(180deg, #ffffff 0%, #cbd5e1 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    /* Smooth GPU-only Tab Entrance */
+    /* Single Ultra-Light GPU Tab Transition */
     .vedica-tab-enter {
-      animation: vedicaTabSlide 0.24s var(--vedica-ease) both;
+      animation: vedicaFastIn 0.16s var(--vedica-ease) both !important;
     }
-    @keyframes vedicaTabSlide {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes vedicaFastIn {
+      from { opacity: 0; transform: translate3d(0, 4px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
-
-    /* Smooth Mint Active Toggles */
     #srvTabContent .switch input:checked + .slider,
     #srvTabContent .toggle input:checked + .slider {
       background: var(--vedica-grad) !important;
@@ -1800,7 +2008,7 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <span id="bugreport" style="display:none;"></span>
-  <div id="siteBugBackdrop" style="display:none;position:fixed;inset:0;background:rgba(4,8,16,0.78);backdrop-filter:blur(6px);z-index:200;align-items:center;justify-content:center;padding:16px;">
+  <div id="siteBugBackdrop" style="display:none;position:fixed;inset:0;background:rgba(4,8,16,0.82);z-index:200;align-items:center;justify-content:center;padding:16px;">
     <div class="surface-card" style="width:100%;max-width:460px;border-top:3px solid var(--cyan);">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;">Report a Bug</h3>
@@ -3351,36 +3559,156 @@
       const sr = g.selfroles || {};
 
       srvTabContent.innerHTML = `
-        <div class="overview-hero">
-          <div class="overview-eyebrow">Server Overview</div>
-          <div class="overview-title-row">
+        <div class="cc-head">
+          <div class="cc-head-left">
             ${avatarBadgeHtml(g.name, g.icon_url)}
-            <h2 class="overview-title">${escapeHtml(g.name)}</h2>
+            <div>
+              <h2 class="cc-head-title">${escapeHtml(g.name)}</h2>
+              <div class="cc-head-meta">
+                <span>ID: <code>${escapeHtml(g.id)}</code></span>
+                <span>&bull;</span>
+                <span style="color:var(--emerald);font-weight:650;">Active</span>
+              </div>
+            </div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
+            <button id="ovLaunchWizardBtn" class="btn sm primary" type="button">+ Setup Wizard</button>
           </div>
         </div>
 
-        <div class="details-security-box">
-          <div class="surface-card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
-              <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Server Details</strong>
-              <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button id="ovLaunchWizardBtn" class="btn sm primary" type="button">Setup Wizard</button>
-                <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
+        <div class="cc-kpi-strip">
+          <div class="cc-kpi">
+            <div class="cc-kpi-lbl">Members</div>
+            <div class="cc-kpi-val">${Number(g.member_count || 0).toLocaleString()}</div>
+          </div>
+          <div class="cc-kpi">
+            <div class="cc-kpi-lbl">Text Channels</div>
+            <div class="cc-kpi-val">${(g.text_channels || []).length}</div>
+          </div>
+          <div class="cc-kpi">
+            <div class="cc-kpi-lbl">Command Prefix</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-top:2px;">
+              <input id="quickPrefixInp" class="quick-inp" maxlength="4" value="${escapeHtml(g.prefix)}" style="width:68px;padding:4px 8px;text-align:center;font-weight:700;" />
+              <button id="quickPrefixBtn" class="btn sm primary" type="button">Save</button>
+            </div>
+          </div>
+          <div class="cc-kpi">
+            <div class="cc-kpi-lbl">Security Score</div>
+            <div class="cc-kpi-val" style="color:${score >= 80 ? "var(--emerald)" : (score >= 50 ? "var(--cyan)" : "var(--amber)")};">${score}%</div>
+            <div class="cc-bar"><span style="width:${score}%;"></span></div>
+          </div>
+        </div>
+
+        <div class="cc-bento">
+          <div class="cc-deck">
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">AutoMod Guard</h3>
+                  <span class="cc-badge ${am.config && am.config.enabled ? "on" : ""}">${am.config && am.config.enabled ? "Active" : "Off"}</span>
+                </div>
+                <p class="cc-mod-desc">Spam, invites, links, swear words &amp; mass-mention filters.</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;">
+                <button class="btn sm srv-jump-btn" data-jump="automod" type="button">Configure &rarr;</button>
+                <label class="switch">
+                  <input type="checkbox" id="ovToggleAm" ${am.config && am.config.enabled ? "checked" : ""} ${am.allowed ? "" : "disabled"} />
+                  <span class="slider"></span>
+                </label>
               </div>
             </div>
-            <div class="kv-grid">
-              <div class="kv-cell"><div class="kv-label">Server Name</div><div class="kv-val">${escapeHtml(g.name)}</div></div>
-              <div class="kv-cell"><div class="kv-label">Server ID</div><div class="kv-val" style="font-family:monospace;font-size:11.5px;">${escapeHtml(g.id)}</div></div>
-              <div class="kv-cell"><div class="kv-label">Prefix</div><div class="kv-val"><code>${escapeHtml(g.prefix)}</code></div></div>
-              <div class="kv-cell"><div class="kv-label">Members</div><div class="kv-val">${Number(g.member_count || 0)}</div></div>
-              <div class="kv-cell"><div class="kv-label">Channels</div><div class="kv-val">${(g.text_channels || []).length}</div></div>
-              <div class="kv-cell"><div class="kv-label">Status</div><div class="kv-val" style="color:var(--emerald);">ACTIVE</div></div>
+
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">Anti-Nuke</h3>
+                  <span class="cc-badge ${an.config && an.config.enabled ? "on" : ""}">${an.config && an.config.enabled ? "Armed" : "Off"}</span>
+                </div>
+                <p class="cc-mod-desc">Blocks rogue wipes, raids (${Number((an.config || {}).threshold || 3)} acts / ${Number((an.config || {}).window_seconds || 15)}s) &amp; bots.</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;">
+                <button class="btn sm srv-jump-btn" data-jump="antinuke" type="button">Configure &rarr;</button>
+                <label class="switch">
+                  <input type="checkbox" id="ovToggleAn" ${an.config && an.config.enabled ? "checked" : ""} ${(an.allowed && an.can_disable) || (an.allowed && !(an.config && an.config.enabled)) ? "" : "disabled"} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">Verification Gate</h3>
+                  <span class="cc-badge ${(g.security && g.security.verify && g.security.verify.enabled) ? "on" : ""}">${(g.security && g.security.verify && g.security.verify.enabled) ? "Active" : "Off"}</span>
+                </div>
+                <p class="cc-mod-desc">${(g.security && g.security.verify && g.security.verify.enabled) ? `${Number(g.security.verify.unverified_count || 0)} pending verification.` : "One-click button or image CAPTCHA anti-raid gate."}</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;">
+                <button class="btn sm srv-jump-btn" data-jump="security" type="button">Configure &rarr;</button>
+                <label class="switch">
+                  <input type="checkbox" id="ovToggleVer" ${(g.security && g.security.verify && g.security.verify.enabled) ? "checked" : ""} ${(g.security && g.security.allowed) ? "" : "disabled"} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">AutoResponder</h3>
+                  <span class="cc-badge ${ar.enabled ? "on" : ""}">${(ar.rules || []).length} rules</span>
+                </div>
+                <p class="cc-mod-desc">Instant keyword replies with text or embed formatting.</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;">
+                <button class="btn sm srv-jump-btn" data-jump="autoresponder" type="button">Rules &rarr;</button>
+                <label class="switch">
+                  <input type="checkbox" id="ovToggleAr" ${ar.enabled ? "checked" : ""} ${ar.allowed ? "" : "disabled"} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">Event Logs</h3>
+                  <span class="cc-badge ${(g.eventlog || {}).enabled ? "on" : ""}">${(g.eventlog || {}).enabled ? "Logging" : "Off"}</span>
+                </div>
+                <p class="cc-mod-desc">Tracks deletes, joins, roles, voice &amp; starboard.</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;">
+                <button class="btn sm srv-jump-btn" data-jump="community" type="button">Configure &rarr;</button>
+                <label class="switch">
+                  <input type="checkbox" id="ovToggleEv" ${(g.eventlog || {}).enabled ? "checked" : ""} ${(g.eventlog || {}).allowed ? "" : "disabled"} />
+                  <span class="slider"></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="cc-mod">
+              <div>
+                <div class="cc-mod-top">
+                  <h3 class="cc-mod-title">Tickets &amp; Access</h3>
+                  <span class="cc-badge">${Number((g.access || {}).total_entries || 0)} trusted</span>
+                </div>
+                <p class="cc-mod-desc">${Object.keys(sr.panels || {}).length} self-role panel(s) &bull; ${(q.members || []).length} quarantined.</p>
+              </div>
+              <div class="sys-foot" style="padding-top:0;border:none;flex-wrap:wrap;">
+                <button class="btn sm srv-jump-btn" data-jump="tickets" type="button">Tickets</button>
+                <button class="btn sm srv-jump-btn" data-jump="access" type="button">Whitelist</button>
+                <button class="btn sm srv-jump-btn" data-jump="quarantine" type="button">Quarantine</button>
+              </div>
             </div>
           </div>
 
-          <div class="surface-card">
-            <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Security Score</strong>
-            <div class="ring-panel">
+          <aside class="cc-ring-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+              <strong style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Protection Health</strong>
+              <span class="cc-badge ${score >= 80 ? "on" : ""}">${score >= 80 ? "Protected" : (score >= 50 ? "Partial" : "Setup")}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px;">
               <div class="ring-wrap">
                 <svg class="ring-svg" viewBox="0 0 102 102">
                   <defs>
@@ -3394,14 +3722,23 @@
                 </svg>
                 <div class="ring-label">${score}%</div>
               </div>
-              <div>
-                <div style="font-weight:750;font-size:14.5px;">${score >= 80 ? "Citadel Protected" : (score >= 50 ? "Moderately Hardened" : "Needs Setup")}</div>
+              <div style="min-width:0;flex:1;">
+                <div style="font-weight:750;font-size:15px;margin-bottom:6px;">${score >= 80 ? "Citadel Protected" : (score >= 50 ? "Moderately Hardened" : "Needs Setup")}</div>
                 <div class="checks-mini">
                   ${(g.score_checks || []).map(c => `<span class="check-tag ${c.ok ? "" : "miss"}">${c.ok ? "&#10003;" : "!"} ${escapeHtml(c.label)}</span>`).join("")}
                 </div>
               </div>
             </div>
-          </div>
+            <div class="cc-quick-links">
+              <button class="btn sm srv-jump-btn" data-jump="backups" type="button">Backups</button>
+              <button class="btn sm srv-jump-btn" data-jump="levels" type="button">Levels</button>
+              <button class="btn sm srv-jump-btn" data-jump="welcomer" type="button">Welcomer</button>
+            </div>
+            <div style="margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+              <button class="btn sm srv-jump-btn" data-jump="selfroles" type="button">Self Roles</button>
+              <button class="btn sm srv-jump-btn" data-jump="notifications" type="button">YouTube Alerts</button>
+            </div>
+          </aside>
         </div>
 
         ${(() => {
@@ -3411,175 +3748,34 @@
           const presets = aud.presets || [];
           const aScore = Number(aud.audit_score ?? 100);
           return `
-            <div class="surface-card" style="margin-bottom:18px;">
-              <div class="section-title-bar">
-                <div>
-                  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <strong style="font-size:12.5px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Security Leak Scanner &amp; 1-Click Presets</strong>
-                    <span class="pill mod" style="${Number(aud.critical_count || 0) > 0 ? "background:rgba(248,113,113,0.18);color:#fecaca;" : (aScore >= 85 ? "background:rgba(52,211,153,0.16);color:var(--emerald);" : "")}">Audit ${aScore}/100</span>
-                    <span class="muted" style="font-size:12px;">${Number(aud.critical_count || 0)} critical &bull; ${Number(aud.high_count || 0)} high &bull; ${Number(aud.medium_count || 0)} medium (${Number(aud.scanned_roles || 0)} roles, ${Number(aud.scanned_channels || 0)} channels)</span>
-                  </div>
+            <div class="surface-card" style="padding:18px 20px;">
+              <div class="section-title-bar" style="margin-bottom:10px;">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <strong style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--cyan);">Security Leak Scanner</strong>
+                  <span class="cc-badge ${aScore >= 85 ? "on" : ""}">Audit ${aScore}/100</span>
+                  <span class="muted" style="font-size:12px;">${Number(aud.critical_count || 0)} critical &bull; ${Number(aud.high_count || 0)} high &bull; ${Number(aud.medium_count || 0)} medium</span>
                 </div>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                  <button id="ovFixLeaksBtn" class="btn sm primary" type="button" ${aud.can_apply && Number(aud.fixable_count || 0) > 0 ? "" : "disabled"}>${Number(aud.fixable_count || 0) > 0 ? `Auto-Fix ${Number(aud.fixable_count)} Safe Leak(s)` : "No Auto-Fixable Leaks"}</button>
-                </div>
+                <button id="ovFixLeaksBtn" class="btn sm primary" type="button" ${aud.can_apply && Number(aud.fixable_count || 0) > 0 ? "" : "disabled"}>${Number(aud.fixable_count || 0) > 0 ? `Auto-Fix ${Number(aud.fixable_count)} Leak(s)` : "No Auto-Fixable Leaks"}</button>
               </div>
-              <div class="card-grid" style="margin-top:8px;margin-bottom:14px;">
+              <div class="card-grid" style="margin-bottom:12px;">
                 ${finds.length ? finds.slice(0, 6).map(f => `
-                  <div class="subcard">
+                  <div class="subcard" style="padding:12px 14px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                       <span class="pill mod" style="${f.severity === "critical" ? "background:rgba(248,113,113,0.18);color:#fecaca;" : (f.severity === "high" ? "background:rgba(251,191,36,0.18);color:var(--amber);" : "")}">${escapeHtml(String(f.severity || "info").toUpperCase())}</span>
                       ${f.auto_fixable ? `<span class="pill mod">Auto-Fix</span>` : ""}
                     </div>
-                    <strong style="font-size:13.2px;">${escapeHtml(f.title)}</strong>
-                    <span class="muted" style="font-size:12px;">${escapeHtml(f.detail)}</span>
+                    <strong style="font-size:13px;">${escapeHtml(f.title)}</strong>
+                    <span class="muted" style="font-size:11.8px;">${escapeHtml(f.detail)}</span>
                   </div>
-                `).join("") : `<div class="muted">Zero permission leaks or missing defense baselines detected across roles &amp; channels.</div>`}
+                `).join("") : `<div class="muted" style="font-size:13px;">Zero permission leaks or missing defense baselines detected.</div>`}
               </div>
-              <div style="border-top:1px solid var(--border);padding-top:12px;">
-                <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-bottom:8px;">1-Click Protection Presets</div>
-                <div style="display:flex;flex-wrap:wrap;gap:8px;">
-                  ${presets.map(p => `<button class="btn sm ov-preset-btn" data-preset="${escapeHtml(p.key)}" title="${escapeHtml(p.summary)}" type="button" ${aud.can_apply ? "" : "disabled"}>Apply ${escapeHtml(p.label)}</button>`).join("")}
-                </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--border);padding-top:10px;">
+                <span style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--muted);margin-right:4px;">1-Click Presets</span>
+                ${presets.map(p => `<button class="btn sm ov-preset-btn" data-preset="${escapeHtml(p.key)}" title="${escapeHtml(p.summary)}" type="button" ${aud.can_apply ? "" : "disabled"}>${escapeHtml(p.label)}</button>`).join("")}
               </div>
             </div>
           `;
         })()}
-
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
-          <strong style="font-size:12.5px;letter-spacing:0.09em;text-transform:uppercase;color:var(--muted);">Quick Systems Control</strong>
-          <div style="display:flex;align-items:center;gap:8px;">
-            <input id="quickPrefixInp" class="quick-inp" maxlength="4" value="${escapeHtml(g.prefix)}" style="width:76px;padding:6px 8px;text-align:center;" />
-            <button id="quickPrefixBtn" class="btn sm primary" type="button">Set Prefix</button>
-          </div>
-        </div>
-
-        <div class="systems-grid">
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">AutoMod Guard</h3>
-              <p class="sys-desc">Profanity, Discord invites, spam burst, mass mentions, external apps &amp; GIF filters.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="automod" type="button">Settings &rarr;</button>
-              <label class="switch">
-                <input type="checkbox" id="ovToggleAm" ${am.config && am.config.enabled ? "checked" : ""} ${am.allowed ? "" : "disabled"} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Anti-Nuke Guardian</h3>
-              <p class="sys-desc">Detects channel/role wipe &amp; mass-ban bursts (${Number((an.config || {}).threshold || 3)} acts / ${Number((an.config || {}).window_seconds || 15)}s).</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="antinuke" type="button">Settings &rarr;</button>
-              <label class="switch">
-                <input type="checkbox" id="ovToggleAn" ${an.config && an.config.enabled ? "checked" : ""} ${(an.allowed && an.can_disable) || (an.allowed && !(an.config && an.config.enabled)) ? "" : "disabled"} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Server Backups</h3>
-              <p class="sys-desc">${(bk.slots || []).length} / ${Number(bk.max_slots || 15)} saved layout slot(s) with Backup Codes.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="backups" type="button">Backup Studio &rarr;</button>
-              <span class="pill mod">${Number((bk.schedule || {}).interval_hours || 0) > 0 ? `Every ${Number(bk.schedule.interval_hours)}h` : "Manual"}</span>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Quarantine Isolation</h3>
-              <p class="sys-desc">${(q.members || []).length} quarantined member(s) tracked with safe role restoration.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="quarantine" type="button">Manage &rarr;</button>
-              <span class="pill mod">${q.appeal_channel_id ? "Appeal Set" : "No Appeal"}</span>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Self Roles Studio</h3>
-              <p class="sys-desc">${Object.keys(sr.panels || {}).length} configured reaction-role panel(s).</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="selfroles" type="button">Open Studio &rarr;</button>
-              <span class="pill mod">${sr.allowed ? "Ready" : "Staff Gate"}</span>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">AutoResponder</h3>
-              <p class="sys-desc">${(ar.rules || []).length} keyword trigger rule(s) active.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="autoresponder" type="button">Rules &rarr;</button>
-              <label class="switch">
-                <input type="checkbox" id="ovToggleAr" ${ar.enabled ? "checked" : ""} ${ar.allowed ? "" : "disabled"} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Verification &amp; Raid Gate</h3>
-              <p class="sys-desc">${(g.security && g.security.verify && g.security.verify.enabled) ? `Active (${escapeHtml(g.security.verify.mode === "captcha" ? "Traced Image CAPTCHA" : "One-Click Button")}) &bull; ${Number(g.security.verify.unverified_count || 0)} pending.` : "Gate unverified joiners with button or traced image CAPTCHA &amp; raid shield."}</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="security" type="button">Configure &rarr;</button>
-              <label class="switch">
-                <input type="checkbox" id="ovToggleVer" ${(g.security && g.security.verify && g.security.verify.enabled) ? "checked" : ""} ${(g.security && g.security.allowed) ? "" : "disabled"} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Whitelist &amp; Access Hub</h3>
-              <p class="sys-desc">${Number((g.access || {}).total_entries || 0)} trusted user/role entry(ies) across staff command categories.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="access" type="button">Open Hub &rarr;</button>
-              <span class="pill mod">${(g.access || {}).can_manage_panel ? "Manage" : "Read-Only"}</span>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Event Logs &amp; Starboard</h3>
-              <p class="sys-desc">Audit deletes, joins &amp; voice (${(g.eventlog || {}).enabled ? "Logging ON" : "Logging OFF"}) + Suggestions &amp; Starboard.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="community" type="button">Configure &rarr;</button>
-              <label class="switch">
-                <input type="checkbox" id="ovToggleEv" ${(g.eventlog || {}).enabled ? "checked" : ""} ${(g.eventlog || {}).allowed ? "" : "disabled"} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          </div>
-
-          <div class="sys-card">
-            <div>
-              <h3 class="sys-title">Levels &amp; Welcomer</h3>
-              <p class="sys-desc">XP progression (${Number(lv.tracked_users || 0)} users) and join greeting + auto-role.</p>
-            </div>
-            <div class="sys-foot">
-              <button class="btn sm srv-jump-btn" data-jump="levels" type="button">Levels &rarr;</button>
-              <button class="btn sm srv-jump-btn" data-jump="welcomer" type="button">Welcomer &rarr;</button>
-            </div>
-          </div>
-        </div>
       `;
 
       srvTabContent.querySelectorAll("[data-jump]").forEach(btn => {
