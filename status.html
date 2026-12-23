@@ -266,6 +266,7 @@
       color: var(--muted);
     }
     .tag.ok { border-color: rgba(16, 185, 129, 0.35); color: #6ee7b7; }
+    .tag.down { border-color: rgba(244, 63, 94, 0.35); color: #fda4af; }
     footer {
       text-align: center;
       color: var(--muted);
@@ -305,17 +306,17 @@
     <div class="head">
       <div>
         <h1>Service Status</h1>
-        <p id="statusDate">Live check of Vedica's bot, relay, and web services.</p>
+        <p id="statusDate">Bot outage — Team Vedica is currently investigating.</p>
       </div>
       <button id="refreshBtn" class="btn" type="button">Check Now</button>
     </div>
 
-    <section id="overallBanner" class="card banner">
+    <section id="overallBanner" class="card banner down">
       <div class="banner-left">
-        <span id="overallPulse" class="pulse warn"></span>
+        <span id="overallPulse" class="pulse down"></span>
         <div>
           <div class="banner-label">Current Status</div>
-          <div id="overallTitle" class="banner-title">Checking live services...</div>
+          <div id="overallTitle" class="banner-title">Bot Outage</div>
         </div>
       </div>
       <div style="text-align:right;">
@@ -337,7 +338,7 @@
       </div>
       <div class="card kpi">
         <div class="lbl">Bot Link</div>
-        <div id="botStateVal" class="val">Checking</div>
+        <div id="botStateVal" class="val">Offline</div>
         <div class="sub">Outbound WebSocket tunnel</div>
       </div>
     </div>
@@ -350,10 +351,10 @@
           <div class="comp-name">Discord Bot Gateway</div>
           <div class="comp-desc">Slash &amp; prefix commands, Anti-Nuke, AutoMod, Backups</div>
         </div>
-        <span id="pillBot" class="status-pill warn"><span class="status-dot"></span>Checking</span>
+        <span id="pillBot" class="status-pill down"><span class="status-dot"></span>Outage</span>
       </div>
       <div class="bar-strip" id="barsBot"></div>
-      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Live probe</span></div>
+      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Team Vedica is investigating</span></div>
     </div>
 
     <div class="card">
@@ -383,6 +384,14 @@
     <div class="sec-title">Recent Maintenance &amp; Milestones</div>
     <div class="card">
       <div class="event-item">
+        <div class="event-date">23 Dec 2026</div>
+        <div>
+          <div class="event-title">Bot Outage</div>
+          <p class="event-body">The Vedica bot is currently down. Team Vedica is currently investigating the outage.</p>
+          <span class="tag down">Investigating</span><span class="tag">bot</span><span class="tag">outage</span>
+        </div>
+      </div>
+      <div class="event-item">
         <div class="event-date">19 Dec 2026</div>
         <div>
           <div class="event-title">HTTPS Relay &amp; Dashboard v3 Deployed</div>
@@ -406,6 +415,7 @@
   <script>
     const RELAY_HEALTH = "https://a71h9mc65p.apps.bot-hosting.cloud/_vedica_relay_health";
     const HISTORY_KEY = "vedica_status_checks_v1";
+    const MANUAL_OUTAGE = true;
 
     function loadHistory(key) {
       try {
@@ -443,6 +453,26 @@
       if (!el) return;
       el.className = "status-pill" + (cls ? " " + cls : "");
       el.innerHTML = `<span class="status-dot"></span>${label}`;
+    }
+
+    function applyActiveOutage() {
+      if (!MANUAL_OUTAGE) return;
+
+      const banner = document.getElementById("overallBanner");
+      const pulse = document.getElementById("overallPulse");
+      const title = document.getElementById("overallTitle");
+      const botState = document.getElementById("botStateVal");
+
+      banner.className = "card banner down";
+      pulse.className = "pulse down";
+      title.textContent = "Bot Outage";
+      botState.textContent = "Offline";
+      setPill("pillBot", "down", "Outage");
+      document.getElementById("metaBot").textContent = "Team Vedica is investigating";
+      document.getElementById("statusDate").textContent =
+        "Bot outage — Team Vedica is currently investigating.";
+      saveHistory("bot", "down");
+      renderBars("barsBot", loadHistory("bot"), "down");
     }
 
     async function runCheck() {
@@ -505,9 +535,11 @@
       renderBars("barsSite", [], "ok");
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", runCheck);
+    document.getElementById("refreshBtn").addEventListener("click", () => {
+      runCheck().then(applyActiveOutage);
+    });
     renderBars("barsSite", [], "ok");
-    runCheck();
+    runCheck().then(applyActiveOutage);
   </script>
   <script src="./christmas.js" defer></script>
 </body>
