@@ -1,10 +1,11 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedica — Update Logs</title>
+  <title>Vedica — Release History</title>
   <link rel="canonical" href="https://vedicabot.vercel.app/updates" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0f17'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='%2322d3ee' stroke-opacity='0.4' stroke-width='2'/%3E%3Cpath d='M16 18H24.5L32 39L39.5 18H48L35.5 48H28.5Z' fill='%23f3f5f8'/%3E%3Cpolygon points='32,14 36,19.5 32,25 28,19.5' fill='%2322d3ee'/%3E%3C/svg%3E" />
   <style>
     :root {
       --bg: #070a10;
@@ -155,41 +156,123 @@
     }
     .count { font-size: 12.5px; color: var(--muted); font-weight: 600; }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-    @media (max-width: 720px) { .grid { grid-template-columns: 1fr; } }
-
-    .u-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 20px 22px;
+    .timeline {
+      position: relative;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.18s var(--ease), border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+      gap: 18px;
+      padding-left: 16px;
     }
-    .u-card:hover {
-      transform: translateY(-2px);
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 138px;
+      top: 12px;
+      bottom: 12px;
+      width: 2px;
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.55), rgba(148, 163, 184, 0.16));
+    }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 110px 26px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+    }
+    .tl-date {
+      text-align: right;
+      padding-top: 16px;
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+    .tl-date strong {
+      display: block;
+      color: var(--cyan);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+    .tl-node {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      padding-top: 20px;
+    }
+    .tl-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #0b111c;
+      border: 2px solid var(--cyan);
+      z-index: 1;
+    }
+    .tl-item.latest .tl-dot {
+      background: var(--cyan);
+      box-shadow: 0 0 0 5px rgba(34, 211, 238, 0.16);
+    }
+    .tl-body {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: border-color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .tl-body:hover {
       border-color: var(--border-cyan);
       background: var(--card-hover);
     }
-    .u-card.featured {
-      grid-column: 1 / -1;
-      border-color: rgba(34, 211, 238, 0.3);
+    .tl-item.latest .tl-body {
+      border-color: rgba(34, 211, 238, 0.34);
       background: linear-gradient(135deg, #101928 0%, #0d1420 100%);
     }
-    .u-meta {
+    .tl-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
       flex-wrap: wrap;
-      gap: 8px;
-      font-size: 12px;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .tl-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 750;
+      letter-spacing: -0.02em;
+    }
+    .tl-sum {
+      margin: 0 0 12px;
       color: var(--muted);
+      font-size: 13.8px;
+    }
+    .tl-points {
+      margin: 12px 0 0;
+      padding: 12px 0 0 18px;
+      border-top: 1px solid var(--border);
+      color: #cbd5e1;
+      font-size: 13.6px;
+      display: none;
+    }
+    .tl-item.open .tl-points { display: block; }
+    .tl-points li { margin-bottom: 7px; }
+    .tl-toggle {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 12.2px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.16s var(--ease), background-color 0.16s var(--ease);
+    }
+    .tl-toggle:hover { border-color: var(--cyan); background: rgba(34, 211, 238, 0.12); }
+    @media (max-width: 720px) {
+      .timeline { padding-left: 0; }
+      .timeline::before { left: 11px; }
+      .tl-item { grid-template-columns: 24px minmax(0, 1fr); gap: 10px; }
+      .tl-date { grid-column: 2; text-align: left; padding-top: 0; margin-bottom: -6px; }
+      .tl-node { grid-column: 1; grid-row: 1 / span 2; padding-top: 16px; }
+      .tl-body { grid-column: 2; }
     }
     .badges { display: flex; flex-wrap: wrap; gap: 6px; }
     .badge {
@@ -306,19 +389,19 @@
 
   <main class="wrap">
     <div class="hero">
-      <h1>Update Logs</h1>
-      <p>New features, performance upgrades, and fixes shipped for Vedica.</p>
+      <h1>Release History</h1>
+      <p>Chronological patch notes, reliability improvements, and platform updates for Vedica.</p>
     </div>
 
-    <section class="filter-card" aria-label="Filter updates">
-      <input id="searchInput" class="search-input" type="search" placeholder="Search updates..." />
+    <section class="filter-card" aria-label="Filter release history">
+      <input id="searchInput" class="search-input" type="search" placeholder="Filter patch notes by keyword..." />
       <div class="filter-row">
         <div id="catPills" class="pills"></div>
         <span id="resultCount" class="count"></span>
       </div>
     </section>
 
-    <section id="updatesGrid" class="grid"></section>
+    <section id="updatesGrid" class="timeline" aria-label="Chronological releases"></section>
   </main>
 
   <div id="modalBack" class="modal-back" role="dialog" aria-modal="true">
@@ -473,7 +556,21 @@
       }
     ];
 
-    const CATS = ["All", "Security", "Infra", "Dashboard", "Commands", "UI"];
+    const CATS = [
+      { key: "All", label: "Everything" },
+      { key: "Security", label: "Defense" },
+      { key: "Infra", label: "Hosting" },
+      { key: "Dashboard", label: "Web App" },
+      { key: "Commands", label: "Bot Features" },
+      { key: "UI", label: "Design" }
+    ];
+    const TAG_LABELS = {
+      Security: "Defense",
+      Infra: "Hosting",
+      Dashboard: "Web App",
+      Commands: "Bot Features",
+      UI: "Design"
+    };
     let activeCat = "All";
     let query = "";
 
@@ -484,7 +581,7 @@
 
     function renderPills() {
       pillsEl.innerHTML = CATS.map(c =>
-        `<button class="pill${c === activeCat ? " active" : ""}" data-cat="${c}" type="button">${c}</button>`
+        `<button class="pill${c.key === activeCat ? " active" : ""}" data-cat="${c.key}" type="button">${c.label}</button>`
       ).join("");
       pillsEl.querySelectorAll(".pill").forEach(btn => {
         btn.addEventListener("click", () => {
@@ -496,9 +593,9 @@
     }
 
     function openModal(item) {
-      document.getElementById("modalMeta").textContent = `${item.date} • Update ${item.num}`;
+      document.getElementById("modalMeta").textContent = `${item.date} • Release #${item.num}`;
       document.getElementById("modalTitle").textContent = item.title;
-      document.getElementById("modalBadges").innerHTML = item.tags.map(t => `<span class="badge ${t}">${t}</span>`).join("");
+      document.getElementById("modalBadges").innerHTML = item.tags.map(t => `<span class="badge ${t}">${TAG_LABELS[t] || t}</span>`).join("");
       document.getElementById("modalPoints").innerHTML = item.points.map(p => `<li>${p}</li>`).join("");
       modalBack.classList.add("open");
     }
@@ -510,26 +607,38 @@
         const text = (u.title + " " + u.summary + " " + u.points.join(" ")).toLowerCase();
         return catOk && (!q || text.includes(q));
       });
-      countEl.textContent = `${filtered.length} update${filtered.length === 1 ? "" : "s"}`;
+      countEl.textContent = `${filtered.length} release${filtered.length === 1 ? "" : "s"}`;
       if (!filtered.length) {
-        gridEl.innerHTML = `<div class="u-card featured" style="text-align:center;"><p class="u-sum">No matching updates found.</p></div>`;
+        gridEl.innerHTML = `<div class="tl-body" style="text-align:center;"><p class="tl-sum" style="margin:0;">No matching patch notes found.</p></div>`;
         return;
       }
-      gridEl.innerHTML = filtered.map((u, idx) => `
-        <article class="u-card${idx === 0 && activeCat === "All" && !q ? " featured" : ""}">
-          <div class="u-meta">
-            <span>${u.date} • Update ${u.num}</span>
-            <div class="badges">${u.tags.map(t => `<span class="badge ${t}">${t}</span>`).join("")}</div>
-          </div>
-          <h2 class="u-title">${u.title}</h2>
-          <p class="u-sum">${u.summary}</p>
-          <button class="u-btn" data-num="${u.num}" type="button">View details →</button>
-        </article>
-      `).join("");
-      gridEl.querySelectorAll(".u-btn").forEach(btn => {
+      gridEl.innerHTML = filtered.map((u, idx) => {
+        const isLatest = idx === 0 && activeCat === "All" && !q;
+        return `
+          <article class="tl-item${isLatest ? " latest open" : ""}" data-num="${u.num}">
+            <div class="tl-date">
+              <strong>Release #${u.num}</strong>
+              <span>${u.date}</span>
+            </div>
+            <div class="tl-node" aria-hidden="true"><span class="tl-dot"></span></div>
+            <div class="tl-body">
+              <div class="tl-head">
+                <h2 class="tl-title">${u.title}</h2>
+                <div class="badges">${u.tags.map(t => `<span class="badge ${t}">${TAG_LABELS[t] || t}</span>`).join("")}</div>
+              </div>
+              <p class="tl-sum">${u.summary}</p>
+              <button class="tl-toggle" type="button" aria-expanded="${isLatest ? "true" : "false"}">${isLatest ? "Hide notes" : "Show notes"}</button>
+              <ul class="tl-points">${u.points.map(p => `<li>${p}</li>`).join("")}</ul>
+            </div>
+          </article>
+        `;
+      }).join("");
+      gridEl.querySelectorAll(".tl-toggle").forEach(btn => {
         btn.addEventListener("click", () => {
-          const found = UPDATES.find(x => String(x.num) === btn.dataset.num);
-          if (found) openModal(found);
+          const item = btn.closest(".tl-item");
+          const open = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(open));
+          btn.textContent = open ? "Hide notes" : "Show notes";
         });
       });
     }
