@@ -289,7 +289,6 @@
 <body>
   <header class="topbar">
     <a class="brand" href="/">
-      <img src="/assets/vedica-logo.jpg" alt="Vedica" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,0.35);" />
       <span>Vedica</span>
     </a>
     <nav class="nav" aria-label="Site navigation">
@@ -348,6 +347,21 @@
 
   <script>
     const UPDATES = [
+      {
+        num: 10,
+        date: "2026-12-25",
+        title: "In-Embed Panels, Vedica Shield Role & Website Cleanup",
+        summary: "All core interactive panels moved to Components V2 cards with buttons inside the embed, plus automatic Vedica Shield role positioning and a cleaner, faster website.",
+        tags: ["Security", "Commands", "UI"],
+        points: [
+          "Upgraded <strong>Anti-Nuke</strong> (<code>/antinuke</code>) into a Components V2 card with all buttons right inside the embed, live status for every protection feature (Channels, Roles, Webhooks, Mass Bans/Kicks, Emojis/Stickers, Anti-Bot Add, Role Escalation Guard, Server Settings Revert, Strict 1-Strike Mode, and SQLite Auto-Backup), plus quick toggle buttons.",
+          "Anti-Nuke now automatically creates and keeps a <strong>Vedica Shield</strong> role directly below Vedica's highest role when enabled, displaying its live position status inside the panel.",
+          "Fixed Anti-Nuke server-owner exemption so owner role grants are never reverted or counted as unauthorized.",
+          "Upgraded <strong>AutoMod</strong>, <strong>Self-Roles</strong>, <strong>Giveaways</strong> (new cards &amp; participant pages), <strong>AutoResponder</strong>, <strong>Role Ping</strong>, <strong>Welcomer</strong>, <strong>Levels &amp; Leaderboard</strong>, and <strong>Event Logs</strong> to sleek Components V2 cards with buttons and selectors inside the embed.",
+          "Fixed the Dashboard Setup Wizard Join Autorole dropdown so assignable server roles load properly.",
+          "Cleaned up the website with unified clean URLs (<code>vercel.json</code>), calmer animations, richer homepage feature sections, Vercel status info, and a faster lightweight homepage."
+        ]
+      },
       {
         num: 9,
         date: "2026-12-19",
