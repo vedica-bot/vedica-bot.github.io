@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vedica — Contact Us</title>
-  <link rel="canonical" href="https://vedica-bot.github.io/contact.html" />
+  <link rel="canonical" href="https://vedicabot.vercel.app/contact" />
   <style>
     :root {
       --bg: #070a10;
@@ -47,18 +47,15 @@
       font-weight: 700;
       font-size: 16px;
     }
-    .brand-dot {
+    .brand-logo {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
-      color: #041018;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      font-size: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(34, 211, 238, 0.35);
     }
+    .nav a.active { border-color: var(--border-cyan); color: #fff; background: rgba(34, 211, 238, 0.12); }
+    .nav a.cta { background: linear-gradient(135deg, #22d3ee, #0ea5e9); color: #041018; font-weight: 700; border-color: transparent; }
     .nav { display: flex; flex-wrap: wrap; gap: 8px; }
     .nav a {
       padding: 6px 13px;
@@ -108,14 +105,17 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html"><span class="brand-dot">V</span><span>Vedica</span></a>
+    <a class="brand" href="/"><img class="brand-logo" src="/assets/vedica-logo.jpg" alt="Vedica" /><span>Vedica</span></a>
     <nav class="nav" aria-label="Site navigation">
-      <a href="./index.html">Home</a>
-      <a href="./premium.html">Premium</a>
-      <a href="./docs.html">Docs</a>
-      <a href="./dashboard.html">Dashboard</a>
-      <a href="./status.html">Status</a>
-      <a href="./contact.html">Contact</a>
+      <a href="/">Home</a>
+      <a href="/premium">Premium</a>
+      <a href="/docs">Docs</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/updates">Updates</a>
+      <a href="/status">Status</a>
+      <a class="active" href="/contact">Contact</a>
+      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
+      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
     </nav>
   </header>
 
@@ -141,12 +141,13 @@
 
   <footer>
     <div style="margin-bottom: 10px;">
-      <a href="./privacy-policy.html">Privacy Policy</a>
-      <a href="./terms-of-service.html">Terms of Service</a>
-      <a href="./refund-policy.html">Refund Policy</a>
-      <a href="./contact.html">Contact</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms-of-service">Terms of Service</a>
+      <a href="/refund-policy">Refund Policy</a>
+      <a href="/contact">Contact</a>
     </div>
     &copy; 2026 Team Vedica&trade;. All rights reserved.
   </footer>
+  <script src="/christmas.js" defer></script>
 </body>
 </html>

@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vedica — Premium</title>
-  <link rel="canonical" href="https://vedica-bot.github.io/premium.html" />
+  <link rel="canonical" href="https://vedicabot.vercel.app/premium" />
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <style>
     :root {
       --bg: #070a10;
@@ -383,17 +384,18 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html">
-      <span class="brand-dot">V</span>
+    <a class="brand" href="/">
+      <img src="/assets/vedica-logo.jpg" alt="Vedica" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,0.35);" />
       <span>Vedica</span>
     </a>
     <nav class="nav" aria-label="Site navigation">
-      <a href="./index.html">Home</a>
-      <a class="active" href="./premium.html">Premium</a>
-      <a href="./docs.html">Docs</a>
-      <a href="./dashboard.html">Dashboard</a>
-      <a href="./updates.html">Updates</a>
-      <a href="./status.html">Status</a>
+      <a href="/">Home</a>
+      <a class="active" href="/premium">Premium</a>
+      <a href="/docs">Docs</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/updates">Updates</a>
+      <a href="/status">Status</a>
+      <a href="/contact">Contact</a>
       <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
       <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
     </nav>
@@ -433,7 +435,7 @@
           <li><span class="check">&#10003;</span><span>Priority support &amp; Vedica Plus role</span></li>
         </ul>
 
-        <a id="buyPlusBtn" class="btn primary" href="https://rzp.io/rzp/Qac0tHp" target="_blank" rel="noopener noreferrer">Buy Vedica Plus</a>
+        <button id="buyPlusBtn" class="btn primary" type="button">Buy Vedica Plus</button>
       </article>
 
       <!-- Vedica Pro (Coming Soon) -->
@@ -467,22 +469,37 @@
 
   <div id="buyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal">
-      <h2 id="modalTitle">Activate Vedica Plus</h2>
-      <p>Open a ticket in our Discord support server and our team will activate Vedica Plus on your server right away.</p>
-      <div id="modalSummary" class="summary-box">Plan: Vedica Plus (Monthly — ₹49/month)</div>
-      <div class="modal-actions">
-        <a class="btn primary" href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Open Support Server</a>
-        <button id="closeModalBtn" class="btn" type="button" style="max-width: 110px;">Close</button>
+      <h2 id="modalTitle">Upgrade to Vedica Plus</h2>
+      <p id="modalDesc">Enter your Discord Server ID below to open the secure Razorpay checkout popup.</p>
+      <div id="modalSummary" class="summary-box">Plan: Vedica Plus (Monthly — ₹99 / ~$1 per month)</div>
+      <div id="modalForm">
+        <label for="serverIdInput" style="display:block;font-size:12.5px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">Discord Server ID</label>
+        <input id="serverIdInput" type="text" inputmode="numeric" maxlength="22" placeholder="e.g. 1578748268299423855" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(7,10,16,0.85);color:#f1f5f9;font:inherit;font-size:14px;margin-bottom:10px;" />
+        <div id="modalError" style="display:none;color:#fda4af;font-size:12.5px;margin-bottom:10px;"></div>
+        <div class="modal-actions">
+          <button id="proceedPayBtn" class="btn primary" type="button">Continue to Payment</button>
+          <button id="closeModalBtn" class="btn" type="button" style="max-width: 110px;">Close</button>
+        </div>
+      </div>
+      <div id="modalSuccess" style="display:none;">
+        <div class="summary-box" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.08);">
+          <strong style="color:#6ee7b7;">Payment Verified!</strong><br />
+          <span id="receiptText" style="font-size:13px;color:#e2e8f0;"></span>
+        </div>
+        <div class="modal-actions">
+          <a class="btn primary" href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Open Support Server</a>
+          <button id="doneModalBtn" class="btn" type="button" style="max-width: 110px;">Done</button>
+        </div>
       </div>
     </div>
   </div>
 
   <footer>
     <div style="margin-bottom: 10px;">
-      <a href="./privacy-policy.html" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Privacy Policy</a>
-      <a href="./terms-of-service.html" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Terms of Service</a>
-      <a href="./refund-policy.html" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Refund Policy</a>
-      <a href="./contact.html" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Contact</a>
+      <a href="/privacy-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Privacy Policy</a>
+      <a href="/terms-of-service" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Terms of Service</a>
+      <a href="/refund-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Refund Policy</a>
+      <a href="/contact" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Contact</a>
     </div>
     &copy; 2026 Team Vedica&trade;. All rights reserved.
   </footer>
@@ -496,9 +513,22 @@
     const buyPlusBtn = document.getElementById("buyPlusBtn");
     const buyModal = document.getElementById("buyModal");
     const closeModalBtn = document.getElementById("closeModalBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
+    const proceedPayBtn = document.getElementById("proceedPayBtn");
+    const serverIdInput = document.getElementById("serverIdInput");
     const modalSummary = document.getElementById("modalSummary");
+    const modalError = document.getElementById("modalError");
+    const modalForm = document.getElementById("modalForm");
+    const modalSuccess = document.getElementById("modalSuccess");
+    const modalDesc = document.getElementById("modalDesc");
+    const receiptText = document.getElementById("receiptText");
 
     let billing = "monthly";
+
+    function showErr(msg) {
+      modalError.textContent = msg || "";
+      modalError.style.display = msg ? "block" : "none";
+    }
 
     function setBilling(mode) {
       billing = mode;
@@ -511,28 +541,107 @@
         plusPrice.textContent = "₹99";
         plusPeriod.textContent = "/ month";
         plusNote.textContent = "~$1 USD / month • Secure checkout via Razorpay";
-        buyPlusBtn.textContent = "Buy Vedica Plus";
-        buyPlusBtn.href = "https://rzp.io/rzp/Qac0tHp";
-        buyPlusBtn.style.pointerEvents = "";
-        buyPlusBtn.style.opacity = "";
         modalSummary.textContent = "Plan: Vedica Plus (Monthly — ₹99 / ~$1 per month)";
       } else {
         plusPrice.textContent = "₹999";
         plusPeriod.textContent = "/ year";
-        plusNote.textContent = "~$10 USD / year — save ~15% • Yearly checkout coming soon";
-        buyPlusBtn.textContent = "Yearly Coming Soon";
-        buyPlusBtn.removeAttribute("href");
-        buyPlusBtn.style.pointerEvents = "none";
-        buyPlusBtn.style.opacity = "0.55";
+        plusNote.textContent = "~$10 USD / year — save ~15% • Secure checkout via Razorpay";
         modalSummary.textContent = "Plan: Vedica Plus (Yearly — ₹999 / ~$10 per year)";
+      }
+    }
+
+    function openBuyModal() {
+      showErr("");
+      modalForm.style.display = "block";
+      modalSuccess.style.display = "none";
+      modalDesc.textContent = "Enter your Discord Server ID below to open the secure Razorpay checkout popup.";
+      buyModal.classList.add("open");
+      setTimeout(() => serverIdInput.focus(), 60);
+    }
+
+    function closeBuyModal() {
+      buyModal.classList.remove("open");
+    }
+
+    async function startCheckout() {
+      showErr("");
+      const serverId = (serverIdInput.value || "").trim();
+      if (!/^\d{15,22}$/.test(serverId)) {
+        showErr("Please enter a valid numeric Discord Server ID (15–22 digits).");
+        return;
+      }
+      if (typeof window.Razorpay !== "function") {
+        showErr("Razorpay checkout script failed to load. Please refresh and try again.");
+        return;
+      }
+
+      proceedPayBtn.disabled = true;
+      proceedPayBtn.textContent = "Starting checkout...";
+      try {
+        const res = await fetch("/api/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ server_id: serverId, plan: billing }),
+        });
+        const order = await res.json();
+        if (!res.ok || !order.order_id) {
+          throw new Error(order.error || "Unable to create order.");
+        }
+
+        const rzp = new window.Razorpay({
+          key: order.key_id,
+          amount: order.amount,
+          currency: order.currency,
+          name: "Vedica",
+          description: order.label,
+          order_id: order.order_id,
+          theme: { color: "#22d3ee" },
+          notes: { discord_server_id: serverId, plan: billing },
+          handler: async function (payment) {
+            try {
+              const vRes = await fetch("/api/verify-payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_order_id: payment.razorpay_order_id,
+                  razorpay_payment_id: payment.razorpay_payment_id,
+                  razorpay_signature: payment.razorpay_signature,
+                  server_id: serverId,
+                }),
+              });
+              const vData = await vRes.json();
+              if (!vRes.ok || !vData.verified) {
+                throw new Error(vData.error || "Payment verification failed.");
+              }
+              modalForm.style.display = "none";
+              modalSuccess.style.display = "block";
+              modalDesc.textContent = "Share this Payment ID in our Support Server if your server isn't activated right away.";
+              receiptText.textContent = `Server ID: ${serverId} • Payment ID: ${vData.payment_id}`;
+            } catch (err) {
+              showErr(err.message || "Could not verify payment.");
+            }
+          },
+        });
+        rzp.on("payment.failed", (resp) => {
+          showErr(resp?.error?.description || "Payment was cancelled or failed.");
+        });
+        rzp.open();
+      } catch (err) {
+        showErr(err.message || "Checkout error. Please try again.");
+      } finally {
+        proceedPayBtn.disabled = false;
+        proceedPayBtn.textContent = "Continue to Payment";
       }
     }
 
     btnMonthly.addEventListener("click", () => setBilling("monthly"));
     btnYearly.addEventListener("click", () => setBilling("yearly"));
-    closeModalBtn.addEventListener("click", () => buyModal.classList.remove("open"));
+    buyPlusBtn.addEventListener("click", openBuyModal);
+    closeModalBtn.addEventListener("click", closeBuyModal);
+    doneModalBtn.addEventListener("click", closeBuyModal);
+    proceedPayBtn.addEventListener("click", startCheckout);
     buyModal.addEventListener("click", (e) => {
-      if (e.target === buyModal) buyModal.classList.remove("open");
+      if (e.target === buyModal) closeBuyModal();
     });
   </script>
   <script src="./christmas.js" defer></script>

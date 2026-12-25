@@ -46,31 +46,44 @@
       position: absolute;
       top: -12px;
       border-radius: 50%;
-      background: rgba(235, 245, 255, 0.7);
+      background: rgba(235, 245, 255, 0.55);
       animation: vxFall linear infinite;
     }
     @keyframes vxFall {
       0% { transform: translate3d(0, -16px, 0); }
-      100% { transform: translate3d(var(--drift, 24px), 104vh, 0); }
+      100% { transform: translate3d(var(--drift, 18px), 104vh, 0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .vx-snow { display: none; }
     }
 
     .vx-toggle {
       position: fixed;
-      right: 16px;
-      bottom: 16px;
+      right: 14px;
+      bottom: 14px;
       z-index: 70;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 7px 12px;
       border-radius: 999px;
       border: 1px solid rgba(34, 211, 238, 0.35);
-      background: rgba(10, 15, 24, 0.92);
+      background: rgba(10, 15, 24, 0.94);
       color: #e2e8f0;
-      font: 600 12.5px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font: 600 12px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
-      transition: border-color 0.2s ease, transform 0.15s ease, color 0.2s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    @media (max-width: 640px) {
+      .vx-toggle {
+        right: 10px;
+        bottom: 10px;
+        padding: 6px 10px;
+        font-size: 11px;
+        opacity: 0.92;
+      }
+      body { padding-bottom: 48px; }
     }
     .vx-toggle:hover {
       border-color: #22d3ee;
@@ -109,17 +122,17 @@
     const snow = document.createElement("div");
     snow.className = "vx-snow";
     snow.setAttribute("aria-hidden", "true");
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 8; i++) {
       const f = document.createElement("span");
       f.className = "vx-flake";
-      const size = 2 + Math.random() * 3.5;
+      const size = 2 + Math.random() * 2.5;
       f.style.width = `${size}px`;
       f.style.height = `${size}px`;
       f.style.left = `${Math.random() * 100}%`;
-      f.style.opacity = `${0.35 + Math.random() * 0.5}`;
-      f.style.setProperty("--drift", `${(Math.random() * 60 - 30).toFixed(0)}px`);
-      f.style.animationDuration = `${8 + Math.random() * 9}s`;
-      f.style.animationDelay = `${-Math.random() * 14}s`;
+      f.style.opacity = `${0.2 + Math.random() * 0.28}`;
+      f.style.setProperty("--drift", `${(Math.random() * 36 - 18).toFixed(0)}px`);
+      f.style.animationDuration = `${14 + Math.random() * 12}s`;
+      f.style.animationDelay = `${-Math.random() * 20}s`;
       snow.appendChild(f);
     }
 

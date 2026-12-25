@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vedica — Service Status</title>
-  <link rel="canonical" href="https://vedica-bot.github.io/status.html" />
+  <link rel="canonical" href="https://vedicabot.vercel.app/status" />
   <style>
     :root {
       --bg: #070a10;
@@ -286,17 +286,18 @@
 </head>
 <body>
   <header class="topbar">
-    <a class="brand" href="./index.html">
-      <span class="brand-dot">V</span>
+    <a class="brand" href="/">
+      <img src="/assets/vedica-logo.jpg" alt="Vedica" style="width:28px;height:28px;border-radius:8px;object-fit:cover;border:1px solid rgba(34,211,238,0.35);" />
       <span>Vedica</span>
     </a>
     <nav class="nav" aria-label="Site navigation">
-      <a href="./index.html">Home</a>
-      <a href="./premium.html">Premium</a>
-      <a href="./docs.html">Docs</a>
-      <a href="./dashboard.html">Dashboard</a>
-      <a href="./updates.html">Updates</a>
-      <a class="active" href="./status.html">Status</a>
+      <a href="/">Home</a>
+      <a href="/premium">Premium</a>
+      <a href="/docs">Docs</a>
+      <a href="/dashboard">Dashboard</a>
+      <a href="/updates">Updates</a>
+      <a class="active" href="/status">Status</a>
+      <a href="/contact">Contact</a>
       <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
       <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
     </nav>
@@ -306,17 +307,17 @@
     <div class="head">
       <div>
         <h1>Service Status</h1>
-        <p id="statusDate">Bot outage — Team Vedica is currently investigating.</p>
+        <p id="statusDate">Bot outage resolved — all systems operational.</p>
       </div>
       <button id="refreshBtn" class="btn" type="button">Check Now</button>
     </div>
 
-    <section id="overallBanner" class="card banner down">
+    <section id="overallBanner" class="card banner">
       <div class="banner-left">
-        <span id="overallPulse" class="pulse down"></span>
+        <span id="overallPulse" class="pulse"></span>
         <div>
           <div class="banner-label">Current Status</div>
-          <div id="overallTitle" class="banner-title">Bot Outage</div>
+          <div id="overallTitle" class="banner-title">All Systems Operational</div>
         </div>
       </div>
       <div style="text-align:right;">
@@ -338,7 +339,7 @@
       </div>
       <div class="card kpi">
         <div class="lbl">Bot Link</div>
-        <div id="botStateVal" class="val">Offline</div>
+        <div id="botStateVal" class="val">Connected</div>
         <div class="sub">Outbound WebSocket tunnel</div>
       </div>
     </div>
@@ -351,10 +352,10 @@
           <div class="comp-name">Discord Bot Gateway</div>
           <div class="comp-desc">Slash &amp; prefix commands, Anti-Nuke, AutoMod, Backups</div>
         </div>
-        <span id="pillBot" class="status-pill down"><span class="status-dot"></span>Outage</span>
+        <span id="pillBot" class="status-pill"><span class="status-dot"></span>Operational</span>
       </div>
       <div class="bar-strip" id="barsBot"></div>
-      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Team Vedica is investigating</span></div>
+      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Connected to relay</span></div>
     </div>
 
     <div class="card">
@@ -373,12 +374,12 @@
       <div class="comp-row">
         <div>
           <div class="comp-name">Website &amp; Documentation</div>
-          <div class="comp-desc">Static hosting via GitHub Pages (HTTPS)</div>
+          <div class="comp-desc">Static &amp; serverless hosting via Vercel (HTTPS)</div>
         </div>
         <span class="status-pill"><span class="status-dot"></span>Operational</span>
       </div>
       <div class="bar-strip" id="barsSite"></div>
-      <div class="bar-meta"><span>GitHub Pages</span><span>Always on</span></div>
+      <div class="bar-meta"><span>Vercel</span><span>Always on</span></div>
     </div>
 
     <div class="sec-title">Recent Maintenance &amp; Milestones</div>
@@ -386,9 +387,9 @@
       <div class="event-item">
         <div class="event-date">23 Dec 2026</div>
         <div>
-          <div class="event-title">Bot Outage</div>
-          <p class="event-body">The Vedica bot is currently down. Team Vedica is currently investigating the outage.</p>
-          <span class="tag down">Investigating</span><span class="tag">bot</span><span class="tag">outage</span>
+          <div class="event-title">Bot Outage Resolved</div>
+          <p class="event-body">The bot outage has been resolved. Vedica is operational again.</p>
+          <span class="tag ok">Resolved</span><span class="tag">bot</span><span class="tag">outage</span>
         </div>
       </div>
       <div class="event-item">
@@ -410,12 +411,19 @@
     </div>
   </main>
 
-  <footer>© 2026 Team Vedica™. All rights reserved. • Live checks run directly from your browser.</footer>
+  <footer>
+    <div style="margin-bottom: 10px;">
+      <a href="/privacy-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Privacy Policy</a>
+      <a href="/terms-of-service" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Terms of Service</a>
+      <a href="/refund-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Refund Policy</a>
+      <a href="/contact" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Contact</a>
+    </div>
+    © 2026 Team Vedica™. All rights reserved. • Live checks run directly from your browser.
+  </footer>
 
   <script>
     const RELAY_HEALTH = "https://a71h9mc65p.apps.bot-hosting.cloud/_vedica_relay_health";
     const HISTORY_KEY = "vedica_status_checks_v1";
-    const MANUAL_OUTAGE = true;
 
     function loadHistory(key) {
       try {
@@ -453,26 +461,6 @@
       if (!el) return;
       el.className = "status-pill" + (cls ? " " + cls : "");
       el.innerHTML = `<span class="status-dot"></span>${label}`;
-    }
-
-    function applyActiveOutage() {
-      if (!MANUAL_OUTAGE) return;
-
-      const banner = document.getElementById("overallBanner");
-      const pulse = document.getElementById("overallPulse");
-      const title = document.getElementById("overallTitle");
-      const botState = document.getElementById("botStateVal");
-
-      banner.className = "card banner down";
-      pulse.className = "pulse down";
-      title.textContent = "Bot Outage";
-      botState.textContent = "Offline";
-      setPill("pillBot", "down", "Outage");
-      document.getElementById("metaBot").textContent = "Team Vedica is investigating";
-      document.getElementById("statusDate").textContent =
-        "Bot outage — Team Vedica is currently investigating.";
-      saveHistory("bot", "down");
-      renderBars("barsBot", loadHistory("bot"), "down");
     }
 
     async function runCheck() {
@@ -535,11 +523,9 @@
       renderBars("barsSite", [], "ok");
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", () => {
-      runCheck().then(applyActiveOutage);
-    });
+    document.getElementById("refreshBtn").addEventListener("click", runCheck);
     renderBars("barsSite", [], "ok");
-    runCheck().then(applyActiveOutage);
+    runCheck();
   </script>
   <script src="./christmas.js" defer></script>
 </body>
