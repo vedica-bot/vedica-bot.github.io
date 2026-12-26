@@ -1823,6 +1823,335 @@
     .wz-result-item.ok { border-color: rgba(52, 211, 153, 0.35); color: #a7f3d0; }
     .wz-result-item.warn { border-color: rgba(251, 191, 36, 0.35); color: #fde68a; }
     .wz-result-item.err { border-color: rgba(248, 113, 113, 0.35); color: #fecaca; }
+
+    /* Interactive Anti-Nuke Whitelist Studio */
+    .wl-mode-bar {
+      display: inline-flex;
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(9, 13, 22, 0.85);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .wl-mode-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+    .wl-mode-btn:hover { color: var(--text); }
+    .wl-mode-btn.active {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #ecfeff;
+    }
+    .wl-mode-count {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 11px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+    }
+    .wl-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(11, 16, 26, 0.8);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .wl-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .wl-stat-chip {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      color: #cbd5e1;
+    }
+    .wl-save-status {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--muted);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+    .wl-save-status.saving { color: #fde68a; background: rgba(251, 191, 36, 0.12); }
+    .wl-save-status.saved { color: #6ee7b7; background: rgba(16, 185, 129, 0.12); }
+    .wl-save-status.error { color: #fda4af; background: rgba(244, 63, 94, 0.14); }
+    .wl-seg {
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9px;
+      background: rgba(7, 10, 18, 0.9);
+      border: 1px solid var(--border);
+      gap: 3px;
+    }
+    .wl-seg button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.2px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .wl-seg button.active { background: rgba(34, 211, 238, 0.16); color: #ecfeff; }
+    .wl-split {
+      display: grid;
+      grid-template-columns: 290px minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .wl-rail {
+      background: rgba(11, 15, 24, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 78px;
+    }
+    .wl-add-wrap { position: relative; }
+    .wl-picker-drop {
+      position: absolute;
+      top: calc(100% + 4px);
+      left: 0;
+      right: 0;
+      z-index: 30;
+      max-height: 240px;
+      overflow-y: auto;
+      background: #0d1320;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      border-radius: 10px;
+      padding: 6px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: none;
+    }
+    .wl-picker-drop.open { display: block; }
+    .wl-picker-opt {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12.8px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .wl-picker-opt:hover { background: rgba(34, 211, 238, 0.12); }
+    .wl-target-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 460px;
+      overflow-y: auto;
+    }
+    .wl-target-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.02);
+      color: var(--text);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.12s ease;
+    }
+    .wl-target-item:hover { background: rgba(255, 255, 255, 0.05); border-color: var(--border); }
+    .wl-target-item.active {
+      background: rgba(34, 211, 238, 0.11);
+      border-color: rgba(34, 211, 238, 0.42);
+    }
+    .wl-target-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .wl-ava {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #1e293b;
+      color: #e2e8f0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .wl-role-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; margin: 0 4px; }
+    .wl-target-name { font-size: 13px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wl-target-sub { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .wl-count-pill {
+      font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--muted);
+    }
+    .wl-count-pill.some { border-color: rgba(34, 211, 238, 0.4); background: rgba(34, 211, 238, 0.12); color: #67e8f9; }
+    .wl-count-pill.full { border-color: rgba(16, 185, 129, 0.45); background: rgba(16, 185, 129, 0.14); color: #6ee7b7; }
+    .wl-editor {
+      background: rgba(11, 15, 24, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+    .wl-editor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .wl-preset-row { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    .wl-preset-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: #cbd5e1;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+    .wl-preset-btn:hover { border-color: rgba(34, 211, 238, 0.45); color: #ecfeff; background: rgba(34, 211, 238, 0.1); }
+    .wl-preset-btn.danger:hover { border-color: rgba(244, 63, 94, 0.45); color: #fda4af; background: rgba(244, 63, 94, 0.12); }
+    .wl-master-bypass {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      background: rgba(16, 185, 129, 0.07);
+      cursor: pointer;
+    }
+    .wl-group-card {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: rgba(16, 22, 34, 0.65);
+      padding: 12px;
+    }
+    .wl-group-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: #94a3b8;
+      margin: 0 0 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .wl-action-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    .wl-action-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 21, 0.72);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+    .wl-action-row:hover { border-color: rgba(148, 163, 184, 0.35); }
+    .wl-action-row.on {
+      border-color: rgba(34, 211, 238, 0.42);
+      background: rgba(34, 211, 238, 0.08);
+    }
+    .wl-action-meta { min-width: 0; }
+    .wl-action-name {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 650;
+      color: var(--text);
+    }
+    .wl-action-desc { font-size: 11.5px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+    .wl-risk {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 1px 6px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .wl-risk.critical { color: #fda4af; background: rgba(244, 63, 94, 0.12); border-color: rgba(244, 63, 94, 0.35); }
+    .wl-risk.high { color: #fde68a; background: rgba(251, 191, 36, 0.12); border-color: rgba(251, 191, 36, 0.35); }
+    .wl-risk.medium { color: #67e8f9; background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.32); }
+    .wl-audit-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .wl-audit-card {
+      background: rgba(11, 15, 24, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    @media (max-width: 960px) {
+      .wl-split { grid-template-columns: 1fr; }
+      .wl-rail { position: static; }
+      .wl-action-grid, .wl-audit-grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
@@ -2610,7 +2939,16 @@
       guildData: null,
       srvTab: "overview",
       selfRolePanelId: "roles",
+      accessSection: "anwl",
       accessGroup: null,
+      wlViewMode: "person",
+      wlListType: "user",
+      wlSelectedType: null,
+      wlSelectedId: null,
+      wlSearch: "",
+      wlActionSearch: "",
+      wlGroupFilter: "all",
+      wlSaveTimers: {},
       ticketSubView: "home",
       ticketEditTypeId: null,
       ticketEditPanelId: null,
@@ -2932,6 +3270,10 @@
       if (!guildId) return;
       if (state.guildId !== String(guildId)) {
         state.accessGroup = null;
+        state.wlSelectedType = null;
+        state.wlSelectedId = null;
+        state.wlSearch = "";
+        state.wlActionSearch = "";
         state.ticketSubView = "home";
         state.ticketEditTypeId = null;
         state.ticketEditPanelId = null;
@@ -2993,7 +3335,9 @@
       document.getElementById("srvDotLevels").classList.toggle("on", Boolean((g.levels || {}).enabled));
       document.getElementById("srvDotWelcomer").classList.toggle("on", Boolean((g.welcomer || {}).welcome_enabled || (g.welcomer || {}).goodbye_enabled));
 
-      document.getElementById("srvAccessPill").textContent = String(acc.total_entries ?? 0);
+      const anwl = g.antinuke_whitelist || {};
+      const anwlTotal = (anwl.users || []).length + (anwl.roles || []).length;
+      document.getElementById("srvAccessPill").textContent = String((acc.total_entries ?? 0) + anwlTotal);
       const secPill = document.getElementById("srvSecPill");
       if (pendingUnv > 0) {
         secPill.className = "srv-pill warn";
@@ -4277,6 +4621,36 @@
 
     function renderAccess(g) {
       const acc = g.access || {};
+      const wl = g.antinuke_whitelist || { groups: [], actions: [], presets: [], users: [], roles: [], all_members: [], all_roles: [] };
+      const anwlCount = (wl.users || []).length + (wl.roles || []).length;
+      const mode = state.accessSection || "anwl";
+
+      const modeBarHtml = `
+        <div class="wl-mode-bar" role="tablist" aria-label="Whitelist sections">
+          <button class="wl-mode-btn${mode === "anwl" ? " active" : ""}" data-acc-sec="anwl" type="button">
+            Anti-Nuke Whitelist <span class="wl-mode-count">${anwlCount}</span>
+          </button>
+          <button class="wl-mode-btn${mode === "cmds" ? " active" : ""}" data-acc-sec="cmds" type="button">
+            Command Access &amp; Trust Tiers <span class="wl-mode-count">${Number(acc.total_entries || 0)}</span>
+          </button>
+        </div>
+      `;
+
+      const bindModeBar = () => {
+        document.querySelectorAll("[data-acc-sec]").forEach(btn => {
+          btn.onclick = () => {
+            state.accessSection = btn.dataset.accSec;
+            state.accessGroup = null;
+            renderAccess(g);
+          };
+        });
+      };
+
+      if (mode === "anwl") {
+        renderAntiNukeWhitelistStudio(g, wl, modeBarHtml, bindModeBar);
+        return;
+      }
+
       const cats = acc.categories || [];
       const catByKey = Object.fromEntries(cats.map(c => [c.key, c]));
       const groups = [
@@ -4289,8 +4663,8 @@
         },
         {
           id: "antinuke",
-          title: "Anti-Nuke Bypass",
-          desc: "Trusted users and roles exempt from Anti-Nuke structural alerts.",
+          title: "Anti-Nuke Full Bypass (Legacy)",
+          desc: "Grant full bypass across all 18 checks (or use the Anti-Nuke Whitelist tab for per-action control).",
           icon: '<polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>',
           keys: ["antinuke"]
         },
@@ -4320,8 +4694,9 @@
       if (!state.accessGroup) {
         srvTabContent.innerHTML = `
           <div class="surface-card">
+            <div style="text-align:center;">${modeBarHtml}</div>
             <div style="text-align:center;max-width:560px;margin:0 auto 10px;">
-              <h2>Whitelist &amp; Access Hub</h2>
+              <h2>Command Access &amp; Trust Tiers</h2>
               <p class="muted">Choose a module group to manage trusted users, Extra Owners, and role whitelists (up to ${Number(acc.max_per_list || 5)} users &amp; roles per list).</p>
             </div>
             <div class="hub-grid">
@@ -4344,6 +4719,7 @@
             </div>
           </div>
         `;
+        bindModeBar();
         document.querySelectorAll(".hub-card").forEach(card => {
           card.onclick = () => { state.accessGroup = card.dataset.grp; renderAccess(g); };
         });
@@ -4357,6 +4733,7 @@
 
       srvTabContent.innerHTML = `
         <div class="surface-card">
+          ${modeBarHtml}
           <div class="split-actions">
             <div>
               <h2 style="margin:0;">Whitelist Hub &mdash; ${escapeHtml(grp.title)}</h2>
@@ -4404,6 +4781,7 @@
         </div>
       `;
 
+      bindModeBar();
       document.getElementById("accBackBtn").onclick = () => { state.accessGroup = null; renderAccess(g); };
       document.querySelectorAll(".acc-add-role").forEach(btn => {
         btn.onclick = async () => {
@@ -4447,6 +4825,514 @@
           } catch (err) { showToast(err.message); }
         };
       });
+    }
+
+    function renderAntiNukeWhitelistStudio(g, wl, modeBarHtml, bindModeBar) {
+      const canEdit = Boolean(wl.can_edit);
+      const groups = wl.groups || [];
+      const actions = wl.actions || [];
+      const presets = wl.presets || [];
+      const users = wl.users || [];
+      const roles = wl.roles || [];
+      const allMembers = wl.all_members || [];
+      const allRoles = wl.all_roles || [];
+      const maxUsers = Number(wl.max_users || 50);
+      const maxRoles = Number(wl.max_roles || 25);
+      const totalActions = actions.length || 18;
+
+      const updateSidebarBadge = () => {
+        const acc = g.access || {};
+        const el = document.getElementById("srvAccessPill");
+        if (el) el.textContent = String((acc.total_entries ?? 0) + (g.antinuke_whitelist.users || []).length + (g.antinuke_whitelist.roles || []).length);
+        document.querySelectorAll("[data-acc-sec='anwl'] .wl-mode-count").forEach(c => {
+          c.textContent = String((g.antinuke_whitelist.users || []).length + (g.antinuke_whitelist.roles || []).length);
+        });
+      };
+
+      const setSaveState = (kind, text) => {
+        const el = document.getElementById("wlSaveStatus");
+        if (!el) return;
+        el.className = `wl-save-status ${kind}`;
+        el.textContent = text;
+      };
+
+      const pillTextAndCls = (acts) => {
+        if (!acts || !acts.length) return { txt: `0/${totalActions}`, cls: "" };
+        if (acts.includes("all")) return { txt: "FULL", cls: "full" };
+        return { txt: `${acts.length}/${totalActions}`, cls: "some" };
+      };
+
+      // Auto-select first target if current selection disappeared
+      const findEntry = (type, id) => {
+        const list = type === "role" ? roles : users;
+        return list.find(x => String(x.id) === String(id)) || null;
+      };
+      if (!state.wlSelectedId || !findEntry(state.wlSelectedType || "user", state.wlSelectedId)) {
+        if (state.wlListType === "role" && roles.length) { state.wlSelectedType = "role"; state.wlSelectedId = roles[0].id; }
+        else if (users.length) { state.wlListType = "user"; state.wlSelectedType = "user"; state.wlSelectedId = users[0].id; }
+        else if (roles.length) { state.wlListType = "role"; state.wlSelectedType = "role"; state.wlSelectedId = roles[0].id; }
+        else { state.wlSelectedType = null; state.wlSelectedId = null; }
+      }
+
+      const toolbarHtml = `
+        <div class="wl-toolbar">
+          <div class="wl-stats">
+            <span class="wl-stat-chip">${users.length}/${maxUsers} Members</span>
+            <span class="wl-stat-chip">${roles.length}/${maxRoles} Roles</span>
+            <span class="wl-stat-chip">${totalActions} Guarded Actions</span>
+            <span class="wl-stat-chip" style="${canEdit ? "border-color:rgba(16,185,129,0.35);color:#6ee7b7;" : "border-color:rgba(251,191,36,0.35);color:#fde68a;"}">${canEdit ? "Server Owner Access" : "Read-Only (Owner Only)"}</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span id="wlSaveStatus" class="wl-save-status">All saved</span>
+            <div class="wl-seg" role="group" aria-label="Whitelist view mode">
+              <button class="${state.wlViewMode !== "action" ? "active" : ""}" data-wl-view="person" type="button">By Person</button>
+              <button class="${state.wlViewMode === "action" ? "active" : ""}" data-wl-view="action" type="button">By Action</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      // BY ACTION AUDIT MATRIX VIEW
+      if (state.wlViewMode === "action") {
+        const gf = state.wlGroupFilter || "all";
+        const aq = (state.wlActionSearch || "").trim().toLowerCase();
+        const visibleActions = actions.filter(a => {
+          const okG = gf === "all" || a.group === gf;
+          const okQ = !aq || `${a.label} ${a.key} ${a.description}`.toLowerCase().includes(aq);
+          return okG && okQ;
+        });
+        srvTabContent.innerHTML = `
+          <div class="surface-card">
+            ${modeBarHtml}
+            <div style="margin-bottom:14px;">
+              <h2 style="margin:0;">Anti-Nuke Whitelist — Audit by Action</h2>
+              <p class="muted" style="margin:3px 0 0;">Inspect exactly which members and roles can bypass each of the ${totalActions} guarded Anti-Nuke actions. Server Owner &amp; Extra Owners are always exempt.</p>
+            </div>
+            ${toolbarHtml}
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+              <div class="wl-preset-row">
+                <button class="wl-preset-btn${gf === "all" ? " active" : ""}" style="${gf === "all" ? "border-color:rgba(34,211,238,0.5);background:rgba(34,211,238,0.14);color:#ecfeff;" : ""}" data-wl-gf="all" type="button">All (${actions.length})</button>
+                ${groups.map(gr => `<button class="wl-preset-btn" style="${gf === gr.key ? "border-color:rgba(34,211,238,0.5);background:rgba(34,211,238,0.14);color:#ecfeff;" : ""}" data-wl-gf="${escapeHtml(gr.key)}" type="button">${escapeHtml(gr.label)}</button>`).join("")}
+              </div>
+              <input id="wlAuditSearch" class="quick-inp" style="max-width:260px;" type="search" value="${escapeHtml(state.wlActionSearch || "")}" placeholder="Filter actions..." />
+            </div>
+            <div class="wl-audit-grid">
+              ${visibleActions.map(a => {
+                const grantedUsers = users.filter(u => (u.actions || []).includes("all") || (u.actions || []).includes(a.key));
+                const grantedRoles = roles.filter(r => (r.actions || []).includes("all") || (r.actions || []).includes(a.key));
+                return `
+                  <div class="wl-audit-card">
+                    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                      <div>
+                        <div class="wl-action-name">${escapeHtml(a.label)} <span class="wl-risk ${escapeHtml(a.risk)}">${escapeHtml(a.risk)}</span></div>
+                        <div class="wl-action-desc">${escapeHtml(a.description)}</div>
+                      </div>
+                      <span class="wl-count-pill ${(grantedUsers.length + grantedRoles.length) ? "some" : ""}">${grantedUsers.length + grantedRoles.length}</span>
+                    </div>
+                    <div class="chip-wrap" style="margin-top:2px;">
+                      ${grantedUsers.map(u => {
+                        const isFull = (u.actions || []).includes("all");
+                        return `<span class="chip">${escapeHtml(u.name)}${isFull ? ' <span style="color:#6ee7b7;font-size:10px;font-weight:700;">FULL</span>' : ""} ${canEdit ? `<button class="wl-audit-rm" data-tt="user" data-tid="${escapeHtml(u.id)}" data-ak="${escapeHtml(a.key)}" title="Revoke" type="button">&times;</button>` : ""}</span>`;
+                      }).join("")}
+                      ${grantedRoles.map(r => {
+                        const isFull = (r.actions || []).includes("all");
+                        return `<span class="chip"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${escapeHtml(r.color)};margin-right:4px;"></span>@${escapeHtml(r.name)}${isFull ? ' <span style="color:#6ee7b7;font-size:10px;font-weight:700;">FULL</span>' : ""} ${canEdit ? `<button class="wl-audit-rm" data-tt="role" data-tid="${escapeHtml(r.id)}" data-ak="${escapeHtml(a.key)}" title="Revoke" type="button">&times;</button>` : ""}</span>`;
+                      }).join("")}
+                      ${!(grantedUsers.length + grantedRoles.length) ? `<span class="muted" style="font-size:12px;">No bypasses — protected for everyone.</span>` : ""}
+                    </div>
+                  </div>
+                `;
+              }).join("") || `<div class="muted">No actions match that filter.</div>`}
+            </div>
+          </div>
+        `;
+        bindModeBar();
+        document.querySelectorAll("[data-wl-view]").forEach(btn => {
+          btn.onclick = () => { state.wlViewMode = btn.dataset.wlView; renderAccess(g); };
+        });
+        document.querySelectorAll("[data-wl-gf]").forEach(btn => {
+          btn.onclick = () => { state.wlGroupFilter = btn.dataset.wlGf; renderAccess(g); };
+        });
+        const auditInp = document.getElementById("wlAuditSearch");
+        if (auditInp) {
+          auditInp.oninput = (e) => {
+            state.wlActionSearch = e.target.value;
+            renderAccess(g);
+            const next = document.getElementById("wlAuditSearch");
+            if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+          };
+        }
+        document.querySelectorAll(".wl-audit-rm").forEach(btn => {
+          btn.onclick = async () => {
+            setSaveState("saving", "Saving...");
+            try {
+              const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
+                method: "POST",
+                body: JSON.stringify({ op: "bulk_action_toggle", target_type: btn.dataset.tt, target_id: btn.dataset.tid, action_key: btn.dataset.ak, enabled: false })
+              });
+              g.antinuke_whitelist = res.antinuke_whitelist;
+              updateSidebarBadge();
+              renderAccess(g);
+              setSaveState("saved", "Saved ✓");
+            } catch (err) { setSaveState("error", "Save failed"); showToast(err.message); }
+          };
+        });
+        return;
+      }
+
+      // BY PERSON MASTER-DETAIL STUDIO
+      const listType = state.wlListType === "role" ? "role" : "user";
+      const activeList = listType === "role" ? roles : users;
+      const lq = (state.wlSearch || "").trim().toLowerCase();
+      const filteredList = activeList.filter(x => !lq || `${x.name} ${x.username || ""} ${x.id}`.toLowerCase().includes(lq));
+      const selected = state.wlSelectedId ? findEntry(state.wlSelectedType || "user", state.wlSelectedId) : null;
+      const selActs = selected ? (selected.actions || []) : [];
+      const selIsFull = selActs.includes("all");
+      const selMeta = pillTextAndCls(selActs);
+      const actQ = (state.wlActionSearch || "").trim().toLowerCase();
+
+      const editorHtml = selected ? `
+        <div class="wl-editor-head">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            ${state.wlSelectedType === "role"
+              ? `<span style="width:36px;height:36px;border-radius:10px;background:${escapeHtml(selected.color)};opacity:0.9;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:15px;">@</span>`
+              : (selected.avatar_url
+                ? `<img class="wl-ava" style="width:38px;height:38px;" src="${escapeHtml(selected.avatar_url)}" alt="" />`
+                : `<span class="wl-ava" style="width:38px;height:38px;">${escapeHtml((selected.name || "?").charAt(0).toUpperCase())}</span>`)}
+            <div style="min-width:0;">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <strong style="font-size:16px;">${state.wlSelectedType === "role" ? "@" : ""}${escapeHtml(selected.name)}</strong>
+                <span id="wlHeadCountPill" class="wl-count-pill ${selMeta.cls}">${selIsFull ? "FULL BYPASS (18/18)" : `${selActs.length} / ${totalActions} active`}</span>
+              </div>
+              <div class="muted" style="font-size:12px;">${state.wlSelectedType === "role" ? "Role" : `@${escapeHtml(selected.username || selected.name)}`} &bull; ID ${escapeHtml(selected.id)}</div>
+            </div>
+          </div>
+          ${canEdit ? `<button id="wlRemoveTargetBtn" class="btn danger sm" type="button">Remove</button>` : ""}
+        </div>
+
+        ${canEdit ? `
+          <label class="wl-master-bypass">
+            <div>
+              <div style="font-size:13.5px;font-weight:700;color:#ecfdf5;">Full Bypass (All ${totalActions} Checks)</div>
+              <div class="muted" style="font-size:11.8px;">Exempts this ${state.wlSelectedType === "role" ? "role" : "member"} from every Anti-Nuke rule. Use with caution.</div>
+            </div>
+            <span class="switch"><input id="wlFullBypassToggle" type="checkbox" ${selIsFull ? "checked" : ""} /><span class="slider"></span></span>
+          </label>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div class="wl-preset-row">
+              <span class="muted" style="font-size:11.5px;font-weight:600;margin-right:2px;">Presets:</span>
+              ${presets.map(p => `<button class="wl-preset-btn" data-wl-preset="${escapeHtml(p.key)}" title="${escapeHtml(p.description)}" type="button">${escapeHtml(p.label)}</button>`).join("")}
+              <button class="wl-preset-btn danger" data-wl-preset="clear" type="button">Clear All</button>
+            </div>
+            <input id="wlActionSearchInp" class="quick-inp" style="max-width:220px;" type="search" value="${escapeHtml(state.wlActionSearch || "")}" placeholder="Filter actions..." />
+          </div>
+        ` : `<input id="wlActionSearchInp" class="quick-inp" style="max-width:260px;" type="search" value="${escapeHtml(state.wlActionSearch || "")}" placeholder="Filter actions..." />`}
+
+        <div id="wlActionGroupsHost" style="display:flex;flex-direction:column;gap:10px;">
+          ${groups.map(gr => {
+            const grpActs = actions.filter(a => a.group === gr.key && (!actQ || `${a.label} ${a.key} ${a.description}`.toLowerCase().includes(actQ)));
+            if (!grpActs.length) return "";
+            const onCnt = grpActs.filter(a => selIsFull || selActs.includes(a.key)).length;
+            return `
+              <div class="wl-group-card">
+                <div class="wl-group-title">
+                  <span>${escapeHtml(gr.label)}</span>
+                  <span style="font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--muted);">${onCnt}/${grpActs.length}</span>
+                </div>
+                <div class="wl-action-grid">
+                  ${grpActs.map(a => {
+                    const isOn = selIsFull || selActs.includes(a.key);
+                    return `
+                      <label class="wl-action-row${isOn ? " on" : ""}" data-act-row="${escapeHtml(a.key)}">
+                        <div class="wl-action-meta">
+                          <div class="wl-action-name">${escapeHtml(a.label)} <span class="wl-risk ${escapeHtml(a.risk)}">${escapeHtml(a.risk)}</span></div>
+                          <div class="wl-action-desc">${escapeHtml(a.description)}</div>
+                        </div>
+                        <span class="switch">
+                          <input class="wl-act-cb" data-ak="${escapeHtml(a.key)}" type="checkbox" ${isOn ? "checked" : ""} ${canEdit ? "" : "disabled"} />
+                          <span class="slider"></span>
+                        </span>
+                      </label>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      ` : `
+        <div style="text-align:center;padding:56px 20px;">
+          <h3 style="margin:0 0 6px;">Select or Add a Member / Role</h3>
+          <p class="muted" style="margin:0 auto;max-width:400px;">Use the <strong>+ Add ${listType === "role" ? "Role" : "Member"}</strong> search box on the left to pick who gets per-action Anti-Nuke bypasses — changes save automatically with zero lag.</p>
+        </div>
+      `;
+
+      srvTabContent.innerHTML = `
+        <div class="surface-card">
+          ${modeBarHtml}
+          <div style="margin-bottom:14px;">
+            <h2 style="margin:0;">Anti-Nuke Whitelist Studio</h2>
+            <p class="muted" style="margin:3px 0 0;">Allow trusted members or roles to perform specific actions (like creating channels, making roles, or editing server settings) without tripping Anti-Nuke.</p>
+          </div>
+          ${toolbarHtml}
+          <div class="wl-split">
+            <aside class="wl-rail">
+              <div class="wl-seg" style="width:100%;">
+                <button style="flex:1;" class="${listType === "user" ? "active" : ""}" data-wl-lt="user" type="button">Members (${users.length})</button>
+                <button style="flex:1;" class="${listType === "role" ? "active" : ""}" data-wl-lt="role" type="button">Roles (${roles.length})</button>
+              </div>
+              ${canEdit ? `
+                <div class="wl-add-wrap">
+                  <input id="wlAddSearch" class="quick-inp" type="text" placeholder="+ Add ${listType === "role" ? "role" : "member"} to whitelist..." autocomplete="off" />
+                  <div id="wlAddDrop" class="wl-picker-drop"></div>
+                </div>
+              ` : ""}
+              <input id="wlListFilter" class="quick-inp" type="search" value="${escapeHtml(state.wlSearch || "")}" placeholder="Filter listed ${listType === "role" ? "roles" : "members"}..." />
+              <div class="wl-target-list" id="wlTargetList">
+                ${filteredList.map(item => {
+                  const p = pillTextAndCls(item.actions);
+                  const isActive = state.wlSelectedType === listType && String(state.wlSelectedId) === String(item.id);
+                  return `
+                    <button class="wl-target-item${isActive ? " active" : ""}" data-tid="${escapeHtml(item.id)}" type="button">
+                      <span class="wl-target-left">
+                        ${listType === "role"
+                          ? `<span class="wl-role-dot" style="background:${escapeHtml(item.color)};"></span>`
+                          : (item.avatar_url
+                            ? `<img class="wl-ava" src="${escapeHtml(item.avatar_url)}" alt="" />`
+                            : `<span class="wl-ava">${escapeHtml((item.name || "?").charAt(0).toUpperCase())}</span>`)}
+                        <span style="min-width:0;display:block;">
+                          <span class="wl-target-name" style="display:block;">${listType === "role" ? "@" : ""}${escapeHtml(item.name)}</span>
+                          <span class="wl-target-sub" style="display:block;">${listType === "role" ? "Role" : `@${escapeHtml(item.username || item.name)}`}</span>
+                        </span>
+                      </span>
+                      <span class="wl-count-pill ${p.cls}" data-rail-pill="${escapeHtml(item.id)}">${p.txt}</span>
+                    </button>
+                  `;
+                }).join("") || `<div class="muted" style="font-size:12px;padding:10px 6px;text-align:center;">No ${listType === "role" ? "roles" : "members"} whitelisted yet.</div>`}
+              </div>
+            </aside>
+            <div class="wl-editor">${editorHtml}</div>
+          </div>
+        </div>
+      `;
+
+      bindModeBar();
+      document.querySelectorAll("[data-wl-view]").forEach(btn => {
+        btn.onclick = () => { state.wlViewMode = btn.dataset.wlView; renderAccess(g); };
+      });
+      document.querySelectorAll("[data-wl-lt]").forEach(btn => {
+        btn.onclick = () => {
+          state.wlListType = btn.dataset.wlLt;
+          state.wlSearch = "";
+          const nextList = state.wlListType === "role" ? (g.antinuke_whitelist.roles || []) : (g.antinuke_whitelist.users || []);
+          state.wlSelectedType = state.wlListType;
+          state.wlSelectedId = nextList.length ? nextList[0].id : null;
+          renderAccess(g);
+        };
+      });
+      const listFilterEl = document.getElementById("wlListFilter");
+      if (listFilterEl) {
+        listFilterEl.oninput = (e) => {
+          state.wlSearch = e.target.value;
+          renderAccess(g);
+          const next = document.getElementById("wlListFilter");
+          if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+        };
+      }
+      document.querySelectorAll("#wlTargetList .wl-target-item").forEach(btn => {
+        btn.onclick = () => {
+          state.wlSelectedType = listType;
+          state.wlSelectedId = btn.dataset.tid;
+          renderAccess(g);
+        };
+      });
+
+      // Searchable "+ Add member / role" popover
+      const addInp = document.getElementById("wlAddSearch");
+      const addDrop = document.getElementById("wlAddDrop");
+      if (addInp && addDrop) {
+        const drawDrop = () => {
+          const q = (addInp.value || "").trim().toLowerCase();
+          const existing = new Set((listType === "role" ? roles : users).map(x => String(x.id)));
+          const pool = (listType === "role" ? allRoles : allMembers).filter(item => {
+            if (existing.has(String(item.id))) return false;
+            const hay = `${item.name || ""} ${item.display_name || ""} ${item.id}`.toLowerCase();
+            return !q || hay.includes(q);
+          }).slice(0, 14);
+          if (!pool.length) {
+            addDrop.innerHTML = `<div class="muted" style="padding:8px 10px;font-size:12px;">No matching ${listType === "role" ? "roles" : "members"} found.</div>`;
+            return;
+          }
+          addDrop.innerHTML = pool.map(item => `
+            <button class="wl-picker-opt" data-add-id="${escapeHtml(item.id)}" type="button">
+              ${listType === "role"
+                ? `<span class="wl-role-dot" style="background:${escapeHtml(item.color)};"></span><span>@${escapeHtml(item.name)}</span>`
+                : (item.avatar_url
+                  ? `<img class="wl-ava" style="width:24px;height:24px;" src="${escapeHtml(item.avatar_url)}" alt="" />`
+                  : `<span class="wl-ava" style="width:24px;height:24px;">${escapeHtml((item.display_name || "?").charAt(0).toUpperCase())}</span>`)}
+              ${listType === "user" ? `<span style="min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(item.display_name)} <span class="muted">@${escapeHtml(item.name)}</span></span>` : ""}
+            </button>
+          `).join("");
+          addDrop.querySelectorAll("[data-add-id]").forEach(opt => {
+            opt.onmousedown = async (ev) => {
+              ev.preventDefault();
+              addDrop.classList.remove("open");
+              addInp.value = "";
+              setSaveState("saving", "Adding...");
+              try {
+                const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
+                  method: "POST",
+                  body: JSON.stringify({ op: "add_target", target_type: listType, target_id: opt.dataset.addId, actions: [] })
+                });
+                g.antinuke_whitelist = res.antinuke_whitelist;
+                state.wlSelectedType = listType;
+                state.wlSelectedId = opt.dataset.addId;
+                updateSidebarBadge();
+                renderAccess(g);
+                setSaveState("saved", "Added ✓");
+              } catch (err) { setSaveState("error", "Error"); showToast(err.message); }
+            };
+          });
+        };
+        addInp.onfocus = () => { drawDrop(); addDrop.classList.add("open"); };
+        addInp.oninput = () => { drawDrop(); addDrop.classList.add("open"); };
+        addInp.onblur = () => setTimeout(() => addDrop.classList.remove("open"), 160);
+      }
+
+      const actSearchInp = document.getElementById("wlActionSearchInp");
+      if (actSearchInp) {
+        actSearchInp.oninput = (e) => {
+          state.wlActionSearch = e.target.value;
+          renderAccess(g);
+          const next = document.getElementById("wlActionSearchInp");
+          if (next) { next.focus(); next.setSelectionRange(next.value.length, next.value.length); }
+        };
+      }
+
+      if (!selected || !canEdit) return;
+
+      // Optimistic debounced save per target (never drops rapid switches between members/roles!)
+      const flushSave = (targetType, targetId, nextActions) => {
+        const timerKey = `${targetType}:${targetId}`;
+        if (!state.wlSaveTimers) state.wlSaveTimers = {};
+        clearTimeout(state.wlSaveTimers[timerKey]);
+        setSaveState("saving", "Saving...");
+        state.wlSaveTimers[timerKey] = setTimeout(async () => {
+          delete state.wlSaveTimers[timerKey];
+          try {
+            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
+              method: "POST",
+              body: JSON.stringify({ op: "set", target_type: targetType, target_id: targetId, actions: nextActions })
+            });
+            if (Object.keys(state.wlSaveTimers).length === 0) {
+              g.antinuke_whitelist = res.antinuke_whitelist;
+              updateSidebarBadge();
+              setSaveState("saved", "Saved ✓");
+            }
+          } catch (err) {
+            setSaveState("error", "Save failed");
+            showToast(err.message);
+          }
+        }, 180);
+      };
+
+      const syncLiveBadges = (acts) => {
+        const isF = acts.includes("all");
+        const meta = pillTextAndCls(acts);
+        const headPill = document.getElementById("wlHeadCountPill");
+        if (headPill) {
+          headPill.className = `wl-count-pill ${meta.cls}`;
+          headPill.textContent = isF ? `FULL BYPASS (${totalActions}/${totalActions})` : `${acts.length} / ${totalActions} active`;
+        }
+        const railPill = document.querySelector(`[data-rail-pill="${selected.id}"]`);
+        if (railPill) {
+          railPill.className = `wl-count-pill ${meta.cls}`;
+          railPill.textContent = meta.txt;
+        }
+        const fullCb = document.getElementById("wlFullBypassToggle");
+        if (fullCb) fullCb.checked = isF;
+        document.querySelectorAll(".wl-act-cb").forEach(cb => {
+          const on = isF || acts.includes(cb.dataset.ak);
+          cb.checked = on;
+          const row = cb.closest(".wl-action-row");
+          if (row) row.classList.toggle("on", on);
+        });
+        document.querySelectorAll(".wl-group-card").forEach(card => {
+          const cbs = card.querySelectorAll(".wl-act-cb");
+          const onCnt = [...cbs].filter(c => c.checked).length;
+          const lbl = card.querySelector(".wl-group-title span:last-child");
+          if (lbl) lbl.textContent = `${onCnt}/${cbs.length}`;
+        });
+      };
+
+      const fullToggle = document.getElementById("wlFullBypassToggle");
+      if (fullToggle) {
+        fullToggle.onchange = () => {
+          selected.actions = fullToggle.checked ? ["all"] : [];
+          syncLiveBadges(selected.actions);
+          flushSave(state.wlSelectedType, selected.id, selected.actions);
+        };
+      }
+
+      document.querySelectorAll(".wl-act-cb").forEach(cb => {
+        cb.onchange = () => {
+          const key = cb.dataset.ak;
+          let cur = Array.isArray(selected.actions) ? [...selected.actions] : [];
+          if (cur.includes("all")) {
+            cur = actions.map(a => a.key);
+          }
+          if (cb.checked) {
+            if (!cur.includes(key)) cur.push(key);
+          } else {
+            cur = cur.filter(k => k !== key);
+          }
+          selected.actions = cur.length >= totalActions ? ["all"] : cur;
+          syncLiveBadges(selected.actions);
+          flushSave(state.wlSelectedType, selected.id, selected.actions);
+        };
+      });
+
+      document.querySelectorAll("[data-wl-preset]").forEach(btn => {
+        btn.onclick = async () => {
+          const pKey = btn.dataset.wlPreset;
+          if (pKey === "clear") selected.actions = [];
+          else {
+            const p = presets.find(x => x.key === pKey);
+            selected.actions = p ? [...p.actions] : [];
+          }
+          syncLiveBadges(selected.actions);
+          setSaveState("saving", "Applying...");
+          try {
+            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
+              method: "POST",
+              body: JSON.stringify({ op: "apply_preset", target_type: state.wlSelectedType, target_id: selected.id, preset: pKey })
+            });
+            if (Object.keys(state.wlSaveTimers).length === 0) {
+              g.antinuke_whitelist = res.antinuke_whitelist;
+              updateSidebarBadge();
+              setSaveState("saved", "Saved ✓");
+            }
+          } catch (err) { setSaveState("error", "Save failed"); showToast(err.message); }
+        };
+      });
+
+      const rmBtn = document.getElementById("wlRemoveTargetBtn");
+      if (rmBtn) {
+        rmBtn.onclick = async () => {
+          setSaveState("saving", "Removing...");
+          try {
+            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
+              method: "POST",
+              body: JSON.stringify({ op: "remove_target", target_type: state.wlSelectedType, target_id: selected.id })
+            });
+            g.antinuke_whitelist = res.antinuke_whitelist;
+            state.wlSelectedId = null;
+            updateSidebarBadge();
+            renderAccess(g);
+            setSaveState("saved", "Removed ✓");
+          } catch (err) { setSaveState("error", "Error"); showToast(err.message); }
+        };
+      }
     }
 
     function renderCommunity(g) {
@@ -4764,7 +5650,10 @@
             <div class="field"><label>Burst Threshold (1-20 actions)</label><input id="anThreshold" type="number" min="1" max="20" value="${Number(cfg.threshold || 3)}" /></div>
             <div class="field"><label>Time Window (5-60 seconds)</label><input id="anWindow" type="number" min="5" max="60" value="${Number(cfg.window_seconds || 15)}" /></div>
           </div>
-          <div style="margin-top:16px;"><button id="saveAnBtn" class="btn primary" type="button">Save Anti-Nuke Config</button></div>
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <button id="saveAnBtn" class="btn primary" type="button">Save Anti-Nuke Config</button>
+            <button id="openAnWlBtn" class="btn" type="button">Per-Action Whitelist &rarr;</button>
+          </div>
         </div>
       `;
       document.querySelectorAll("#anModePills .seg-pill").forEach(btn => {
@@ -4773,6 +5662,14 @@
           document.querySelectorAll("#anModePills .seg-pill").forEach(b => b.classList.toggle("active", b === btn));
         };
       });
+      const openAnWlBtn = document.getElementById("openAnWlBtn");
+      if (openAnWlBtn) {
+        openAnWlBtn.onclick = () => {
+          state.srvTab = "access";
+          state.accessSection = "anwl";
+          renderServerStage();
+        };
+      }
       document.getElementById("saveAnBtn").onclick = async () => {
         try {
           await api(`/api/guild/${g.id}/antinuke`, {

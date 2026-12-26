@@ -431,6 +431,20 @@
   <script>
     const UPDATES = [
       {
+        num: 11,
+        date: "2026-12-26",
+        title: "Per-Action Anti-Nuke Whitelist Studio & Private Join DM",
+        summary: "Grant exact Anti-Nuke bypass permissions per member or role across all 18 monitored actions from Discord (/whitelist) or the smooth Web Dashboard Whitelist Studio.",
+        tags: ["Security", "Dashboard", "Commands", "UI"],
+        points: [
+          "Added the dedicated <strong><code>/whitelist</code></strong> (<code>v.wl</code> / <code>v.anwl</code>) hybrid command with an interactive Components V2 studio featuring live member/role pickers, a multi-select menu covering all <strong>18 Anti-Nuke actions</strong> (Channels, Categories, Roles, Member Roles, Bans, Kicks, Prunes, Server Settings, Emojis, Stickers, Bot Adds, and Webhooks), plus 1-click presets (<strong>Full Bypass</strong>, <strong>Builder</strong>, <strong>Mod Staff</strong>, <strong>Designer</strong>).",
+          "Added quick subcommands: <code>/whitelist add</code>, <code>/whitelist remove</code>, <code>/whitelist reset</code>, and <code>/whitelist list</code> with full autocomplete. Server Owner only for edits; Extra Owners can inspect lists read-only.",
+          "Wired every Anti-Nuke listener (including channel/category/role create/edit/delete, server setting reverts, role escalation guard, anti-bot-add, webhook guard, bans, kicks, prunes, emojis, and stickers) directly to per-action bypass checks.",
+          "Built a brand-new <strong>Anti-Nuke Whitelist Studio</strong> inside the Web Dashboard (<strong>Whitelist Hub</strong> + shortcut button from <strong>Anti-Nuke</strong>) with a smooth master-detail layout, searchable member/role add picker, instant optimistic toggles with debounced auto-save (<code>Saving… → Saved ✓</code>), risk-level badges, preset chips, and a <strong>By Action</strong> reverse audit matrix.",
+          "Updated guild-join onboarding so Vedica now sends a clean, private Components V2 setup checklist DM strictly to the server owner instead of posting inside server channels."
+        ]
+      },
+      {
         num: 10,
         date: "2026-12-25",
         title: "In-Embed Panels, Vedica Shield Role & Website Cleanup",
