@@ -1,12 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedica — Release History</title>
-  <link rel="canonical" href="https://vedicabot.vercel.app/updates" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1124'/%3E%3Cpath d='M16 18L29.5 47Q32 52 34.5 47L48 18' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='45' r='2.5' fill='%23ecfeff'/%3E%3C/svg%3E" />
-  <style>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Release history · Vedica</title><meta name="description" content="Browse Vedica release notes by date, feature and category.">
+<link rel="canonical" href="https://vedicabot.vercel.app/updates"><link rel="icon" href="/assets/vedica-logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vedicabot.vercel.app/updates"><meta property="og:title" content="Release history · Vedica">
+<meta property="og:description" content="Browse Vedica release notes by date, feature and category."><meta property="og:image" content="https://vedicabot.vercel.app/assets/vedica-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070a12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Release history \u00b7 Vedica", "url": "https://vedicabot.vercel.app/updates", "description": "Browse Vedica release notes by date, feature and category.", "isPartOf": {"@type": "WebSite", "name": "Vedica", "url": "https://vedicabot.vercel.app/"}}</script>
+<style>
     :root {
       --bg: #070a10;
       --card: #101622;
@@ -367,25 +368,11 @@
       from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span>Vedica</span>
-    </a>
-    <nav class="nav" aria-label="Site navigation">
-      <a href="/">Home</a>
-      <a href="/premium">Premium</a>
-      <a href="/docs">Docs</a>
-      <a href="/dashboard">Dashboard</a>
-      <a class="active" href="/updates">Updates</a>
-      <a href="/status">Status</a>
-      <a href="/contact">Contact</a>
-      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
-      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
-    </nav>
-  </header>
+  </style><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+</head><body class="page-updates">
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a href="/premium">Premium</a><a aria-current="page" href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+
+  
 
   <main class="wrap">
     <div class="hero">
@@ -418,15 +405,7 @@
     </div>
   </div>
 
-  <footer>
-    <div style="margin-bottom: 10px;">
-      <a href="/privacy-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Privacy Policy</a>
-      <a href="/terms-of-service" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Terms of Service</a>
-      <a href="/refund-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Refund Policy</a>
-      <a href="/contact" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Contact</a>
-    </div>
-    © 2026 Team Vedica™. All rights reserved. • Official Changelog &amp; Release Notes
-  </footer>
+  
 
   <script>
     const UPDATES = [
@@ -440,8 +419,10 @@
           "Added the dedicated <strong><code>/whitelist</code></strong> (<code>v.wl</code> / <code>v.anwl</code>) hybrid command with an interactive Components V2 studio featuring live member/role pickers, a multi-select menu covering all <strong>18 Anti-Nuke actions</strong> (Channels, Categories, Roles, Member Roles, Bans, Kicks, Prunes, Server Settings, Emojis, Stickers, Bot Adds, and Webhooks), plus 1-click presets (<strong>Full Bypass</strong>, <strong>Builder</strong>, <strong>Mod Staff</strong>, <strong>Designer</strong>).",
           "Added quick subcommands: <code>/whitelist add</code>, <code>/whitelist remove</code>, <code>/whitelist reset</code>, and <code>/whitelist list</code> with full autocomplete. Server Owner only for edits; Extra Owners can inspect lists read-only.",
           "Wired every Anti-Nuke listener (including channel/category/role create/edit/delete, server setting reverts, role escalation guard, anti-bot-add, webhook guard, bans, kicks, prunes, emojis, and stickers) directly to per-action bypass checks.",
+          "Upgraded the <strong>Anti-Nuke engine</strong> to a zero-latency <code>on_audit_log_entry_create</code> gateway fast path with parallel role-stripping and punishment for critical single-strike actions.",
           "Built a brand-new <strong>Anti-Nuke Whitelist Studio</strong> inside the Web Dashboard (<strong>Whitelist Hub</strong> + shortcut button from <strong>Anti-Nuke</strong>) with a smooth master-detail layout, searchable member/role add picker, instant optimistic toggles with debounced auto-save (<code>Saving… → Saved ✓</code>), risk-level badges, preset chips, and a <strong>By Action</strong> reverse audit matrix.",
-          "Updated guild-join onboarding so Vedica now sends a clean, private Components V2 setup checklist DM strictly to the server owner instead of posting inside server channels."
+          "Updated guild-join onboarding so Vedica now sends a clean, private Components V2 setup checklist DM strictly to the server owner instead of posting inside server channels.",
+          "Refreshed Vedica's visual identity with the new non-AI <strong>Aurora Glass</strong> logo, <strong>Cosmic Aurora Nebula</strong> banner, matched SVG favicon across all 10 site pages, and the new chronological <strong>Release History</strong> timeline."
         ]
       },
       {
@@ -495,8 +476,7 @@
           "Upgraded <code>/afk</code> with interactive <strong>This Server</strong> / <strong>Globally</strong> custom emoji buttons.",
           "Added quick shortcuts: <code>/afk scope:</code> and prefix flags <code>-g</code> / <code>--global</code> and <code>-s</code> / <code>--server</code>.",
           "Added per-server typo detection toggle via <code>/unknowncmd [on|off]</code> with smart <code>Did you mean...?</code> suggestions.",
-          "Restyled <code>/help</code>, AFK, Moderation, Anti-Nuke, AutoMod, Quarantine, and all shared notice/error embeds into a compact blockquote layout.",
-          "Converted owner-only <code>setavatar</code> and <code>setbanner</code> to prefix-only commands."
+          "Restyled <code>/help</code>, AFK, Moderation, Anti-Nuke, AutoMod, Quarantine, and all shared notice/error embeds into a compact blockquote layout."
         ]
       },
       {
@@ -550,10 +530,10 @@
         num: 2,
         date: "2026-12-09",
         title: "Private Single-Use Bug Reports",
-        summary: "Added /bugreport with expiring single-use web links and website submission support.",
+        summary: "Added /report with expiring single-use web links and website submission support.",
         tags: ["Commands", "Dashboard"],
         points: [
-          "Running <code>/bugreport</code> generates a private, account-bound link expiring in 15 minutes.",
+          "Running <code>/report</code> generates a private, account-bound link expiring in 15 minutes.",
           "Every report receives a tracking ID and routes directly to the developer team."
         ]
       },
@@ -629,7 +609,7 @@
       gridEl.innerHTML = filtered.map((u, idx) => {
         const isLatest = idx === 0 && activeCat === "All" && !q;
         return `
-          <article class="tl-item${isLatest ? " latest open" : ""}" data-num="${u.num}">
+          <article id="release-${u.num}" class="tl-item${isLatest ? " latest open" : ""}" data-num="${u.num}">
             <div class="tl-date">
               <strong>Release #${u.num}</strong>
               <span>${u.date}</span>
@@ -642,6 +622,8 @@
               </div>
               <p class="tl-sum">${u.summary}</p>
               <button class="tl-toggle" type="button" aria-expanded="${isLatest ? "true" : "false"}">${isLatest ? "Hide notes" : "Show notes"}</button>
+              <p><a href="#release-${u.num}">Permanent link</a> · <a href="/docs${u.num===11?'#whitelist':''}">Read guide →</a></p>
+              ${u.num===11?'<a href="/demo"><img src="/assets/studio.png" width="700" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px" alt="Try the Whitelist Studio demo"></a>':''}
               <ul class="tl-points">${u.points.map(p => `<li>${p}</li>`).join("")}</ul>
             </div>
           </article>
@@ -667,7 +649,20 @@
 
     renderPills();
     renderGrid();
+    function revealRelease(){
+      const item=document.getElementById(location.hash.slice(1));
+      if(!item?.matches('.tl-item'))return;
+      if(!item.classList.contains('open'))item.querySelector('.tl-toggle').click();
+      item.scrollIntoView();
+    }
+    addEventListener('hashchange',revealRelease);
+    revealRelease();
   </script>
-  <script src="./christmas.js" defer></script>
-</body>
-</html>
+  
+
+<footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span><label>Seasonal effects <select id="seasonV"><option value="auto">Auto</option><option value="off">Off</option><option value="on">On</option></select></label></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
+<div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
+<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
+</body></html>

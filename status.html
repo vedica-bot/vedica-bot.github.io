@@ -1,12 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedica — Service Status</title>
-  <link rel="canonical" href="https://vedicabot.vercel.app/status" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1124'/%3E%3Cpath d='M16 18L29.5 47Q32 52 34.5 47L48 18' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='45' r='2.5' fill='%23ecfeff'/%3E%3C/svg%3E" />
-  <style>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Service status · Vedica</title><meta name="description" content="Check the Vedica relay, bot connection and website, and browse incident history.">
+<link rel="canonical" href="https://vedicabot.vercel.app/status"><link rel="icon" href="/assets/vedica-logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vedicabot.vercel.app/status"><meta property="og:title" content="Service status · Vedica">
+<meta property="og:description" content="Check the Vedica relay, bot connection and website, and browse incident history."><meta property="og:image" content="https://vedicabot.vercel.app/assets/vedica-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070a12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Service status \u00b7 Vedica", "url": "https://vedicabot.vercel.app/status", "description": "Check the Vedica relay, bot connection and website, and browse incident history.", "isPartOf": {"@type": "WebSite", "name": "Vedica", "url": "https://vedicabot.vercel.app/"}}</script>
+<style>
     :root {
       --bg: #070a10;
       --surface: #0c111a;
@@ -283,41 +284,27 @@
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
       50% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
     }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/">
-      <span>Vedica</span>
-    </a>
-    <nav class="nav" aria-label="Site navigation">
-      <a href="/">Home</a>
-      <a href="/premium">Premium</a>
-      <a href="/docs">Docs</a>
-      <a href="/dashboard">Dashboard</a>
-      <a href="/updates">Updates</a>
-      <a class="active" href="/status">Status</a>
-      <a href="/contact">Contact</a>
-      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
-      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
-    </nav>
-  </header>
+  </style><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+</head><body class="page-status">
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a aria-current="page" href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+
+  
 
   <main class="wrap">
     <div class="head">
       <div>
         <h1>Service Status</h1>
-        <p id="statusDate">Bot outage resolved — all systems operational.</p>
+        <p id="statusDate">Waiting for checks…</p>
       </div>
       <button id="refreshBtn" class="btn" type="button">Check Now</button>
     </div>
 
-    <section id="overallBanner" class="card banner">
+    <section id="overallBanner" role="status" class="card banner warn">
       <div class="banner-left">
-        <span id="overallPulse" class="pulse"></span>
+        <span id="overallPulse" class="pulse warn"></span>
         <div>
           <div class="banner-label">Current Status</div>
-          <div id="overallTitle" class="banner-title">All Systems Operational</div>
+          <div id="overallTitle" class="banner-title">Checking services…</div>
         </div>
       </div>
       <div style="text-align:right;">
@@ -330,32 +317,32 @@
       <div class="card kpi">
         <div class="lbl">Bot Region</div>
         <div class="val">US East</div>
-        <div class="sub">Ashburn (~23 ms Discord WS)</div>
+        <div class="sub">Ashburn</div>
       </div>
       <div class="card kpi">
         <div class="lbl">HTTPS Relay</div>
         <div id="relayStateVal" class="val">Checking</div>
-        <div class="sub">bot-hosting.net TLS bridge</div>
+        <div class="sub">Dashboard connection</div>
       </div>
       <div class="card kpi">
         <div class="lbl">Bot Link</div>
-        <div id="botStateVal" class="val">Connected</div>
-        <div class="sub">Outbound WebSocket tunnel</div>
+        <div id="botStateVal" class="val">Checking</div>
+        <div class="sub">Bot connection to relay</div>
       </div>
     </div>
 
-    <div class="sec-title">Core Services</div>
+    <div class="sec-title">Core services</div><p>Current checks run from your browser. The bars show up to 30 scheduled checks, oldest first. Gray means no measurement. A failed check can also mean a network problem.</p><p id="summaryV" role="status">Loading shared history…</p>
 
     <div class="card">
       <div class="comp-row">
         <div>
-          <div class="comp-name">Discord Bot Gateway</div>
-          <div class="comp-desc">Slash &amp; prefix commands, Anti-Nuke, AutoMod, Backups</div>
+          <div class="comp-name">Bot connection</div>
+          <div class="comp-desc">Connection to the dashboard relay</div>
         </div>
-        <span id="pillBot" class="status-pill"><span class="status-dot"></span>Operational</span>
+        <span id="pillBot" class="status-pill"><span class="status-dot"></span>Checking</span>
       </div>
       <div class="bar-strip" id="barsBot"></div>
-      <div class="bar-meta"><span>Recent checks</span><span id="metaBot">Connected to relay</span></div>
+      <div class="bar-meta"><span>Scheduled checks</span><span id="metaBot">Checking</span></div>
     </div>
 
     <div class="card">
@@ -367,19 +354,19 @@
         <span id="pillRelay" class="status-pill warn"><span class="status-dot"></span>Checking</span>
       </div>
       <div class="bar-strip" id="barsRelay"></div>
-      <div class="bar-meta"><span>Recent checks</span><span id="metaRelay">Live probe</span></div>
+      <div class="bar-meta"><span>Scheduled checks</span><span id="metaRelay">Live probe</span></div>
     </div>
 
     <div class="card">
       <div class="comp-row">
         <div>
           <div class="comp-name">Website &amp; Documentation</div>
-          <div class="comp-desc">Static &amp; serverless hosting via Vercel (HTTPS)</div>
+          <div class="comp-desc">Homepage and guide index</div>
         </div>
-        <span class="status-pill"><span class="status-dot"></span>Operational</span>
+        <span id="pillSite" class="status-pill warn"><span class="status-dot"></span>Checking</span>
       </div>
       <div class="bar-strip" id="barsSite"></div>
-      <div class="bar-meta"><span>Vercel</span><span>Always on</span></div>
+      <div class="bar-meta"><span>Scheduled checks</span><span id="metaSite">Checking</span></div>
     </div>
 
     <div class="sec-title">Recent Maintenance &amp; Milestones</div>
@@ -411,122 +398,12 @@
     </div>
   </main>
 
-  <footer>
-    <div style="margin-bottom: 10px;">
-      <a href="/privacy-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Privacy Policy</a>
-      <a href="/terms-of-service" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Terms of Service</a>
-      <a href="/refund-policy" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Refund Policy</a>
-      <a href="/contact" style="color:#cbd5e1;text-decoration:none;margin:0 8px;">Contact</a>
-    </div>
-    © 2026 Team Vedica™. All rights reserved. • Live checks run directly from your browser.
-  </footer>
+  
 
-  <script>
-    const RELAY_HEALTH = "https://a71h9mc65p.apps.bot-hosting.cloud/_vedica_relay_health";
-    const HISTORY_KEY = "vedica_status_checks_v1";
-
-    function loadHistory(key) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}");
-        return Array.isArray(raw[key]) ? raw[key] : [];
-      } catch { return []; }
-    }
-
-    function saveHistory(key, status) {
-      try {
-        const raw = JSON.parse(localStorage.getItem(HISTORY_KEY) || "{}");
-        const arr = Array.isArray(raw[key]) ? raw[key] : [];
-        arr.push(status);
-        raw[key] = arr.slice(-30);
-        localStorage.setItem(HISTORY_KEY, JSON.stringify(raw));
-      } catch {}
-    }
-
-    function renderBars(elId, history, fallbackStatus) {
-      const el = document.getElementById(elId);
-      if (!el) return;
-      const items = history.slice(-30);
-      const padCount = Math.max(0, 30 - items.length);
-      let html = "";
-      for (let i = 0; i < padCount; i++) html += `<span class="${fallbackStatus === 'ok' ? '' : 'muted'}"></span>`;
-      for (const s of items) {
-        const cls = s === "ok" ? "" : s === "warn" ? "warn" : "down";
-        html += `<span class="${cls}"></span>`;
-      }
-      el.innerHTML = html;
-    }
-
-    function setPill(id, cls, label) {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.className = "status-pill" + (cls ? " " + cls : "");
-      el.innerHTML = `<span class="status-dot"></span>${label}`;
-    }
-
-    async function runCheck() {
-      const banner = document.getElementById("overallBanner");
-      const pulse = document.getElementById("overallPulse");
-      const title = document.getElementById("overallTitle");
-      const pingEl = document.getElementById("relayPingVal");
-      const relayState = document.getElementById("relayStateVal");
-      const botState = document.getElementById("botStateVal");
-
-      document.getElementById("statusDate").textContent =
-        "Last checked: " + new Date().toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
-
-      const start = performance.now();
-      try {
-        const res = await fetch(RELAY_HEALTH, { cache: "no-store" });
-        const ms = Math.round(performance.now() - start);
-        const data = await res.json();
-        pingEl.textContent = `${ms} ms`;
-
-        if (res.ok && data.ok && data.bot_connected) {
-          banner.className = "card banner";
-          pulse.className = "pulse";
-          title.textContent = "All Systems Operational";
-          relayState.textContent = "Online";
-          botState.textContent = "Connected";
-          setPill("pillBot", "", "Operational");
-          setPill("pillRelay", "", "Operational");
-          saveHistory("bot", "ok");
-          saveHistory("relay", "ok");
-          document.getElementById("metaBot").textContent = "Connected to relay";
-          document.getElementById("metaRelay").textContent = `${ms} ms HTTP`;
-        } else if (res.ok && data.ok) {
-          banner.className = "card banner warn";
-          pulse.className = "pulse warn";
-          title.textContent = "Relay Online — Bot Reconnecting";
-          relayState.textContent = "Online";
-          botState.textContent = "Reconnecting";
-          setPill("pillBot", "warn", "Reconnecting");
-          setPill("pillRelay", "", "Operational");
-          saveHistory("bot", "warn");
-          saveHistory("relay", "ok");
-        } else {
-          throw new Error("Bad response");
-        }
-      } catch {
-        pingEl.textContent = "Offline";
-        banner.className = "card banner down";
-        pulse.className = "pulse down";
-        title.textContent = "Relay Unreachable";
-        relayState.textContent = "Offline";
-        botState.textContent = "Unknown";
-        setPill("pillBot", "warn", "Unverified");
-        setPill("pillRelay", "down", "Offline");
-        saveHistory("relay", "down");
-      }
-
-      renderBars("barsBot", loadHistory("bot"), "muted");
-      renderBars("barsRelay", loadHistory("relay"), "muted");
-      renderBars("barsSite", [], "ok");
-    }
-
-    document.getElementById("refreshBtn").addEventListener("click", runCheck);
-    renderBars("barsSite", [], "ok");
-    runCheck();
-  </script>
-  <script src="./christmas.js" defer></script>
-</body>
-</html>
+  <script defer src="/status.js"></script>
+<footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span><label>Seasonal effects <select id="seasonV"><option value="auto">Auto</option><option value="off">Off</option><option value="on">On</option></select></label></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
+<div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
+<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
+</body></html>

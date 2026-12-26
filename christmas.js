@@ -1,11 +1,6 @@
 /* Vedica — Lightweight Christmas Theme with persistent On/Off toggle */
 (() => {
   const KEY = "vedica_xmas_theme";
-  const isEnabled = () => {
-    const saved = localStorage.getItem(KEY);
-    return saved === null ? true : saved === "on";
-  };
-
   const style = document.createElement("style");
   style.textContent = `
     .vx-garland {
@@ -57,53 +52,8 @@
       .vx-snow { display: none; }
     }
 
-    .vx-toggle {
-      position: fixed;
-      right: 14px;
-      bottom: 14px;
-      z-index: 70;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 7px 12px;
-      border-radius: 999px;
-      border: 1px solid rgba(34, 211, 238, 0.35);
-      background: rgba(10, 15, 24, 0.94);
-      color: #e2e8f0;
-      font: 600 12px/1 "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      cursor: pointer;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-    @media (max-width: 640px) {
-      .vx-toggle {
-        right: 10px;
-        bottom: 10px;
-        padding: 6px 10px;
-        font-size: 11px;
-        opacity: 0.92;
-      }
-      body { padding-bottom: 48px; }
-    }
-    .vx-toggle:hover {
-      border-color: #22d3ee;
-      transform: translateY(-1px);
-      color: #ffffff;
-    }
-    .vx-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #10b981;
-    }
-    body.vx-off .vx-dot { background: #64748b; }
     body.vx-off .vx-snow,
     body.vx-off .vx-garland { display: none; }
-    body.vx-on {
-      background-image:
-        radial-gradient(880px 380px at 14% 0%, rgba(244, 63, 94, 0.06), transparent 58%),
-        radial-gradient(760px 340px at 86% 0%, rgba(16, 185, 129, 0.07), transparent 58%) !important;
-    }
   `;
   document.head.appendChild(style);
 
@@ -136,28 +86,20 @@
       snow.appendChild(f);
     }
 
-    const btn = document.createElement("button");
-    btn.className = "vx-toggle";
-    btn.type = "button";
-    btn.setAttribute("aria-label", "Toggle Christmas theme");
-
-    const apply = (on) => {
-      document.body.classList.toggle("vx-on", on);
-      document.body.classList.toggle("vx-off", !on);
-      btn.innerHTML = `<span class="vx-dot"></span><span>Christmas: ${on ? "ON" : "OFF"}</span>`;
-      btn.setAttribute("aria-pressed", String(on));
+    const select = document.getElementById('seasonV');
+    try {select.value = localStorage.getItem(KEY) || 'auto'} catch {}
+    function apply(){
+      const active = select.value === 'on' || (select.value === 'auto' && new Date().getMonth()===11);
+      document.body.classList.toggle('vx-off', !active);
+    }
+    select.onchange = () => {
+      apply();
+      try {localStorage.setItem(KEY,select.value)} catch {}
     };
-
-    btn.addEventListener("click", () => {
-      const next = !isEnabled();
-      localStorage.setItem(KEY, next ? "on" : "off");
-      apply(next);
-    });
-
     document.body.appendChild(garland);
     document.body.appendChild(snow);
-    document.body.appendChild(btn);
-    apply(isEnabled());
+
+    apply();
   }
 
   if (document.readyState === "loading") {

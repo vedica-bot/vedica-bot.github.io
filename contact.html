@@ -1,154 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Vedica — Contact Us</title>
-  <link rel="canonical" href="https://vedicabot.vercel.app/contact" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='55%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%236366f1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b1124'/%3E%3Cpath d='M16 18L29.5 47Q32 52 34.5 47L48 18' fill='none' stroke='url(%23g)' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='45' r='2.5' fill='%23ecfeff'/%3E%3C/svg%3E" />
-  <style>
-    :root {
-      --bg: #070a10;
-      --card: #101622;
-      --border: rgba(148, 163, 184, 0.14);
-      --border-cyan: rgba(34, 211, 238, 0.38);
-      --cyan: #22d3ee;
-      --text: #f1f5f9;
-      --muted: #94a3b8;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      background:
-        radial-gradient(880px 360px at 14% 0%, rgba(34, 211, 238, 0.08), transparent 60%),
-        var(--bg);
-      color: var(--text);
-      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.65;
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-      padding: 12px 24px;
-      background: rgba(7, 10, 16, 0.96);
-      border-bottom: 1px solid var(--border);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 16px;
-    }
-    .brand-logo {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      object-fit: cover;
-      border: 1px solid rgba(34, 211, 238, 0.35);
-    }
-    .nav a.active { border-color: var(--border-cyan); color: #fff; background: rgba(34, 211, 238, 0.12); }
-    .nav a.cta { background: linear-gradient(135deg, #22d3ee, #0ea5e9); color: #041018; font-weight: 700; border-color: transparent; }
-    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
-    .nav a {
-      padding: 6px 13px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      color: #cbd5e1;
-      text-decoration: none;
-      font-size: 13px;
-    }
-    .nav a:hover { border-color: var(--border-cyan); color: #fff; }
-    .wrap {
-      flex: 1;
-      width: 100%;
-      max-width: 820px;
-      margin: 0 auto;
-      padding: 48px 20px 72px;
-    }
-    h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 38px); letter-spacing: -0.03em; }
-    .updated { color: var(--muted); font-size: 14px; margin-bottom: 28px; }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-    @media (max-width: 680px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px;
-    }
-    h2 { margin: 0 0 8px; font-size: 18px; color: var(--cyan); }
-    p { margin: 0 0 12px; color: #cbd5e1; font-size: 14.5px; }
-    a { color: var(--cyan); }
-    footer {
-      text-align: center;
-      color: var(--muted);
-      font-size: 12.5px;
-      padding: 26px 20px 40px;
-      border-top: 1px solid var(--border);
-    }
-    footer a { color: #cbd5e1; text-decoration: none; margin: 0 8px; }
-    footer a:hover { color: var(--cyan); }
-  </style>
-</head>
-<body>
-  <header class="topbar">
-    <a class="brand" href="/"><span>Vedica</span></a>
-    <nav class="nav" aria-label="Site navigation">
-      <a href="/">Home</a>
-      <a href="/premium">Premium</a>
-      <a href="/docs">Docs</a>
-      <a href="/dashboard">Dashboard</a>
-      <a href="/updates">Updates</a>
-      <a href="/status">Status</a>
-      <a class="active" href="/contact">Contact</a>
-      <a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Support</a>
-      <a class="cta" href="https://discord.com/oauth2/authorize?client_id=1575461356860084315&permissions=1375329446134&scope=bot%20applications.commands" target="_blank" rel="noopener noreferrer">Invite</a>
-    </nav>
-  </header>
-
-  <main class="wrap">
-    <h1>Contact Us</h1>
-    <p class="updated">Questions about Vedica, billing, refunds, or server setup? Reach out anytime.</p>
-
-    <section class="grid">
-      <div class="card">
-        <h2>Support Tickets</h2>
-        <p>For billing inquiries, refund requests, and business questions, please open a ticket in our support server.</p>
-        <p style="color: var(--muted); font-size: 13px;">Typical response time: within 24–48 hours.</p>
-      </div>
-
-      <div class="card">
-        <h2>Discord Support Server</h2>
-        <p>For fast help with bot setup, bug reports, and premium activation:</p>
-        <p><a href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">discord.gg/PqX3YXfh3g</a></p>
-        <p style="color: var(--muted); font-size: 13px;">Operated by Team Vedica.</p>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div style="margin-bottom: 10px;">
-      <a href="/privacy-policy">Privacy Policy</a>
-      <a href="/terms-of-service">Terms of Service</a>
-      <a href="/refund-policy">Refund Policy</a>
-      <a href="/contact">Contact</a>
-    </div>
-    &copy; 2026 Team Vedica&trade;. All rights reserved.
-  </footer>
-  <script src="/christmas.js" defer></script>
-</body>
-</html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact support · Vedica</title><meta name="description" content="Get help with setup, bug reports, billing, privacy and partnerships.">
+<link rel="canonical" href="https://vedicabot.vercel.app/contact"><link rel="icon" href="/assets/vedica-logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vedicabot.vercel.app/contact"><meta property="og:title" content="Contact support · Vedica">
+<meta property="og:description" content="Get help with setup, bug reports, billing, privacy and partnerships."><meta property="og:image" content="https://vedicabot.vercel.app/assets/vedica-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070a12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Contact support \u00b7 Vedica", "url": "https://vedicabot.vercel.app/contact", "description": "Get help with setup, bug reports, billing, privacy and partnerships.", "isPartOf": {"@type": "WebSite", "name": "Vedica", "url": "https://vedicabot.vercel.app/"}}</script>
+<link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+</head><body class="page-contact">
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a aria-current="page" href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+<main class="vwrap basic"><div class="vk">Team Vedica</div><h1>How can we help?</h1><p class="lead">Support tickets typically receive a response within 24–48 hours. Keep billing and account details in private tickets.</p><div class="vcards"><a class="vcard" href="https://discord.gg/PqX3YXfh3g"><h3>Server setup</h3><p>Ask about role order, permissions or dashboard settings.</p><b>Join support ↗</b></a><a class="vcard" href="/dashboard#report"><h3>Report a bug</h3><p>Use the dashboard report form or run /report inside Discord.</p><b>Open report form ↗</b></a><a class="vcard" href="/refund-policy"><h3>Billing & refunds</h3><p>Have your server ID and Razorpay reference ready.</p><b>See refund steps ↗</b></a><a class="vcard" href="https://discord.gg/PqX3YXfh3g"><h3>Suggest a feature</h3><p>Describe the task and what would help your staff.</p><b>Share an idea ↗</b></a><a class="vcard" href="https://discord.gg/PqX3YXfh3g"><h3>Partnerships</h3><p>Tell Team Vedica about your community and collaboration idea.</p><b>Open support server ↗</b></a><a class="vcard" href="/privacy-policy#removal"><h3>Data removal</h3><p>Find the steps to remove records or request a review.</p><b>Read instructions ↗</b></a></div></main>
+<footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span><label>Seasonal effects <select id="seasonV"><option value="auto">Auto</option><option value="off">Off</option><option value="on">On</option></select></label></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
+<div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
+<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
+</body></html>

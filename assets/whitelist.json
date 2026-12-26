@@ -1,0 +1,168 @@
+{
+  "actions": [
+    [
+      "channel_create",
+      "Create Channels",
+      "channels",
+      "medium",
+      "Create text, voice, forum, or stage channels."
+    ],
+    [
+      "channel_delete",
+      "Delete Channels",
+      "channels",
+      "critical",
+      "Delete channels without triggering restore or punishment."
+    ],
+    [
+      "channel_update",
+      "Edit Channels",
+      "channels",
+      "high",
+      "Rename channels, move categories, or edit overwrites."
+    ],
+    [
+      "category_create",
+      "Create Categories",
+      "channels",
+      "medium",
+      "Create new channel categories."
+    ],
+    [
+      "category_delete",
+      "Delete Categories",
+      "channels",
+      "critical",
+      "Delete categories without triggering restore or punishment."
+    ],
+    [
+      "category_update",
+      "Edit Categories",
+      "channels",
+      "high",
+      "Rename categories or modify category permission overwrites."
+    ],
+    [
+      "role_create",
+      "Create Roles",
+      "roles",
+      "medium",
+      "Create new roles inside the server."
+    ],
+    [
+      "role_delete",
+      "Delete Roles",
+      "roles",
+      "critical",
+      "Delete roles without triggering restore or punishment."
+    ],
+    [
+      "role_update",
+      "Edit Roles & Perms",
+      "roles",
+      "critical",
+      "Rename roles, change permissions, or edit @everyone perms."
+    ],
+    [
+      "member_role_update",
+      "Assign / Remove Roles",
+      "roles",
+      "high",
+      "Add or remove roles on members, including elevated roles."
+    ],
+    [
+      "member_ban",
+      "Ban Members",
+      "members",
+      "critical",
+      "Ban members without tripping Anti-Nuke's ban guard."
+    ],
+    [
+      "member_kick",
+      "Kick Members",
+      "members",
+      "high",
+      "Kick members without tripping Anti-Nuke's kick guard."
+    ],
+    [
+      "member_prune",
+      "Prune Members",
+      "members",
+      "critical",
+      "Run bulk inactive member prunes."
+    ],
+    [
+      "guild_update",
+      "Edit Server Settings",
+      "server",
+      "critical",
+      "Edit server name, icon, banner, verification, or channels."
+    ],
+    [
+      "emoji_delete",
+      "Delete Emojis",
+      "server",
+      "medium",
+      "Remove custom server emojis without burst limits."
+    ],
+    [
+      "sticker_delete",
+      "Delete Stickers",
+      "server",
+      "medium",
+      "Remove custom server stickers without burst limits."
+    ],
+    [
+      "bot_add",
+      "Add Bots",
+      "integrations",
+      "critical",
+      "Invite bots into the server without auto-banning them."
+    ],
+    [
+      "webhook_spam",
+      "Create Webhooks",
+      "integrations",
+      "critical",
+      "Create channel webhooks without auto-deletion or punishment."
+    ]
+  ],
+  "presets": {
+    "full": {
+      "label": "Full Bypass",
+      "description": "Exempt from every Anti-Nuke check (all 18 actions).",
+      "actions": [
+        "all"
+      ]
+    },
+    "builder": {
+      "label": "Builder",
+      "description": "Create and edit channels & categories only.",
+      "actions": [
+        "channel_create",
+        "channel_update",
+        "category_create",
+        "category_update"
+      ]
+    },
+    "mod": {
+      "label": "Mod Staff",
+      "description": "Ban, kick, and assign/remove member roles.",
+      "actions": [
+        "member_ban",
+        "member_kick",
+        "member_role_update"
+      ]
+    },
+    "designer": {
+      "label": "Designer",
+      "description": "Manage emojis, stickers, create roles, and edit channels.",
+      "actions": [
+        "emoji_delete",
+        "sticker_delete",
+        "role_create",
+        "channel_update"
+      ]
+    }
+  }
+}

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 460">
+<defs>
+ <linearGradient id="metal" x1="0" y1=".2" x2=".95" y2=".6"><stop stop-color="#c3ffff"/><stop offset=".18" stop-color="#1ad8ff"/><stop offset=".4" stop-color="#3380f9"/><stop offset=".56" stop-color="#e2fbff"/><stop offset=".8" stop-color="#5768ff"/><stop offset="1" stop-color="#ccbaff"/></linearGradient>
+ <linearGradient id="glass" x2=".7" y2="1"><stop stop-color="#429dee"/><stop offset=".42" stop-color="#0e3068"/><stop offset=".73" stop-color="#182368"/><stop offset="1" stop-color="#6259fe"/></linearGradient>
+ <linearGradient id="core" x2=".85" y2=".8"><stop stop-color="#5cfbff"/><stop offset=".55" stop-color="#19bdff"/><stop offset="1" stop-color="#675fff"/></linearGradient>
+ <path id="shape" d="M220 16Q305 71 401 82L394 208Q386 346 220 444Q54 346 46 208L39 82Q135 71 220 16Z"/>
+</defs>
+<use href="#shape" fill="url(#metal)" stroke="#c5faff" stroke-width="2"/>
+<use href="#shape" transform="translate(220 210) scale(.95) translate(-220 -210)" fill="#112765" stroke="#213885" stroke-width="4"/>
+<use href="#shape" transform="translate(220 210) scale(.91) translate(-220 -210)" fill="url(#glass)" stroke="url(#metal)" stroke-width="3"/>
+<path d="M220 36Q285 80 383 99L220 412Z" fill="#737aff" opacity=".15"/>
+<path d="M220 36Q150 80 57 99L63 217 383 99Q285 80 220 36" fill="#9bfaff" opacity=".08"/>
+<path d="M128 148L205 301Q220 330 235 301L312 148" stroke="url(#core)" stroke-width="49" stroke-linecap="round" fill="none"/>
+<path d="M128 148L205 301Q220 330 235 301" stroke="#b6ffff" stroke-opacity=".35" stroke-width="22" stroke-linecap="round" fill="none"/>
+<circle cx="220" cy="304" r="10" fill="white"/></svg>
