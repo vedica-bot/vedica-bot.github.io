@@ -159,4 +159,11 @@
     el('messageV').oninput=el('blockV').onchange=test;
     test();
   }
+  if(location.hostname==='vedicabot.vercel.app' && !document.querySelector('script[src="/_vercel/insights/script.js"]')){
+    window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments);};
+    const vaScript=document.createElement('script');
+    vaScript.defer=true;
+    vaScript.src='/_vercel/insights/script.js';
+    document.head.appendChild(vaScript);
+  }
 })();
