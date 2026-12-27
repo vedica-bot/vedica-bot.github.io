@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Analytics · Vedica</title>
+<link rel="icon" href="/assets/vedica-logo.png">
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/admin/analytics.css">
+<script defer src="/assets/chart.umd.min.js"></script>
+<script defer src="/admin/report.js"></script>
+</head>
+<body class="insights">
+<header><div class="vwrap top">
+  <a class="vbrand" href="/"><img src="/assets/vedica-logo.png" alt="" width="36" height="36">Vedica</a>
+  <span class="private">Owner only</span>
+  <a class="back" href="/dashboard">Dashboard ↗</a>
+</div></header>
+<main class="vwrap">
+  <div class="top controls">
+    <h1>Analytics</h1>
+    <form id="filters">
+      <label class="sr" for="range">Date range</label>
+      <select id="range">
+        <option value="24h">Last 24 hours</option><option value="7" selected>Last 7 days</option>
+        <option value="30">Last 30 days</option><option value="90">Last 90 days</option>
+        <option value="all">All time</option><option value="custom">Custom dates</option>
+      </select>
+      <div id="dates" hidden><input type="date" aria-label="Start date" id="from"> to <input type="date" aria-label="End date" id="to"></div>
+      <button class="vbtn" type="submit">Refresh</button>
+      <button type="button" class="vbtn primaryV" id="export" disabled>↓ Export CSV</button>
+    </form>
+  </div>
+  <div class="top meta"><span id="message" role="status">Checking your Discord session…</span><a class="vbtn primaryV" id="login" hidden>Sign in with Discord</a></div>
+  <div id="report" hidden>
+    <nav id="links" aria-label="Report sections">
+      <a href="#overview">Overview</a><a href="#bot">Bot</a><a href="#web">Website</a><a href="#commands">Commands</a>
+      <a href="#growth">Server growth</a><a href="#retention">Retention</a><a href="#performance">Performance</a>
+      <a href="#errors">Errors</a><a href="#recent">Activity</a>
+    </nav>
+    <section id="overview" aria-label="Overview">
+      <div id="cards" class="cards"></div>
+      <div class="pair">
+        <article class="wide"><h2>Activity over time</h2><div class="plot"><canvas id="trend"></canvas></div></article>
+        <article><h2>Right now</h2><div id="now"></div><p>Browser estimate over two minutes. Bot samples every five minutes.</p></article>
+      </div>
+    </section>
+    <section id="bot"><h2>Bot analytics</h2>
+      <div class="cards" id="botStats"></div>
+      <div class="pair">
+        <article class="wide"><h3>When commands run <small>UTC</small></h3><div class="scroll"><div id="heat"></div></div><p id="peak"></p></article>
+        <article><h3>Features by command volume</h3><div class="plot"><canvas id="features"></canvas></div></article>
+      </div>
+    </section>
+    <section id="web"><h2>Website analytics</h2>
+      <div class="cards" id="webStats"></div>
+      <div class="pair even">
+        <article><h3>Most visited pages</h3><div id="pages" class="scroll"></div></article>
+        <article><h3>Page views by referral</h3><div class="plot"><canvas id="sources"></canvas></div></article>
+        <article><h3>Devices</h3><div class="plot"><canvas id="devices"></canvas></div></article>
+        <article><h3>Browsers</h3><div class="plot"><canvas id="browsers"></canvas></div></article>
+      </div>
+      <p>Only opted-in visits are counted. A bounce is a session with one page view. Duration estimates use the last observed activity. Browser counts are unavailable beyond raw retention.</p>
+    </section>
+    <section id="commands"><h2>Command analytics</h2>
+      <article><div class="top"><label for="sort">Public commands</label><select id="sort"><option value="desc">Most used</option><option value="asc">Least used</option><option value="errors">Most errors</option></select></div>
+      <div id="commandTable" class="scroll"></div><p>Zero means no recorded attempts for a command in the current catalog. Failures include access checks. A completed handler may still return a notice.</p></article>
+    </section>
+    <section id="growth"><h2>Server growth</h2><article><div class="plot"><canvas id="growthChart"></canvas></div></article></section>
+    <section id="retention"><h2>Conversion &amp; retention</h2>
+      <div class="pair even">
+        <article><h3>Website funnel</h3><div id="webFunnel"></div><p>Visits with at least one invite click. A click does not confirm an installation.</p></article>
+        <article><h3>First seven days</h3><div id="botFunnel"></div><p>Each milestone uses the same mature install cohort. Setup and commands may happen in either order. Retained means no removal observed within seven days.</p></article>
+      </div>
+      <p>Discord installs and optional captured payments are independent totals. Website visitors are never matched to servers or purchases. Missing bot events during downtime can affect counts.</p>
+    </section>
+    <section id="performance"><h2>Performance</h2><div class="cards" id="perf"></div>
+      <div class="pair even"><article><h3>Gateway latency · ms</h3><div class="plot"><canvas id="latency"></canvas></div></article>
+      <article><h3>Process resources</h3><div class="plot"><canvas id="resources"></canvas></div></article></div>
+    </section>
+    <div class="pair even">
+      <section id="errors"><h2>Errors</h2><article id="errorList" class="scroll"></article></section>
+      <section id="recent"><h2>Recent activity</h2><article id="activity" class="scroll"></article></section>
+    </div>
+    <p id="coverage"></p>
+  </div>
+</main></body></html>

@@ -7,7 +7,7 @@ module.exports = async (req,res) => {
     if(!response.ok)throw Error();
     const source=await response.json();
     const counts={};
-    for(const key of ['guild_count','member_count','latency_ms']){
+    for(const key of ['guild_count','member_count','latency_ms','command_total','uptime_seconds']){
       if(Number.isSafeInteger(source[key]) && source[key]>=0)counts[key]=source[key];
     }
     res.setHeader('Cache-Control','public, s-maxage=60');
