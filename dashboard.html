@@ -2607,6 +2607,7 @@
         { name: "channel", placeholder: "#bot-spam" }
       ] },
       { mod: "Security", cmd: "eventlog status", aliases: ["el status"], access: "staff", accessLabel: "Manage Server", desc: "Show active Event Log channels, triggers, and ignored channels.", args: [] },
+      { mod: "Security", cmd: "security", aliases: ["shield"], access: "staff", accessLabel: "Administrator or owner", desc: "Open Vedica Shield for a private scan, incidents, backups or emergency lockdown.", args: [] },
       { mod: "Security", cmd: "verify", aliases: ["verification"], access: "staff", accessLabel: "Manage Server", desc: "Inspect Member Verification status, role mapping, and account-age guard.", args: [] },
       { mod: "Security", cmd: "verify setup", aliases: [], access: "staff", accessLabel: "Manage Server", desc: "Auto-create/position Unverified & Verified above main_role, create #verification, hide other channels from Unverified, and post the panel.", args: [
         { name: "main_role", placeholder: "@Member" },
@@ -3896,7 +3897,7 @@
             </div>
           </div>
           <div class="cc-kpi">
-            <div class="cc-kpi-lbl">Security Score</div>
+            <div class="cc-kpi-lbl">Setup coverage</div>
             <div class="cc-kpi-val" style="color:${score >= 80 ? "var(--emerald)" : (score >= 50 ? "var(--cyan)" : "var(--amber)")};">${score}%</div>
             <div class="cc-bar"><span style="width:${score}%;"></span></div>
           </div>
@@ -4007,8 +4008,8 @@
 
           <aside class="cc-ring-card">
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
-              <strong style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Protection Health</strong>
-              <span class="cc-badge ${score >= 80 ? "on" : ""}">${score >= 80 ? "Protected" : (score >= 50 ? "Partial" : "Setup")}</span>
+              <strong style="font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted);">Setup checklist</strong>
+              <span class="cc-badge ${score >= 80 ? "on" : ""}">${score >= 80 ? "Configured" : (score >= 50 ? "Partial" : "Setup")}</span>
             </div>
             <div style="display:flex;align-items:center;gap:16px;">
               <div class="ring-wrap">
@@ -4025,7 +4026,7 @@
                 <div class="ring-label">${score}%</div>
               </div>
               <div style="min-width:0;flex:1;">
-                <div style="font-weight:750;font-size:15px;margin-bottom:6px;">${score >= 80 ? "Citadel Protected" : (score >= 50 ? "Moderately Hardened" : "Needs Setup")}</div>
+                <div style="font-weight:750;font-size:15px;margin-bottom:6px;">${score >= 80 ? "Most features configured" : (score >= 50 ? "Partly configured" : "Needs Setup")}</div>
                 <div class="checks-mini">
                   ${(g.score_checks || []).map(c => `<span class="check-tag ${c.ok ? "" : "miss"}">${c.ok ? "&#10003;" : "!"} ${escapeHtml(c.label)}</span>`).join("")}
                 </div>
@@ -4048,8 +4049,26 @@
           if (!aud.allowed) return "";
           const finds = aud.findings || [];
           const presets = aud.presets || [];
-          const aScore = Number(aud.audit_score ?? 100);
+          const aScore = Number(aud.audit_score ?? 0);
+          const history = aud.shield;
+          const stamp = t => escapeHtml(new Date(Number(t) * 1000).toLocaleString());
           return `
+            <div class="surface-card" style="margin-bottom:16px;padding:18px;overflow-wrap:anywhere;">
+              <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+                <strong style="color:var(--cyan);font-size:18px">Vedica Shield</strong>
+                <strong style="font-size:22px">${aScore}/100</strong>
+                <span class="muted">Latest backup · ${aud.backup_at ? stamp(aud.backup_at) : "Unverified"}</span>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0">
+                ${Object.entries(aud.modules || {}).map(([name,on]) => `<span class="pill">${escapeHtml(name)} · ${on?"On":"Off"}</span>`).join("")}
+              </div>
+              ${history ? `<p class="muted">${history.deadline ? "Shield timer ends " + stamp(history.deadline) : "No active Shield timer"}. Use /security in Discord to review emergency controls.</p>
+              <details><summary style="cursor:pointer">Recent incidents &amp; backups (${history.events.length})</summary>
+                ${history.events.map(e=>`<div style="border-top:1px solid var(--border);padding:12px 0">
+                  <strong>#${Number(e.id)} · ${escapeHtml(e.kind)}</strong> · ${stamp(e.at)}
+                  <div class="muted">${escapeHtml(String(e.detail).replace(/<t:([0-9]+):[a-zA-Z]>/g,(_,t)=>new Date(Number(t)*1000).toLocaleString()))}</div></div>`).join("") || "No recent events."}
+              </details>` : ""}
+            </div>
             <div class="surface-card" style="padding:18px 20px;">
               <div class="section-title-bar" style="margin-bottom:10px;">
                 <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
@@ -4060,7 +4079,7 @@
                 <button id="ovFixLeaksBtn" class="btn sm primary" type="button" ${aud.can_apply && Number(aud.fixable_count || 0) > 0 ? "" : "disabled"}>${Number(aud.fixable_count || 0) > 0 ? `Auto-Fix ${Number(aud.fixable_count)} Leak(s)` : "No Auto-Fixable Leaks"}</button>
               </div>
               <div class="card-grid" style="margin-bottom:12px;">
-                ${finds.length ? finds.slice(0, 6).map(f => `
+                ${finds.length ? finds.map(f => `
                   <div class="subcard" style="padding:12px 14px;">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
                       <span class="pill mod" style="${f.severity === "critical" ? "background:rgba(248,113,113,0.18);color:#fecaca;" : (f.severity === "high" ? "background:rgba(251,191,36,0.18);color:var(--amber);" : "")}">${escapeHtml(String(f.severity || "info").toUpperCase())}</span>

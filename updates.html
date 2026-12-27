@@ -410,6 +410,20 @@
   <script>
     const UPDATES = [
       {
+        num: 13,
+        date: "2026-12-27",
+        title: "Vedica Shield — Security scans, incident reports and emergency lockdown",
+        summary: "Release #13 brings server health checks and incident response together in a private /security panel. The bot update is in testing.",
+        tags: ["Security", "Commands", "Dashboard"],
+        points: [
+          "<strong>Security score.</strong> Run <code>/security</code> or <code>v.shield</code> to see a score out of 100. Choose Run scan for prioritized fixes covering permissions, role hierarchy, inactive defenses and outdated backups.",
+          "<strong>Emergency lockdown.</strong> Server owners and Extra Owners can confirm a 15, 30 or 60 minute pause on invites and server DMs. Discord lifts the pause automatically. Existing channel permissions stay intact.",
+          "<strong>Incident timeline.</strong> Review Anti-Nuke responses, raid activity and recovery results. Shield shows up to 100 events from the past 30 days.",
+          "<strong>Backup controls.</strong> Choose daily or weekly snapshots in Shield. Automatic rotation now preserves manual and imported backups. If all slots are protected, free a slot before the next run.",
+          "<strong>Dashboard.</strong> See the Shield score alongside module status and backup age. Server owners, Extra Owners and administrators can review the ten latest events."
+        ]
+      },
+      {
         num: 12,
         date: "2026-12-26",
         title: "A new look for Vedica and an interactive dashboard demo",
@@ -637,7 +651,7 @@
               </div>
               <p class="tl-sum">${u.summary}</p>
               <button class="tl-toggle" type="button" aria-expanded="${isLatest ? "true" : "false"}">${isLatest ? "Hide notes" : "Show notes"}</button>
-              <p><a href="#release-${u.num}">Permanent link</a> · <a href="/docs${u.num===11?'#whitelist':''}">Read guide →</a></p>
+              <p><a href="#release-${u.num}">Permanent link</a> · <a href="/docs${u.num===13?'#shield':u.num===11?'#whitelist':''}">Read guide →</a></p>
               ${u.num===11?'<a href="/demo"><img src="/assets/studio.png" width="700" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px" alt="Try the Whitelist Studio demo"></a>':''}
               <ul class="tl-points">${u.points.map(p => `<li>${p}</li>`).join("")}</ul>
             </div>
