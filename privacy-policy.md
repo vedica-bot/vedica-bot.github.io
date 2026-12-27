@@ -1,11 +1,21 @@
 # Privacy Policy — Vedica Discord Bot
 
 **Effective Date:** November 29, 2026  
-**Last Updated:** December 6, 2026
+**Last Updated:** December 27, 2026
 
 This Privacy Policy explains what data **Vedica** ("the Bot") collects when invited to or used on Discord or its optional Web Dashboard, why that data is needed, how it is protected, and how server administrators or users can manage or request deletion of stored records.
 
 ---
+
+## Analytics and your choices
+
+**Website analytics are optional and off by default.** [Allow or decline analytics](https://vedicabot.vercel.app/privacy-policy#analytics) at any time. Declining has no effect on login, purchases, the website or bot features. We honor Global Privacy Control and Do Not Track. We keep your preference locally until changed or cleared. With permission we use a random browser ID for up to 30 days and a visit ID that resets after 30 minutes of inactivity or 24 hours. Turning measurement off clears these IDs and stops new website events.
+
+We estimate visitor counts and duration from page names, times, visible-tab activity, referral categories, browser families, device classes, invite clicks, successful logins and dashboard opens. Analytics exclude full referrers, URL queries, fragments and field contents.
+
+**Separate bot and purchase metrics.** We measure joins, removals, guided setup runs, public command names, types, outcomes, error categories, timing, uptime and resource use to improve reliability. A keyed server code measures activity and retention. Analytics exclude Discord user IDs, messages, DMs, command arguments, authentication tokens and raw errors. Optional signed Razorpay notifications are processed in Supabase to count captured payments, retaining only a hashed reference, event type and time. We do not connect browser IDs to Discord accounts, server codes or payments.
+
+**Access and retention.** Vercel processes web requests and derives a short-lived rate-limit code from the network address. Supabase processes and stores analytics. Raw IP addresses are excluded from analytics tables. Providers may keep separate operational logs. The private dashboard is restricted to the bot owner. Public counters and optional private Discord reports contain totals only. We do not use analytics for advertising. Daily cleanup removes raw events and inactive sessions after 35 days by default (configurable from 31 to 90 days, plus time to next cleanup), including events received before withdrawal. Rate codes expire after one minute and are removed during cleanup. Grouped statistics without browser or server identifiers may remain indefinitely. Discord channel retention applies to reports. Contact support below for removal requests.
 
 ## 1. Data We Collect & Store
 
@@ -33,8 +43,8 @@ Vedica also maintains a global `app_emojis.json` file containing only the Bot's 
 
 ## 2. What We Do Not Collect
 
-- Permanent archives of ordinary server chat history, command execution histories, or private direct messages (DMs).
-- Real-world names, street addresses, payment cards, or billing information.
+- Permanent archives of ordinary server chat history, per-user command histories, or private direct messages (DMs).
+- Payment card numbers or banking credentials. Razorpay processes payments.
 - Any message contents inside `data/vedica_backups.db` server structure snapshots.
 
 ---
@@ -63,7 +73,7 @@ Stored data is used **strictly** to operate Vedica's features inside the Discord
 
 ## 6. Data Security & Retention
 
-- Configuration files and `data/vedica_backups.db` are stored solely in Vedica's hosting environment (`data/`) and kept only as long as needed for server operations.
+- Configuration and backup records are kept on the bot host or configured Supabase storage for server operations.
 - Ticket HTML transcripts, moderation logs, EventLogger records, and security embeds posted in Discord channels are governed by the server's own Discord channel permissions and retention practices.
 
 ---

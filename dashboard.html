@@ -2150,7 +2150,7 @@
       .wl-rail { position: static; }
       .wl-action-grid, .wl-audit-grid { grid-template-columns: 1fr; }
     }
-  </style><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+  </style><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
 </head><body class="page-dashboard">
 <header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" aria-current="page" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" aria-current="page" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
 
@@ -2387,11 +2387,11 @@
         { name: "delete_days", placeholder: "1", optional: true },
         { name: "reason", placeholder: "Spam cleanup", optional: true }
       ] },
-      { mod: "Moderation", cmd: "lock", aliases: ["lockdown"], access: "staff", accessLabel: "Channel Control", desc: "Lock a text channel so @everyone cannot send messages.", args: [
+      { mod: "Moderation", cmd: "lock", aliases: ["lockdown"], access: "staff", accessLabel: "Channel Control + Manage Roles", desc: "Lock a text channel. You and Vedica need Manage Roles there.", args: [
         { name: "channel", placeholder: "#general", optional: true },
         { name: "reason", placeholder: "Raid protection", optional: true }
       ] },
-      { mod: "Moderation", cmd: "unlock", aliases: ["unlockdown"], access: "staff", accessLabel: "Channel Control", desc: "Unlock a previously locked text channel.", args: [
+      { mod: "Moderation", cmd: "unlock", aliases: ["unlockdown"], access: "staff", accessLabel: "Channel Control + Manage Roles", desc: "Unlock a text channel. You and Vedica need Manage Roles there.", args: [
         { name: "channel", placeholder: "#general", optional: true },
         { name: "reason", placeholder: "Issue resolved", optional: true }
       ] },
@@ -2869,13 +2869,15 @@
       try {
         const hostParam = new URLSearchParams(window.location.search).get("host") || "";
         const cleaned = hostParam.trim().replace(/\/+$/, "");
-        if (/^https?:\/\/[^/\s]+/i.test(cleaned)) return cleaned;
+        if (["localhost", "127.0.0.1"].includes(location.hostname) &&
+            /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(cleaned)) return cleaned;
       } catch (_) {}
       return DEFAULT_API_BASE;
     }
 
     const API_BASE = resolveApiBase();
 
+    let completedDiscordLogin = false;
     (function captureAuthTokenFromHash() {
       try {
         if (!window.location.hash) return;
@@ -2883,6 +2885,7 @@
         const tok = hashParams.get("token");
         if (tok) {
           sessionStorage.setItem(TOKEN_KEY, tok);
+          completedDiscordLogin = true;
           history.replaceState(null, "", window.location.pathname + window.location.search);
         }
       } catch (_) {}
@@ -3253,6 +3256,7 @@
     async function loadGuild() {
       if (!state.guildId) return;
       state.guildData = await api(`/api/guild/${state.guildId}`);
+      window.dispatchEvent(new Event("vedica-dashboard"));
       renderServerStage();
     }
 
@@ -7366,6 +7370,10 @@
       }
       try {
         const statusData = await api("/api/status");
+        if (statusData.user && completedDiscordLogin) {
+          completedDiscordLogin = false;
+          window.dispatchEvent(new Event("vedica-login"));
+        }
         state.status = statusData;
         state.csrf = statusData.csrf_token || "";
         if (!statusData.user && state.token) {
@@ -7618,7 +7626,9 @@
     }
     document.getElementById("openSiteBugBtn").onclick = openSiteBugModal;
     document.getElementById("closeSiteBugBtn").onclick = () => { document.getElementById("siteBugBackdrop").style.display = "none"; };
-    const dashboardReady = bootDashboard(false);
+    const dashboardReady = new Promise(resolve => {
+      document.addEventListener("DOMContentLoaded", () => resolve(bootDashboard(false)), {once:true});
+    });
     async function openLinkedReport() {
       if (!["#report", "#bugreport"].includes(location.hash)) return;
       history.replaceState(null, "", location.pathname + location.search);

@@ -68,6 +68,16 @@
   }
   if(el('serversV')){
     status().then(s=>{
+      if(Number.isSafeInteger(s.command_total) && el('commandsV')){
+        el('commandsV').textContent=s.command_total.toLocaleString();
+        el('commandsLabel').textContent='Commands since tracking began';
+      }
+      if(Number.isSafeInteger(s.uptime_seconds) && el('uptimeV')){
+        const minutes=Math.floor(s.uptime_seconds/60);
+        el('uptimeV').textContent=minutes>=1440?Math.floor(minutes/1440)+'d '+Math.floor(minutes/60%24)+'h':
+          minutes>=60?Math.floor(minutes/60)+'h '+minutes%60+'m':minutes+'m';
+        el('uptimeLabel').textContent='Current uptime';
+      }
       if(Number.isInteger(s.guild_count)){
         el('serversV').textContent=s.guild_count.toLocaleString();
         el('serverLabel').textContent='Connected servers';

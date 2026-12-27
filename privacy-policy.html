@@ -118,7 +118,7 @@
       gap: 12px;
       font-size: 14px;
     }
-  </style><link rel="stylesheet" href="/site.css"><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+  </style><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
 </head><body class="page-privacy-policy">
 <header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
 
@@ -126,8 +126,26 @@
     
     <article class="card">
       <div class="badge">Vedica Discord Bot • Legal</div>
-      <h1>Privacy Policy</h1><nav aria-label="On this page" class="vtoc"><a href="#part-1">1. Data We Collect &amp; Store</a><a href="#part-2">2. Information We Do Not Collect</a><a href="#part-3">3. Transient Processing, HTML Transcripts &amp; Web Dashboard OAuth2</a><a href="#part-4">4. Data Sharing &amp; Third Parties</a><a href="#sessions">Dashboard and purchases</a><a href="#retention">5. Retention</a><a href="#part-5">6. Children's Privacy</a><a href="#part-6">7. Contact &amp; Updates</a></nav><p>In brief, Vedica uses Discord IDs, configuration and moderation records to operate server features. Layout backups exclude chat history. Ticket transcripts can contain messages.</p>
-      <p class="meta">Effective Date: November 29, 2026 &bull; Last updated: December 26, 2026</p>
+      <h1>Privacy Policy</h1><nav aria-label="On this page" class="vtoc"><a href="#analytics">Analytics choices</a><a href="#part-1">1. Data We Collect &amp; Store</a><a href="#part-2">2. Information We Do Not Collect</a><a href="#part-3">3. Transient Processing, HTML Transcripts &amp; Web Dashboard OAuth2</a><a href="#part-4">4. Data Sharing &amp; Third Parties</a><a href="#sessions">Dashboard and purchases</a><a href="#retention">5. Retention</a><a href="#part-5">6. Children's Privacy</a><a href="#part-6">7. Contact &amp; Updates</a></nav><p>In brief, Vedica uses Discord IDs, configuration and moderation records to operate server features. Layout backups exclude chat history. Ticket transcripts can contain messages.</p>
+      <p class="meta">Effective Date: November 29, 2026 &bull; Last updated: December 27, 2026</p>
+      <section id="analytics">
+        <h2>Analytics and your choices</h2>
+        <div class="vpanel">
+          <strong>Optional website analytics are off by default.</strong>
+          <p>Allow measurement to help us understand which guides people use and where setup gets difficult. Declining does not affect access, login, purchases or bot features. You can change this choice here from any page’s footer.</p>
+          <div class="vrow" style="flex-wrap:wrap">
+            <button type="button" class="vbtn" data-analytics-choice="yes">Allow analytics</button>
+            <button type="button" class="vbtn" data-analytics-choice="no">Turn analytics off</button>
+          </div>
+          <p role="status" id="analytics-state">Off unless you opt in.</p>
+        </div>
+        <p><strong>If you opt in,</strong> we count page visits, visible-tab activity, invite clicks, successful dashboard sign-ins and server dashboard opens. We receive the page name, time, broad referral category, device class and browser family. We exclude URL parameters, fragments, full referrer addresses and dashboard field values. Visitor counts and session duration are estimates.</p>
+        <p>The site stores your choice locally until you change it or clear site data. It uses a random browser ID that rotates after 30 days and a visit ID that resets after 30 minutes of inactivity or 24 hours. Choosing off clears these IDs and stops new website events. We also respect Global Privacy Control and Do Not Track. Previously received events expire on the schedule below.</p>
+        <p><strong>Bot operations are measured separately.</strong> To maintain reliability and improve features, we count server joins, removals, guided setup runs, public command names, command type, outcomes, error categories, timing, uptime and resource usage. A keyed code represents each server to measure activity and retention. Analytics exclude Discord user IDs, chat and DM contents, command arguments, authentication tokens and exception text.</p>
+        <p><strong>Payments and attribution.</strong> If enabled, Razorpay sends a signed payment notification to Supabase to confirm a purchase. Analytics retain only the time, event type and a hashed reference to prevent double counting. We do not link website identifiers to Discord accounts, server codes or payment records. An invite click does not prove an installation.</p>
+        <p><strong>Storage and access.</strong> Vercel processes web requests and uses the network address to make a short-lived rate-limit code. Supabase processes and stores analytics. Raw IP addresses are excluded from analytics tables. Hosting providers may keep separate operational logs. Detailed reports require bot-owner access. Public counters and optional private Discord reports show totals only. We do not use analytics for advertising.</p>
+        <p><strong>Retention.</strong> Daily cleanup removes raw events and inactive sessions after 35 days by default (configurable from 31 to 90 days, plus the time until the next cleanup). Rate-limit codes expire after one minute and are cleared during cleanup. Grouped statistics without browser or server identifiers may be kept indefinitely. Discord report retention depends on the receiving channel. Contact support below about removal or privacy questions.</p>
+      </section>
 
       <p>This Privacy Policy explains what data <strong>Vedica</strong> ("the Bot") collects when invited to or used on Discord or its optional Web Dashboard, why that data is needed, how it is protected, and how you can manage or request removal of stored records.</p>
 
@@ -153,8 +171,8 @@
 
       <h2 id="part-2">2. Information We Do Not Collect</h2>
       <ul>
-        <li>Ordinary server chat logs, command execution history archives, or private direct messages (DMs).</li>
-        <li>Real-world names, physical addresses, payment details, or billing records.</li>
+        <li>Permanent archives of ordinary server chat, per-user command histories or private direct messages (DMs).</li>
+        <li>Payment card numbers or banking credentials. Razorpay handles payment processing.</li>
         <li>Any server chat messages inside <code>data/vedica_backups.db</code> server layout snapshots.</li>
       </ul>
 
