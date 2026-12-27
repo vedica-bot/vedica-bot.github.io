@@ -1,2 +1,628 @@
-Both sides contain identical content; keep either side verbatim.
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compare Free and Plus · Vedica</title><meta name="description" content="Compare Vedica server limits, monthly and yearly prices and Plus activation steps.">
+<link rel="canonical" href="https://vedicabot.vercel.app/premium"><link rel="icon" href="/assets/vedica-logo.png">
+<meta property="og:type" content="website"><meta property="og:url" content="https://vedicabot.vercel.app/premium"><meta property="og:title" content="Compare Free and Plus · Vedica">
+<meta property="og:description" content="Compare Vedica server limits, monthly and yearly prices and Plus activation steps."><meta property="og:image" content="https://vedicabot.vercel.app/assets/vedica-promo-poster.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#070a12">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Compare Free and Plus \u00b7 Vedica", "url": "https://vedicabot.vercel.app/premium", "description": "Compare Vedica server limits, monthly and yearly prices and Plus activation steps.", "isPartOf": {"@type": "WebSite", "name": "Vedica", "url": "https://vedicabot.vercel.app/"}}</script>
+<style>
+    :root {
+      --bg: #070a10;
+      --surface: #0c111a;
+      --card: #101622;
+      --card-hover: #141c2b;
+      --border: rgba(148, 163, 184, 0.14);
+      --border-cyan: rgba(34, 211, 238, 0.42);
+      --cyan: #22d3ee;
+      --emerald: #10b981;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(880px 380px at 18% 0%, rgba(34, 211, 238, 0.09), transparent 62%),
+        radial-gradient(640px 320px at 84% 8%, rgba(16, 185, 129, 0.06), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      background: rgba(7, 10, 16, 0.96);
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .brand-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+      color: #041018;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav a {
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.02);
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.18s var(--ease), color 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+    .nav a:hover { border-color: var(--border-cyan); color: #fff; }
+    .nav a.active {
+      border-color: var(--border-cyan);
+      background: rgba(34, 211, 238, 0.12);
+      color: #ecfeff;
+    }
+    .nav a.cta {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      border-color: transparent;
+      color: #041018;
+      font-weight: 700;
+    }
+
+    .wrap {
+      flex: 1;
+      width: 100%;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 52px 20px 80px;
+      animation: fadeUp 0.35s var(--ease) both;
+    }
+    .hero {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-cyan);
+      background: rgba(34, 211, 238, 0.09);
+      color: var(--cyan);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: clamp(30px, 4.5vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+    .hero p {
+      margin: 0 auto;
+      max-width: 560px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .plan {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 28px;
+      border-radius: 20px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      transition: transform 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+    .plan.featured {
+      border-color: var(--border-cyan);
+      background: linear-gradient(180deg, rgba(34, 211, 238, 0.07) 0%, var(--card) 42%);
+    }
+    .plan.featured:hover {
+      transform: translateY(-2px);
+      border-color: var(--cyan);
+    }
+    .plan-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .plan-name {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.live {
+      border-color: rgba(16, 185, 129, 0.45);
+      background: rgba(16, 185, 129, 0.1);
+      color: #6ee7b7;
+    }
+    .pill.soon {
+      border-color: rgba(148, 163, 184, 0.28);
+      background: rgba(148, 163, 184, 0.06);
+      color: #cbd5e1;
+    }
+    .plan-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+
+    .toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 12px;
+      background: rgba(7, 10, 16, 0.72);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+    .toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 10px;
+      border-radius: 8px;
+      font: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.18s var(--ease), color 0.18s var(--ease);
+    }
+    .toggle button.active {
+      background: rgba(34, 211, 238, 0.16);
+      color: #ecfeff;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 4px;
+    }
+    .price {
+      font-size: 40px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+    }
+    .period {
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .billing-note {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin: 0 0 22px;
+      min-height: 18px;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 14px;
+      color: #e2e8f0;
+    }
+    .features li .check {
+      flex-shrink: 0;
+      margin-top: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .plan.upcoming .features li {
+      color: var(--muted);
+    }
+    .plan.upcoming .features li .check {
+      background: rgba(148, 163, 184, 0.12);
+      color: var(--muted);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      font: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: transform 0.15s var(--ease), filter 0.18s var(--ease), border-color 0.18s var(--ease);
+    }
+    .btn.primary {
+      background: linear-gradient(135deg, #22d3ee, #38bdf8);
+      border-color: transparent;
+      color: #041018;
+    }
+    .btn.primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .note {
+      margin-top: 24px;
+      padding: 14px 18px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.06);
+      border: 1px solid rgba(16, 185, 129, 0.22);
+      color: #cbd5e1;
+      font-size: 13.5px;
+      text-align: center;
+    }
+    .note strong { color: #6ee7b7; }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(2, 6, 12, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      padding: 24px;
+      border-radius: 18px;
+      background: var(--card);
+      border: 1px solid var(--border-cyan);
+      animation: fadeUp 0.22s var(--ease) both;
+    }
+    .modal h2 { margin: 0 0 6px; font-size: 20px; }
+    .modal p { margin: 0 0 16px; color: var(--muted); font-size: 13.5px; }
+    .summary-box {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(7, 10, 16, 0.75);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      padding: 28px 20px 44px;
+      border-top: 1px solid var(--border);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style><script src="https://checkout.razorpay.com/v1/checkout.js" defer></script><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script><script defer src="/christmas.js"></script>
+</head><body class="page-premium">
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/docs">Docs</a><a aria-current="page" href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/commands">Commands</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+
+  
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Vedica Subscriptions</span>
+      <h1>Upgrade your server when you're ready</h1>
+      <p>Start with Vedica Plus for extra limits and polish. Vedica Pro is on the way with deeper customization and automation.</p>
+    </section>
+
+    <section class="grid">
+      <article class="plan"><div class="plan-top"><h2 class="plan-name">Free</h2></div><p class="plan-desc">Protect your server and get your first workflows running.</p><div class="price-row"><span class="price">₹0</span></div><ul class="features"><li>3 YouTube channels</li><li>25 AutoResponder rules</li><li>8 ticket types</li><li>Anti-Nuke, AutoMod and quarantine</li></ul><a class="vbtn" href="/#invite">Add to Discord</a></article>
+      <article class="plan featured">
+        <div class="plan-top">
+          <h2 class="plan-name">Vedica Plus</h2>
+          <span class="pill live">Available Now</span>
+        </div>
+        <p class="plan-desc">A clean starter upgrade for growing servers that want more room and priority support.</p>
+
+        <div class="toggle" role="tablist" aria-label="Billing period">
+          <button id="btnMonthly" class="active" type="button" role="tab" aria-selected="true">Monthly</button>
+          <button id="btnYearly" type="button" role="tab" aria-selected="false">Yearly · Save 16%</button>
+        </div>
+
+        <div class="price-row">
+          <span id="plusPrice" class="price">&#8377;99</span>
+          <span id="plusPeriod" class="period">/ month</span>
+        </div>
+        <p id="plusNote" class="billing-note">~$1 USD / month &bull; Secure checkout via Razorpay</p>
+
+        <ul class="features">
+          <li><span class="check">&#10003;</span><span>15 YouTube channels</span></li><li>✓　75 AutoResponder rules</li><li>✓　20 ticket types</li><li>✓　Priority support and Plus role</li></ul>
+
+        <button id="buyPlusBtn" class="btn primary" type="button">Buy Vedica Plus</button><a href="/refund-policy">Refund &amp; cancellation policy</a>
+      </article>
+
+      <!-- Vedica Pro (Coming Soon) -->
+      <article class="plan upcoming">
+        <div class="plan-top">
+          <h2 class="plan-name">Vedica Pro</h2>
+          <span class="pill soon">Coming Soon</span>
+        </div>
+        <p class="plan-desc">Built for large communities that want full branding, deeper automation, and top-tier limits.</p>
+
+        <div class="price-row" style="margin-top: 22px;">
+          <span class="price" style="color: var(--muted);">TBD</span>
+        </div>
+        <p class="billing-note">Planned features and pricing may change.</p>
+
+        <ul class="features">
+          <li><span class="check">+</span><span>Custom bot profile &amp; branding per server</span></li>
+          <li><span class="check">+</span><span>Expanded automation &amp; multi-panel workflows</span></li>
+          <li><span class="check">+</span><span>Extended log history &amp; exports</span></li>
+          <li><span class="check">+</span><span>Everything inside Vedica Plus</span></li>
+        </ul>
+
+        <button class="btn" type="button" disabled>Coming Soon</button>
+      </article>
+    </section>
+
+    <div class="note">
+      <strong>Core security stays free forever.</strong> Anti-Nuke, AutoMod, Quarantine, Kick/Ban, and <code>/help</code> remain 100% free for every server.
+    </div>
+  <details class="vfaq"><summary>What does yearly billing save?</summary><p>₹999 for a year saves ₹189 compared with twelve ₹99 purchases.</p></details><details class="vfaq"><summary>How do I activate Plus?</summary><p>Choose your server or enter its ID. After payment, open a private support ticket with the server ID and payment ID so Team Vedica can confirm activation.</p></details><details class="vfaq"><summary>Does my purchase renew automatically?</summary><p>This checkout takes a single payment for the selected term. Contact support about renewal or cancellation.</p></details></main>
+
+  <div id="buyModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <h2 id="modalTitle">Upgrade to Vedica Plus</h2>
+      <p id="modalDesc">Enter your Discord Server ID below to open the secure Razorpay checkout popup.</p>
+      <div id="modalSummary" class="summary-box">Plan: Vedica Plus (Monthly — ₹99 / ~$1 per month)</div>
+      <div id="modalForm">
+        <select hidden id="guildV" aria-label="Choose managed server"><option value="">Enter a server ID manually</option></select><label for="serverIdInput" style="display:block;font-size:12.5px;font-weight:600;color:#cbd5e1;margin-bottom:6px;">Discord Server ID</label>
+        <input id="serverIdInput" type="text" inputmode="numeric" maxlength="22" placeholder="e.g. 1578748268299423855" style="width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:rgba(7,10,16,0.85);color:#f1f5f9;font:inherit;font-size:14px;margin-bottom:10px;" />
+        <div id="modalError" style="display:none;color:#fda4af;font-size:12.5px;margin-bottom:10px;"></div>
+        <div class="modal-actions">
+          <button id="proceedPayBtn" class="btn primary" type="button">Continue to Payment</button>
+          <button id="closeModalBtn" class="btn" type="button" style="max-width: 110px;">Close</button>
+        </div>
+      </div>
+      <div id="modalSuccess" style="display:none;">
+        <div class="summary-box" style="border-color:rgba(16,185,129,0.45);background:rgba(16,185,129,0.08);">
+          <strong style="color:#6ee7b7;">Payment verified. Open a private support ticket with the IDs below to confirm activation.</strong><br />
+          <span id="receiptText" style="font-size:13px;color:#e2e8f0;"></span>
+        </div>
+        <div class="modal-actions">
+          <a class="btn primary" href="https://discord.gg/PqX3YXfh3g" target="_blank" rel="noopener noreferrer">Open Support Server</a>
+          <button id="doneModalBtn" class="btn" type="button" style="max-width: 110px;">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  
+
+  <script>
+    const btnMonthly = document.getElementById("btnMonthly");
+    const btnYearly = document.getElementById("btnYearly");
+    const plusPrice = document.getElementById("plusPrice");
+    const plusPeriod = document.getElementById("plusPeriod");
+    const plusNote = document.getElementById("plusNote");
+    const buyPlusBtn = document.getElementById("buyPlusBtn");
+    const buyModal = document.getElementById("buyModal");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const doneModalBtn = document.getElementById("doneModalBtn");
+    const proceedPayBtn = document.getElementById("proceedPayBtn");
+    const serverIdInput = document.getElementById("serverIdInput");
+    const modalSummary = document.getElementById("modalSummary");
+    const modalError = document.getElementById("modalError");
+    const modalForm = document.getElementById("modalForm");
+    const modalSuccess = document.getElementById("modalSuccess");
+    const modalDesc = document.getElementById("modalDesc");
+    const receiptText = document.getElementById("receiptText");
+
+    let billing = "monthly";
+
+    function showErr(msg) {
+      modalError.textContent = msg || "";
+      modalError.style.display = msg ? "block" : "none";
+    }
+
+    function setBilling(mode) {
+      billing = mode;
+      const isMonthly = mode === "monthly";
+      btnMonthly.classList.toggle("active", isMonthly);
+      btnYearly.classList.toggle("active", !isMonthly);
+      btnMonthly.setAttribute("aria-selected", String(isMonthly));
+      btnYearly.setAttribute("aria-selected", String(!isMonthly));
+      if (isMonthly) {
+        plusPrice.textContent = "₹99";
+        plusPeriod.textContent = "/ month";
+        plusNote.textContent = "~$1 USD / month • Secure checkout via Razorpay";
+        modalSummary.textContent = "Plan: Vedica Plus (Monthly — ₹99 / ~$1 per month)";
+      } else {
+        plusPrice.textContent = "₹999";
+        plusPeriod.textContent = "/ year";
+        plusNote.textContent = "~$10 USD / year — save ~15% • Secure checkout via Razorpay";
+        modalSummary.textContent = "Plan: Vedica Plus (Yearly — ₹999 / ~$10 per year)";
+      }
+    }
+
+    function openBuyModal() {
+      showErr("");
+      modalForm.style.display = "block";
+      modalSuccess.style.display = "none";
+      modalDesc.textContent = "Enter your Discord Server ID below to open the secure Razorpay checkout popup.";
+      buyModal.classList.add("open");
+      setTimeout(() => serverIdInput.focus(), 60);
+    }
+
+    function closeBuyModal() {
+      buyModal.classList.remove("open");
+    }
+
+    async function startCheckout() {
+      showErr("");
+      const serverId = (serverIdInput.value || "").trim();
+      if (!/^\d{15,22}$/.test(serverId)) {
+        showErr("Please enter a valid numeric Discord Server ID (15–22 digits).");
+        return;
+      }
+      if (typeof window.Razorpay !== "function") {
+        showErr("Razorpay checkout script failed to load. Please refresh and try again.");
+        return;
+      }
+
+      proceedPayBtn.disabled = true;
+      proceedPayBtn.textContent = "Starting checkout...";
+      try {
+        const res = await fetch("/api/create-order", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ server_id: serverId, plan: billing }),
+        });
+        const order = await res.json();
+        if (!res.ok || !order.order_id) {
+          throw new Error(order.error || "Unable to create order.");
+        }
+
+        const rzp = new window.Razorpay({
+          key: order.key_id,
+          amount: order.amount,
+          currency: order.currency,
+          name: "Vedica",
+          description: order.label,
+          order_id: order.order_id,
+          theme: { color: "#22d3ee" },
+          notes: { discord_server_id: serverId, plan: billing },
+          handler: async function (payment) {
+            try {
+              const vRes = await fetch("/api/verify-payment", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  razorpay_order_id: payment.razorpay_order_id,
+                  razorpay_payment_id: payment.razorpay_payment_id,
+                  razorpay_signature: payment.razorpay_signature,
+                  server_id: serverId,
+                }),
+              });
+              const vData = await vRes.json();
+              if (!vRes.ok || !vData.verified) {
+                throw new Error(vData.error || "Payment verification failed.");
+              }
+              modalForm.style.display = "none";
+              modalSuccess.style.display = "block";
+              modalDesc.textContent = "Share this Payment ID in our Support Server if your server isn't activated right away.";
+              receiptText.textContent = `Server ID: ${serverId} • Payment ID: ${vData.payment_id}`;
+            } catch (err) {
+              showErr(err.message || "Could not verify payment.");
+            }
+          },
+        });
+        rzp.on("payment.failed", (resp) => {
+          showErr(resp?.error?.description || "Payment was cancelled or failed.");
+        });
+        rzp.open();
+      } catch (err) {
+        showErr(err.message || "Checkout error. Please try again.");
+      } finally {
+        proceedPayBtn.disabled = false;
+        proceedPayBtn.textContent = "Continue to Payment";
+      }
+    }
+
+    btnMonthly.addEventListener("click", () => setBilling("monthly"));
+    btnYearly.addEventListener("click", () => setBilling("yearly"));
+    buyPlusBtn.addEventListener("click", openBuyModal);
+    closeModalBtn.addEventListener("click", closeBuyModal);
+    doneModalBtn.addEventListener("click", closeBuyModal);
+    proceedPayBtn.addEventListener("click", startCheckout);
+    buyModal.addEventListener("click", (e) => {
+      if (e.target === buyModal) closeBuyModal();
+    });
+  </script>
+  
+
+<footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span><label>Seasonal effects <select id="seasonV"><option value="auto">Auto</option><option value="off">Off</option><option value="on">On</option></select></label></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
+<div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
+<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
 </body></html>
