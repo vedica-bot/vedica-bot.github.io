@@ -61,35 +61,12 @@
   }
   const relay='https://a71h9mc65p.apps.bot-hosting.cloud';
   async function status(token){
-    const res=await fetch(token ? relay+'/api/status' : '/api/stats',{cache:'no-store',credentials:'omit',
+    const res=await fetch(relay+'/api/status',{cache:'no-store',credentials:'omit',
       headers: token?{Authorization:'Bearer '+token}:{},signal:AbortSignal.timeout(7000)});
     if(!res.ok)throw Error('Status unavailable');
     return res.json();
   }
-  if(el('serversV')){
-    status().then(s=>{
-      if(Number.isSafeInteger(s.command_total) && el('commandsV')){
-        el('commandsV').textContent=s.command_total.toLocaleString();
-        el('commandsLabel').textContent='Commands since tracking began';
-      }
-      if(Number.isSafeInteger(s.uptime_seconds) && el('uptimeV')){
-        const minutes=Math.floor(s.uptime_seconds/60);
-        el('uptimeV').textContent=minutes>=1440?Math.floor(minutes/1440)+'d '+Math.floor(minutes/60%24)+'h':
-          minutes>=60?Math.floor(minutes/60)+'h '+minutes%60+'m':minutes+'m';
-        el('uptimeLabel').textContent='Current uptime';
-      }
-      if(Number.isInteger(s.guild_count)){
-        el('serversV').textContent=s.guild_count.toLocaleString();
-        el('serverLabel').textContent='Connected servers';
-      }
-      if(Number.isInteger(s.member_count)){
-        el('pingV').textContent=s.member_count.toLocaleString();
-        el('pingLabel').textContent='Server memberships';
-      }else if(Number.isInteger(s.latency_ms)){
-        el('pingV').textContent=s.latency_ms+' ms';
-        el('pingLabel').textContent='Discord gateway';
-      }
-    }).catch(()=>{}); // Static labels remain when the bot is offline.
+  if(el('profileV') && el('authorizeV') && el('permissionsV')){
     const permissions={1:'Kick members',2:'Ban members',3:'Administrator',4:'Manage channels',5:'Manage server',6:'Add reactions',7:'View audit log',10:'View channels',11:'Send messages',13:'Manage messages',14:'Embed links',15:'Attach files',16:'Read message history',18:'External emojis',27:'Manage nicknames',28:'Manage roles',29:'Manage webhooks',34:'Manage threads',38:'Send in threads',40:'Timeout members'};
     const preset=el('profileV'), invite=el('authorizeV');
     const boxes=Object.entries(permissions).map(([bit,label])=>check(label,el('permissionsV'),1n<<BigInt(bit)));
