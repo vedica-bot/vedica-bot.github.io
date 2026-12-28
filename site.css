@@ -63,7 +63,7 @@ button,select,summary{cursor:pointer}
 .orbV span:nth-of-type(1){right:0;top:14%}
 .orbV span:nth-of-type(2){left:0;bottom:27%}
 .orbV span:last-child{bottom:10%;right:8%}
-.statsV{display:grid;grid-template-columns:repeat(3,1fr);background:linear-gradient(110deg,#101b2b,#0e1120);border:1px solid #a9c6ff24;border-radius:22px;padding:25px 0;text-align:center}
+.statsV{display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(110deg,#101b2b,#0e1120);border:1px solid #a9c6ff24;border-radius:22px;padding:25px 0;text-align:center}
 .statsV div+div{border-left:1px solid #ffffff19}
 .statsV strong{display:block;font-size:29px}
 .statsV span{display:block;margin-top:6px;color:#abbaD4;font-size:13px}
@@ -130,7 +130,7 @@ a.vcard:hover{transform:translateY(-3px);border-color:#66dcff}
 .heroV{padding:48px 0 32px;text-align:center}.heroV p{margin:0 auto 24px;font-size:16px}.heroV h1{font-size:clamp(39px,11.8vw,68px);margin:22px 0 16px}.heroV .vrow{justify-content:center;gap:8px}.heroV .vbtn{padding:10px 13px;min-height:47px}
 .orbV{margin-top:35px;width:min(80%,355px)}.orbV span:nth-of-type(1){right:-6%}.orbV span:nth-of-type(2){left:-7%}
 .skyV:before{background:linear-gradient(#070a12 20%,#070a1222 65%,#070a12),url(/assets/vedica-banner.jpg) center/cover}
-.statsV{grid-template-columns:1fr;row-gap:18px;padding:20px 0}.statsV div+div{border-left:0;border-top:1px solid #ffffff19;padding-top:18px}.statsV strong{font-size:24px}
+.statsV{grid-template-columns:1fr 1fr;row-gap:22px}.statsV div:nth-child(3){border:0}.statsV strong{font-size:24px}
 .vblock,.basic{padding-block:44px}.vpanel,.vcard{padding:18px}
 .vbar .dashV{display:none}.vbar .vbtn{font-size:12px;padding:9px 11px}.vbar .vbrand{font-size:20px}.vbrand img{width:33px}
 .vend>div:first-child{width:100%}.vend>div{min-width:120px}
