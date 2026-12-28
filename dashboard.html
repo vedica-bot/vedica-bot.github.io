@@ -2152,6 +2152,7 @@
     }
   </style><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script>
 <link rel="stylesheet" href="/interior.css">
+<link rel="stylesheet" href="/dashboard.css">
 </head><body class="page-dashboard">
 <header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/commands">Commands</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/docs">Documentation</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" aria-current="page" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" aria-current="page" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
 
@@ -2159,12 +2160,12 @@
     
 
     <h1 class="vhV">Server dashboard</h1><section class="workspace-bar">
-      <div class="seg-group" role="tablist" aria-label="Dashboard mode">
-        <button id="viewServersBtn" class="seg-btn active" type="button">Manage Servers</button>
+      <div class="seg-group" role="group" aria-label="Workspace links">
+        <button id="viewServersBtn" class="seg-btn active" type="button">My servers</button>
         <a class="seg-btn" href="/docs" style="text-decoration:none;">Documentation</a>
       </div>
       <div class="workspace-right">
-        <button id="openSiteBugBtn" class="btn" type="button">Report a Bug</button>
+        <button id="openSiteBugBtn" class="btn" type="button">Report a bug</button>
         <div id="dashAuthControls" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;"></div>
       </div>
     </section>
@@ -2180,19 +2181,20 @@
                 <div id="sideGuildName" class="guild-meta-name">Select Server</div>
                 <div id="sideGuildSub" class="guild-meta-sub">-- members</div>
               </div>
-              <span id="sideScorePill" class="pill mod">0%</span>
+              <span title="Setup coverage" id="sideScorePill" class="pill mod">0%</span>
             </div>
             <div style="display:flex;gap:6px;">
               <button id="backServersBtn" class="btn sm" style="flex:1;" type="button">&larr; All Servers</button>
-              <button id="reloadGuildBtn" class="btn sm" type="button">&#x21bb;</button>
+              <button aria-label="Reload server settings" title="Reload server settings" id="reloadGuildBtn" class="btn sm" type="button">&#x21bb;</button>
             </div>
           </div>
 
           <div class="field" style="min-width:0;">
-            <label for="quickGuildSelect">Switch Server</label>
+            <label for="quickGuildSelect">Server</label>
             <select id="quickGuildSelect"></select>
           </div>
 
+          <label class="modulePicker">Module<select id="modulePicker"></select></label>
           <nav id="srvSideNav" class="srv-nav" aria-label="Server modules">
             <button class="srv-nav-btn active" data-srv-tab="overview" type="button">
               <span class="srv-nav-left"><svg class="nav-icon" viewBox="0 0 24 24"><path d="M12 20V10"></path><path d="M18 20V4"></path><path d="M6 20v-4"></path></svg><span>Overview</span></span>
@@ -2259,7 +2261,7 @@
           </nav>
         </aside>
 
-        <main id="srvTabContent" style="min-width:0;"></main>
+        <main id="srvTabContent" style="min-width:0;" tabindex="-1"></main>
       </div>
     </section>
 
@@ -3019,7 +3021,7 @@
       commandsView.classList.toggle("hidden", state.view !== "commands");
     }
 
-    viewServersBtn?.addEventListener("click", () => setMainView("servers"));
+    viewServersBtn?.addEventListener("click", () => { setMainView("servers"); if (state.guildId) showAllServersGrid(); });
     viewCommandsBtn?.addEventListener("click", () => setMainView("commands"));
 
     function renderDashboardAuth() {
@@ -3050,11 +3052,11 @@
 
       dashAuthControls.innerHTML = `
         <div class="user-chip">
-          <img src="${escapeHtml(s.user.avatar_url || "")}" alt="" />
+          ${s.user.avatar_url ? '<img src="' + escapeHtml(s.user.avatar_url) + '" alt="" />' : '<span class="profileInitial" aria-hidden="true">' + escapeHtml(Array.from(s.user.username || "V")[0].toUpperCase()) + '</span>'}
           <span>${escapeHtml(s.user.username)}</span>
         </div>
         <button id="topAllServersBtn" class="btn sm" type="button">All Servers</button>
-        <button id="topLogoutBtn" class="btn sm" type="button">Logout</button>
+        <button id="topLogoutBtn" class="btn sm" type="button">Sign out</button>
       `;
 
       document.getElementById("topAllServersBtn").onclick = () => {
@@ -3094,6 +3096,7 @@
 
     function renderServerStage() {
       const s = state.status;
+      document.querySelector(".shell").classList.toggle("guest", !s?.user);
       if (!s) {
         guildWorkspace.classList.add("hidden");
         serverPickerStage.classList.remove("hidden");
@@ -3144,11 +3147,24 @@
         guildWorkspace.classList.add("hidden");
         serverPickerStage.classList.remove("hidden");
         serverPickerStage.innerHTML = `
-          <div class="auth-hero-card loginSplitV"><div>
-            <img style="margin:auto;max-width:68px" src="/assets/vedica-logo.png" width="68" height="68" alt=""><h2>Manage your Discord servers</h2><p class="muted" style="margin:12px auto 25px;max-width:49ch">Discord shares your profile and server list so Vedica can show servers you manage. Configure protection, logs and community tools in one place.</p><div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
-              <a class="btn discord" href="${escapeHtml(authLoginUrl())}">Sign in with Discord &rarr;</a>
-              <a href="/demo" class="btn">Try the demo</a><button id="heroExploreCmdBtn" class="btn" type="button">Browse commands</button>
-            </div></div><a href="/demo"><img src="/assets/studio.png" alt="Open the interactive Whitelist Studio demo">Explore the demo →</a>
+          <div class="loginScene">
+            <div class="loginCopy">
+              <div class="dashKicker">Vedica dashboard</div>
+              <h2>Manage your Discord servers.</h2>
+              <p>Set up protection, review incidents and manage your community from one place.</p>
+              <div class="loginActions">
+                <a class="btn discord" href="${escapeHtml(authLoginUrl())}">
+                  <svg width="21" height="18" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 9 1l.6 1.5h4.8L15 1l4 1q4 5 4 13l-5 3-2-2 2-1.5Q12 17 6 14.5L8 16l-2 2-5-3Q1 7 5 2M8 8a2 2.4 0 1 0 .01 0m8 0a2 2.4 0 1 0 .01 0"/></svg>
+                  Sign in with Discord
+                </a>
+                <a href="/demo" class="btn">Try the demo &rarr;</a>
+              </div>
+              <small>Discord shares your profile and server list so Vedica can show the servers you manage.</small>
+            </div>
+          </div>
+          <div class="guestLinks"><a href="/docs#quick-setup">Setup guide &rarr;</a>
+            <button id="heroExploreCmdBtn" class="btn" type="button">Browse commands</button>
+            <a href="/contact">Get support &rarr;</a>
           </div>
         `;
         const heroBtn = document.getElementById("heroExploreCmdBtn");
@@ -3170,14 +3186,18 @@
       const invitable = s.invitable_guilds || [];
 
       serverPickerStage.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;">
-          <div>
-            <h2 style="margin:0 0 4px;">Your Servers (${active.length})</h2>
-            <div class="muted">Signed in as <strong>${escapeHtml(s.user.username)}</strong> &mdash; choose a server below to open its management panel.</div>
+        <div class="pickerTitle">
+          <div><div class="dashKicker">Server dashboard</div>
+            <h2>Your servers</h2><p>Signed in as <strong>${escapeHtml(s.user.username)}</strong>. Choose a server to manage its settings.</p>
           </div>
-          <button id="refreshServersBtn" class="btn" type="button">&#x21bb; Refresh Servers</button>
+          <button id="refreshServersBtn" class="btn" type="button">&#x21bb; Refresh servers</button>
         </div>
-
+        <div class="pickerTools">
+          <input type="search" id="filterServers" aria-label="Search servers" placeholder="Search by name or server ID">
+          <select id="sortServers" aria-label="Sort servers"><option value="default">Default order</option><option value="name">Name A to Z</option><option value="members">Most members</option></select>
+        </div>
+        <p id="matchSummary" role="status"></p>
+        <h3 class="serverGroup">Connected (${active.length})</h3>
         <div class="server-grid">
           ${active.map(g => `
             <div class="server-card">
@@ -3187,15 +3207,15 @@
                   <div class="guild-meta-name">${escapeHtml(g.name)}</div>
                   <div class="guild-meta-sub">${Number(g.member_count || 0)} members &bull; Prefix: <code>${escapeHtml(g.prefix || "v.")}</code></div>
                 </div>
-                <span class="pill mod">${Number(g.security_score || 0)}%</span>
+                <span class="coverage">Setup ${Number(g.security_score || 0)}%</span>
               </div>
-              <button class="btn primary select-srv-btn" data-gid="${escapeHtml(g.id)}" type="button">Manage Server &rarr;</button>
+              <button class="btn primary select-srv-btn" data-gid="${escapeHtml(g.id)}" type="button">Manage server &rarr;</button>
             </div>
           `).join("") || `<div class="notice">No servers found yet with both Vedica present and your Manage permissions. Add Vedica to a server below!</div>`}
         </div>
 
         ${invitable.length ? `
-          <h3 style="margin:28px 0 6px;">Add Vedica to Your Other Servers (${invitable.length})</h3>
+          <h3 class="serverGroup">Add Vedica to another server (${invitable.length})</h3>
           <div class="server-grid">
             ${invitable.map(g => `
               <div class="server-card dim">
@@ -3206,13 +3226,38 @@
                     <div class="guild-meta-sub">${g.owner ? "Server Owner" : "Manage Server Access"}</div>
                   </div>
                 </div>
-                <a class="btn" href="${escapeHtml(safeExternalUrl(g.invite_url))}" target="_blank" rel="noopener noreferrer">+ Add Vedica &rarr;</a>
+                <a class="btn" href="${escapeHtml(safeExternalUrl(g.invite_url))}" target="_blank" rel="noopener noreferrer">Add Vedica &rarr;</a>
               </div>
             `).join("")}
           </div>
         ` : ""}
       `;
 
+      const search = document.getElementById("filterServers");
+      const sort = document.getElementById("sortServers");
+      const groups = Array.from(serverPickerStage.querySelectorAll(".server-grid"), (grid, index) => {
+        const data = index ? invitable : active;
+        return {grid, items: Array.from(grid.querySelectorAll(".server-card"), (card, n) => ({card, guild:data[n]}))};
+      });
+      function filterServers() {
+        const term = search.value.trim().toLowerCase();
+        let matches = 0;
+        for (const {grid, items} of groups) {
+          const sorted = items.slice();
+          if (sort.value === "name") sorted.sort((a,b) => a.guild.name.localeCompare(b.guild.name));
+          if (sort.value === "members") sorted.sort((a,b) => (b.guild.member_count || 0) - (a.guild.member_count || 0));
+          let shown = 0;
+          for (const {guild,card} of sorted) {
+            card.hidden = !guild.name.toLowerCase().includes(term) && !String(guild.id).includes(term);
+            if (!card.hidden) shown++;
+            grid.append(card);
+          }
+          grid.hidden = grid.previousElementSibling.hidden = Boolean(term && !shown);
+          matches += shown;
+        }
+        document.getElementById("matchSummary").textContent = !term ? "" : matches ? matches + (matches === 1 ? " matching server" : " matching servers") : "No matches. Try a different name or ID.";
+      }
+      search.oninput = sort.onchange = filterServers;
       document.getElementById("refreshServersBtn").onclick = async () => {
         try {
           const refreshed = await api("/api/guilds/refresh", { method: "POST" });
@@ -3281,6 +3326,7 @@
 
       document.querySelectorAll("#srvSideNav .srv-nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.srvTab === state.srvTab);
+        btn.setAttribute("aria-current", btn.dataset.srvTab === state.srvTab ? "page" : "false");
       });
 
       const sec = g.security || {};
@@ -3334,12 +3380,22 @@
         showToast(err.message);
       }
     });
+    const modulePicker = document.getElementById("modulePicker");
+    const moduleButtons = Array.from(document.querySelectorAll("#srvSideNav [data-srv-tab]"));
+    for (const button of moduleButtons) {
+      modulePicker.add(new Option(button.querySelector(".srv-nav-left").textContent.trim(),button.dataset.srvTab));
+    }
+    modulePicker.onchange = () => moduleButtons.find(b => b.dataset.srvTab === modulePicker.value)?.click();
+
     document.getElementById("srvSideNav").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-srv-tab]");
       if (!btn) return;
       state.srvTab = btn.dataset.srvTab;
       renderGuildSidebar();
       renderActiveGuildTab();
+      if (document.getElementById("srvTabContent").getBoundingClientRect().top < 70) {
+        document.getElementById("srvTabContent").scrollIntoView({block:"start"});
+      }
     });
 
     function channelOptions(selectedId, channels) {
@@ -3382,6 +3438,7 @@
     function renderActiveGuildTab() {
       const g = state.guildData;
       if (!g) return;
+      modulePicker.value = state.srvTab;
       const host = document.getElementById("srvTabContent");
       if (host) {
         host.classList.remove("vedica-tab-enter");
@@ -3406,7 +3463,7 @@
       else if (state.srvTab === "notifications") renderNotifications(g);
 
       const meta = TAB_HERO_META[state.srvTab];
-      if (host && meta && !host.querySelector(".vedica-page-hero")) {
+      if (host && meta && state.srvTab !== "overview" && !host.querySelector(".vedica-page-hero")) {
         const hero = document.createElement("div");
         hero.className = "vedica-page-hero";
         hero.innerHTML = `
@@ -3871,7 +3928,7 @@
           <div class="cc-head-left">
             ${avatarBadgeHtml(g.name, g.icon_url)}
             <div>
-              <h2 class="cc-head-title">${escapeHtml(g.name)}</h2>
+              <div class="dashKicker">Server overview</div><h2 class="cc-head-title">${escapeHtml(g.name)}</h2>
               <div class="cc-head-meta">
                 <span>ID: <code>${escapeHtml(g.id)}</code></span>
                 <span>&bull;</span>
@@ -3881,7 +3938,7 @@
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button id="ovCopyIdBtn" class="btn sm" type="button">Copy ID</button>
-            <button id="ovLaunchWizardBtn" class="btn sm primary" type="button">+ Setup Wizard</button>
+            <button id="ovLaunchWizardBtn" class="btn sm primary" type="button">Setup wizard &rarr;</button>
           </div>
         </div>
 

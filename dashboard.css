@@ -1,0 +1,130 @@
+/* Workspace surfaces */
+body.page-dashboard {
+  --bg:#090d16;--surface:#0d131f;--card:#121a28;--card-hover:#172338;
+  --border:#263246;--border-strong:#364760;--text:#f5f7fc;--muted:#a9b7ce;
+  --cyan:#92b6ff;--vedica-grad:#416ff0;--emerald:#5edbb0;
+}
+.page-dashboard .shell {width:100%;margin:0 auto;max-width:1550px;font:14px/1.55 Inter,system-ui,sans-serif}
+.page-dashboard .workspace-bar {margin:0;background:transparent!important;border:0;border-radius:0;padding:14px 3.5%!important;gap:12px;flex-wrap:wrap}
+.workspace-bar .seg-group {background:none;border:0;padding:0;gap:12px}
+.workspace-bar .seg-btn,.workspace-bar .seg-btn.active {box-shadow:none;background:none;border:0;color:#afc1dd;font-weight:550;padding:8px 0}
+.workspace-bar .seg-btn.active {color:#f5f7fc}
+.workspace-bar .seg-btn:hover {color:white}
+.profileInitial {display:grid;place-items:center;background:#203b70;color:#dceaff;border-radius:50%;width:26px;height:26px;font-size:13px}
+.user-chip span:last-child {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.user-chip {max-width:220px}
+.page-dashboard .shell .btn {font-family:inherit;font-weight:550;border-radius:8px;min-height:38px;box-shadow:none}
+.page-dashboard .shell .btn.sm {min-height:32px}
+.shell .btn.primary,.shell .btn.discord {background:#3866ed!important;color:#fff!important;border:1px solid #527aff!important}
+.shell .btn.primary:hover:not(:disabled),.shell .btn.discord:hover {background:#4977fa!important;transform:none}
+.shell .btn:not(.primary):not(.danger):not(.discord) {background:#151e2c!important;border:1px solid #30405a!important;color:#e1ebff!important}
+.shell .btn:not(.primary):not(.danger):not(.discord):hover:not(:disabled) {background:#1c2b43!important;border-color:#58739d!important}
+.shell :is(input,select,textarea,button,a):focus-visible {outline:2px solid #8fb3ff!important;outline-offset:2px}
+.shell :is(input,select,textarea) {min-width:0;max-width:100%;font-family:inherit}
+.shell .muted {color:var(--muted)}
+.shell [hidden],.workspace-bar #topAllServersBtn,.guest .workspace-bar .seg-group {display:none!important}
+.shell.guest .workspace-bar {justify-content:flex-end}
+.shell.guest:has(.loginScene) .workspace-bar {display:none}
+.page-dashboard .vfoot {margin-top:0}
+.dashKicker,.shell .vedica-page-eyebrow {color:var(--cyan)!important;letter-spacing:.13em;text-transform:uppercase;font-size:11px!important;font-weight:650;background:none!important;border:none!important;padding:0!important}
+#serverPickerStage {width:min(1180px,93%);max-width:none;padding:36px 0 90px;min-height:63vh}
+#serverPickerStage:has(.loginScene) {padding:0;width:100%}
+.loginScene {background:linear-gradient(90deg,#090d16 1%,transparent 60%),url(/assets/lookout.svg) center/cover;min-height:clamp(500px,42vw,650px);display:grid;align-items:center}
+.loginCopy {width:min(1180px,91%);margin:auto;padding:52px 0}
+.page-dashboard .loginCopy h2 {font-size:clamp(46px,4.7vw,74px);line-height:1.06;letter-spacing:-.055em;margin:16px 0 22px;max-width:14ch;text-wrap:balance}
+.loginCopy p {font-size:18px;max-width:44ch;line-height:1.6;color:#c3cfe1}
+.loginActions,.guestLinks,.pickerTitle,.pickerTools {display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.loginActions {margin:30px 0 18px}
+.shell .loginActions .btn {min-height:48px;padding-inline:19px;font-size:15px;gap:10px;text-decoration:none}
+.loginCopy small {display:block;max-width:51ch;color:#a2b1cb;font-size:13px}
+.guestLinks {justify-content:center;gap:36px;padding:24px 0 40px;font-size:14px}
+.shell .guestLinks #heroExploreCmdBtn.btn {background:none!important;border:0!important;color:var(--cyan)!important;font:inherit}
+.pickerTitle {justify-content:space-between}
+.page-dashboard .pickerTitle h2 {font-size:clamp(36px,4vw,54px);line-height:1.08;margin:12px 0}
+.pickerTitle p,#matchSummary {color:var(--muted);margin:0}
+.pickerTools {margin:32px 0 16px}
+#filterServers,#sortServers {background:#0e1624;border:1px solid #32415b;color:white;border-radius:9px;padding:0 16px;height:46px;font:inherit}
+#filterServers {flex:1}
+#filterServers::placeholder {color:#99a8c1}
+.serverGroup {font-size:19px;letter-spacing:-.03em;margin:36px 0 16px}
+#serverPickerStage .server-grid {grid-template-columns:repeat(auto-fill,minmax(min(335px,100%),1fr));gap:16px}
+#serverPickerStage .server-card {padding:22px;border:1px solid var(--border);border-radius:14px;background:var(--card);box-shadow:none;gap:24px;opacity:1;transition:border-color .15s}
+#serverPickerStage .server-card:hover {border-color:#49699b;transform:none}
+.server-card .guild-ava,.cc-head .guild-ava {width:48px;height:48px;border-radius:13px;background:#203b70;color:#c6dcff}
+.guild-meta-name {letter-spacing:-.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.server-card .guild-meta-name {font-size:16px}
+.guild-meta-sub,.coverage {font-size:12px;color:#acbdd8}
+.coverage {color:#b6cdff;white-space:nowrap}
+.server-card .btn {width:100%}
+#guildWorkspace.dash-shell {grid-template-columns:260px minmax(0,1fr)!important;border-top:1px solid var(--border)}
+#guildWorkspace .dash-sidebar {top:74px!important;min-height:0;height:calc(100dvh - 74px);max-height:none;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#303d51 transparent;padding:18px 14px 34px!important}
+#guildWorkspace .active-guild-card {background:none!important;border:0!important;padding:0 0 14px!important}
+#guildWorkspace .srv-nav-sec {color:#8fa1be!important;margin:10px 0 4px;font-size:10px!important}
+#srvSideNav .srv-nav-btn {font:500 14px Inter!important;padding:11px 12px!important;color:#bac7de!important}
+#srvSideNav .srv-nav-btn.active {background:#192e55!important;box-shadow:none!important;border-color:#284573!important;color:white!important}
+#srvSideNav .srv-nav-btn.active .nav-icon {color:#97baff}
+.modulePicker {display:none}
+#srvTabContent {width:100%;overflow-wrap:anywhere}
+#srvTabContent .vedica-page-title,.page-dashboard .cc-head-title {font-size:clamp(26px,2.6vw,38px)!important;letter-spacing:-.045em!important;font-weight:600!important}
+#srvTabContent .vedica-page-sub {font-size:15px!important;line-height:1.6}
+.cc-head,.cc-head-left,.cc-head-meta {flex-wrap:wrap;min-width:0}
+.cc-head-left>div {min-width:0}
+.cc-head {margin-bottom:24px}
+.cc-head-meta {color:var(--muted)}
+#srvTabContent .cc-kpi-strip {border:1px solid var(--border);border-radius:13px;gap:0;background:#101825;margin-bottom:22px}
+.cc-kpi-strip .cc-kpi {border:none;border-radius:0;background:none;box-shadow:none;padding:20px}
+.cc-kpi+.cc-kpi {border-left:1px solid var(--border)}
+.cc-kpi .cc-kpi-val {font:600 28px Inter;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cc-kpi .cc-kpi-lbl {color:#afbed6;letter-spacing:.02em;text-transform:none;font-size:13px}
+#srvTabContent :is(.cc-mod,.cc-ring-card,.surface-card) {background:var(--card)!important;border-color:var(--border)!important;border-radius:13px!important;box-shadow:none!important}
+#srvTabContent :is(.kv-cell,.subcard) {background:#0d1421!important}
+.cc-mod .cc-mod-title {font-size:16px;letter-spacing:-.02em}
+.cc-mod .cc-mod-desc {font-size:13px;color:var(--muted);line-height:1.6}
+#srvTabContent .cc-mod:hover {transform:none;border-color:#43577a!important}
+#srvTabContent .cc-mod-top {flex-wrap:wrap}
+#srvTabContent .cc-bento,#srvTabContent .cc-deck {gap:14px}
+#srvTabContent .surface-card,#srvTabContent .subcard,#srvTabContent .field {min-width:0}
+@media(max-width:1180px){
+  #srvTabContent .cc-bento {grid-template-columns:minmax(0,1fr)}
+  #srvTabContent .cc-kpi-strip {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cc-kpi-strip .cc-kpi:nth-child(3) {border-left:0}
+}
+@media(max-width:960px){
+  #guildWorkspace.dash-shell {grid-template-columns:minmax(0,1fr)!important}
+  #guildWorkspace .dash-sidebar {display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;position:static;min-height:0;height:auto;overflow:visible;padding:16px!important;border-right:0!important}
+  #guildWorkspace .active-guild-card {grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:0!important}
+  #guildWorkspace .dash-sidebar .field {margin:0}
+  #srvSideNav {display:none}
+  .modulePicker {display:grid;gap:6px;color:var(--muted);font-size:12px;min-width:0}
+  #modulePicker,#quickGuildSelect {width:100%;height:42px;border-radius:8px;background:#151e2d;color:white;border:1px solid #344563;padding:0 9px}
+  .loginScene {background-position:62% center}
+}
+@media(max-width:760px){
+  .page-dashboard .workspace-bar {padding:10px 4%!important}
+  .workspace-bar .workspace-right,#dashAuthControls {flex-wrap:wrap;gap:8px}
+  .workspace-bar .seg-group {display:none}
+  .workspace-bar .user-chip {max-width:140px;overflow:hidden}
+  .workspace-bar .workspace-right {width:100%;justify-content:space-between}
+  .loginScene {background:linear-gradient(0deg,#090d16,transparent 12%,transparent 235px,#090d16 315px),url(/assets/lookout.svg) 85% bottom/765px auto no-repeat;padding-bottom:285px;min-height:0}
+  .loginCopy {padding:54px 0 0;text-align:center}
+  .page-dashboard .loginCopy h2 {font-size:clamp(38px,9vw,52px);margin-inline:auto}
+  .loginCopy p,.loginCopy small {margin-inline:auto}
+  .loginCopy p {font-size:16px}
+  .loginActions,.guestLinks {justify-content:center;gap:10px}
+  .shell .loginActions .btn {padding-inline:12px;font-size:14px}
+  .guestLinks {font-size:13px;gap:4px}
+  #serverPickerStage {width:91%;padding:26px 0 50px}
+  #filterServers,#sortServers {flex-basis:100%;width:100%}
+  #srvTabContent {padding:20px 14px 46px!important}
+  #guildWorkspace .active-guild-card .guild-id-row {width:100%;min-width:0}
+  #guildWorkspace .active-guild-card>div:last-child {width:100%}
+  #serverPickerStage .server-card {padding:16px}
+  .server-card .guild-meta-sub {font-size:11px}
+  .cc-kpi-strip .cc-kpi {padding:14px 10px}
+  .cc-kpi .cc-kpi-val {font-size:22px}
+  .cc-head-left .guild-ava {display:none}
+  #srvTabContent .cc-quick-links {grid-template-columns:1fr 1fr}
+  #srvTabContent .surface-card {padding:16px}
+  #srvTabContent .field {max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){#srvTabContent.vedica-tab-enter {animation:none!important}}
