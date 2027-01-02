@@ -2354,7 +2354,7 @@
         { name: "duration", placeholder: "1d" },
         { name: "reason", placeholder: "Spamming", optional: true }
       ] },
-      { mod: "Moderation", cmd: "untimeout", aliases: ["uto", "unmute"], access: "staff", accessLabel: "Untimeout Whitelist", desc: "Remove an active Discord timeout from a member.", args: [
+      { mod: "Moderation", cmd: "untimeout", aliases: ["rto", "unmute"], access: "staff", accessLabel: "Untimeout Whitelist", desc: "Remove an active Discord timeout from a member.", args: [
         { name: "member", placeholder: "@user" },
         { name: "reason", placeholder: "Timeout lifted", optional: true }
       ] },
@@ -3579,7 +3579,7 @@
       const actions = settings.actions || [];
       root.innerHTML = `<h2>Moderation</h2>
         ${settings.preferences ? `<div class="subcard" id="modSettings">
-        <p>Moderator confirmations are private by default. Public confirmations show only “Action completed.” Timeout removals always show the result and reason in the command channel.</p>
+        <p>Public confirmations reply in the command channel by default. Moderation receipts can show the member, moderator and public reason. Other actions show a brief confirmation. Turn this off for private replies. Timeout removals always appear in the channel.</p>
         <label><input type="checkbox" name="public" ${settings.preferences.public?"checked":""}> Public confirmations</label>
         <h3>Member notifications</h3>
         ${["warn","timeout","kick","ban","quarantine"].map(k => `<label style="margin-right:14px"><input type="checkbox" name="${k}" ${settings.preferences[k]?"checked":""}> ${k}</label>`).join("")}</div>` : ""}
@@ -7805,5 +7805,5 @@
 <div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/#demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
 <div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
 <div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
-<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
+<div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2027 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
 </body></html>
