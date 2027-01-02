@@ -2150,11 +2150,15 @@
       .wl-rail { position: static; }
       .wl-action-grid, .wl-audit-grid { grid-template-columns: 1fr; }
     }
+      .vedica-save {position:fixed!important;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:12px;width:min(94vw,570px);border:1px solid #48637d;border-radius:14px;padding:14px 17px;background:#132035;box-shadow:0 12px 50px #02070dcc}
+    .vedica-save strong {flex:1;overflow-wrap:anywhere;max-height:90px;overflow:auto;font-size:14px;color:white}
+    .editing-settings {padding-bottom:145px}
+    @media(max-width:600px){.vedica-save {flex-wrap:wrap;gap:8px}.vedica-save strong{flex-basis:100%}.vedica-save button {flex:1;min-height:44px}.surface-card,.subcard,.field{min-width:0}.surface-card :is(input,textarea,select){max-width:100%;font-size:16px}}
   </style><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script>
 <link rel="stylesheet" href="/interior.css">
 <link rel="stylesheet" href="/dashboard.css">
 </head><body class="page-dashboard">
-<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/commands">Commands</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/docs">Documentation</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" aria-current="page" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" aria-current="page" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/commands">Commands</a><a href="/premium">Premium</a><a href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/docs">Documentation</a><a href="/#demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" aria-current="page" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" aria-current="page" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
 
   <div class="shell">
     
@@ -2289,12 +2293,12 @@
       <div id="catBar" class="cat-bar"></div>
 
       <div class="summary-strip">
-        <div id="countSummary">Showing all commands</div>
+        <div id="countSummary" role="status">Showing all commands</div>
         <div class="seg-group" role="group" aria-label="Access filter">
           <button class="seg-btn active" data-access="all" type="button">All Access</button>
           <button class="seg-btn" data-access="everyone" type="button">Everyone</button>
           <button class="seg-btn" data-access="staff" type="button">Staff / Whitelist</button>
-          <button class="seg-btn" data-access="owner" type="button">Owner</button>
+          <button class="seg-btn" data-access="owner" type="button">Server Owner</button>
         </div>
       </div>
 
@@ -2315,8 +2319,9 @@
     </div>
   </div>
 
+  <script src="/command-data.js"></script><script src="/command-search.js"></script>
   <script>
-    const COMMANDS = [
+    const COMMANDS = window.VedicaDirectory.dashboard([
       // Manage & Setup
       { mod: "Manage & Setup", cmd: "access", aliases: ["perms", "whitelist", "panel", "acl"], access: "owner", accessLabel: "Owner / Extra Owner", desc: "Open Vedica Access Control to manage Extra Owners, Trusted Admins, and 16 command/module whitelists.", args: [] },
       { mod: "Manage & Setup", cmd: "setup", aliases: ["su", "setup run"], access: "staff", accessLabel: "Admin / Extra Owner", desc: "Auto-configure Quarantine isolation, log channels, Anti-Nuke backup snapshot, and health diagnostics.", args: [] },
@@ -2361,14 +2366,14 @@
         { name: "member", placeholder: "@user" },
         { name: "reason", placeholder: "Mind the rules", optional: true }
       ] },
-      { mod: "Moderation", cmd: "warnings", aliases: ["warns"], access: "staff", accessLabel: "Warn Whitelist", desc: "View active recorded warnings for a member.", args: [
+      { mod: "Moderation", cmd: "warnings list", prefixName: "warnings", aliases: ["warns"], access: "staff", accessLabel: "Warn Whitelist", desc: "View active recorded warnings for a member.", args: [
         { name: "member", placeholder: "@user", optional: true }
       ] },
-      { mod: "Moderation", cmd: "delwarn", aliases: ["dw", "rmwarn"], access: "staff", accessLabel: "Warn Whitelist", desc: "Delete a specific warning by its numeric ID.", args: [
+      { mod: "Moderation", cmd: "warnings remove", prefixName: "delwarn", aliases: ["dw", "rmwarn"], access: "staff", accessLabel: "Warn Whitelist", desc: "Delete a specific warning by its numeric ID.", args: [
         { name: "member", placeholder: "@user" },
         { name: "warn_id", placeholder: "1" }
       ] },
-      { mod: "Moderation", cmd: "clearwarns", aliases: ["cw"], access: "staff", accessLabel: "Warn Whitelist", desc: "Clear all recorded warnings for a member.", args: [
+      { mod: "Moderation", cmd: "warnings clear", prefixName: "clearwarns", aliases: ["cw"], access: "staff", accessLabel: "Warn Whitelist", desc: "Clear all recorded warnings for a member.", args: [
         { name: "member", placeholder: "@user" }
       ] },
       { mod: "Moderation", cmd: "warnrule", aliases: ["warnrules", "wr"], access: "staff", accessLabel: "Warn + Manage Server", desc: "List configured automatic warn-escalation rules.", args: [] },
@@ -2471,7 +2476,7 @@
         { name: "member", placeholder: "@user" },
         { name: "reason", placeholder: "Suspicious activity", optional: true }
       ] },
-      { mod: "Quarantine", cmd: "quarantine remove", aliases: ["q rm", "q del"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Release a quarantined member and restore their backed-up roles.", args: [
+      { mod: "Quarantine", cmd: "quarantine remove", aliases: ["q rm", "q del", "unquarantine", "uq", "unq"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Release a quarantined member and restore their backed-up roles.", args: [
         { name: "member", placeholder: "@user" },
         { name: "reason", placeholder: "Appeal approved", optional: true }
       ] },
@@ -2480,10 +2485,6 @@
         { name: "quarantine_role", placeholder: "@Quarantined", optional: true }
       ] },
       { mod: "Quarantine", cmd: "quarantine status", aliases: ["q st"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "View Quarantine role health, unlocked channel count, and isolated user count.", args: [] },
-      { mod: "Quarantine", cmd: "unquarantine", aliases: ["uq", "unq"], access: "staff", accessLabel: "Quarantine + Manage Roles", desc: "Quick shortcut to release a quarantined member and restore roles.", args: [
-        { name: "member", placeholder: "@user" },
-        { name: "reason", placeholder: "Cleared by staff", optional: true }
-      ] },
 
       // AutoResponder
       { mod: "AutoResponder", cmd: "autoresponder", aliases: ["ar"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Open AutoResponder Studio to manage triggers interactively.", args: [] },
@@ -2509,11 +2510,12 @@
       { mod: "AutoResponder", cmd: "autoresponder clear", aliases: ["ar clear"], access: "staff", accessLabel: "AutoResponder + Manage Guild", desc: "Delete every configured autoresponder trigger in the server.", args: [] },
 
       // Tickets (Dashboard-managed types & panels; in-Discord controls + /close & /delete shortcuts)
-      { mod: "Tickets", cmd: "close", aliases: ["cl"], access: "everyone", accessLabel: "Opener or Staff", desc: "Auto-detect and close the current or chosen ticket, archive HTML transcript, and post Reopen/Delete buttons.", args: [
+      { mod: "Tickets", cmd: "ticket panel", prefixName: "ticket", aliases: [], access: "everyone", accessLabel: "Opener or Staff", desc: "Open controls for this ticket.", args: [] },
+      { mod: "Tickets", cmd: "ticket close", prefixName: "close", aliases: ["cl"], access: "everyone", accessLabel: "Opener or Staff", desc: "Auto-detect and close the current or chosen ticket, archive HTML transcript, and post Reopen/Delete buttons.", args: [
         { name: "channel", placeholder: "#ticket-0001", optional: true },
         { name: "reason", placeholder: "Resolved cleanly", optional: true }
       ] },
-      { mod: "Tickets", cmd: "delete", aliases: ["del"], access: "staff", accessLabel: "Ticket Staff", desc: "Auto-detect ticket, archive final HTML transcript, and permanently delete the channel.", args: [
+      { mod: "Tickets", cmd: "ticket delete", prefixName: "delete", aliases: ["del"], access: "staff", accessLabel: "Ticket Staff", desc: "Auto-detect ticket, archive final HTML transcript, and permanently delete the channel.", args: [
         { name: "channel", placeholder: "#ticket-0001", optional: true },
         { name: "reason", placeholder: "Cleaned up", optional: true }
       ] },
@@ -2582,7 +2584,7 @@
       { mod: "Giveaway", cmd: "giveaway end", aliases: ["gw e"], access: "staff", accessLabel: "Manage Server", desc: "End an active giveaway early and pick winner(s) right away.", args: [
         { name: "message_id", placeholder: "770beea8" }
       ] },
-      { mod: "Giveaway", cmd: "giveaway reroll", aliases: ["gw rr"], access: "staff", accessLabel: "Manage Server", desc: "Draw replacement winner(s) from an ended giveaway.", args: [
+      { mod: "Giveaway", cmd: "giveaway reroll", aliases: ["gw rr", "reroll", "greroll"], access: "staff", accessLabel: "Manage Server", desc: "Draw replacement winner(s) from an ended giveaway.", args: [
         { name: "message_id", placeholder: "770beea8" },
         { name: "winners", placeholder: "1", optional: true }
       ] },
@@ -2591,10 +2593,6 @@
       ] },
       { mod: "Giveaway", cmd: "giveaway fix", aliases: ["gw refresh", "gw sync"], access: "staff", accessLabel: "Manage Server", desc: "Re-sync buttons on a giveaway card or finalize an overdue draw.", args: [
         { name: "giveaway_id", placeholder: "770beea8" }
-      ] },
-      { mod: "Giveaway", cmd: "reroll", aliases: ["greroll"], access: "staff", accessLabel: "Manage Server", desc: "Shortcut command to reroll an ended giveaway by ID (or reply).", args: [
-        { name: "giveaway_id", placeholder: "770beea8", optional: true },
-        { name: "winners", placeholder: "1", optional: true }
       ] },
 
       // Security & Logs
@@ -2668,10 +2666,10 @@
       { mod: "Staff Tools", cmd: "sticky toggle", aliases: ["stick toggle"], access: "staff", accessLabel: "Channel Control", desc: "Pause or resume sticky message reposts in a channel.", args: [
         { name: "channel", placeholder: "#trading", optional: true }
       ] },
-      { mod: "Staff Tools", cmd: "snipe", aliases: [], access: "staff", accessLabel: "Channel Control", desc: "View a recently deleted message captured in the current channel (1-10).", args: [
+      { mod: "Staff Tools", cmd: "snipe deleted", prefixName: "snipe", aliases: [], access: "staff", accessLabel: "Channel Control", desc: "View a recently deleted message captured in the current channel (1-10).", args: [
         { name: "index", placeholder: "1", optional: true }
       ] },
-      { mod: "Staff Tools", cmd: "editsnipe", aliases: ["esnipe", "es"], access: "staff", accessLabel: "Channel Control", desc: "View a recently edited message (before & after) in the current channel.", args: [
+      { mod: "Staff Tools", cmd: "snipe edited", prefixName: "editsnipe", aliases: ["esnipe", "es"], access: "staff", accessLabel: "Channel Control", desc: "View a recently edited message (before & after) in the current channel.", args: [
         { name: "index", placeholder: "1", optional: true }
       ] },
 
@@ -2789,7 +2787,6 @@
       { mod: "Utility", cmd: "afk", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Set your AFK status & auto-reply notice when pinged.", args: [
         { name: "reason", placeholder: "Grabbing food", optional: true }
       ] },
-      { mod: "Utility", cmd: "ping", aliases: ["latency"], access: "everyone", accessLabel: "Everyone", desc: "Check Vedica's WebSocket latency and response time.", args: [] },
       { mod: "Utility", cmd: "botstats", aliases: ["stats", "botinfo"], access: "everyone", accessLabel: "Everyone", desc: "View Vedica's live health, runtime, cache footprint, codebase, and latency graph.", args: [] },
       { mod: "Utility", cmd: "userinfo", aliases: ["ui", "whois"], access: "everyone", accessLabel: "Everyone", desc: "Display member join date, account creation date, ID, and roles.", args: [
         { name: "member", placeholder: "@user", optional: true }
@@ -2802,7 +2799,6 @@
         { name: "question", placeholder: "\"Best game?\"" },
         { name: "options", placeholder: "Valorant, CS2, Minecraft", optional: true }
       ] },
-      { mod: "Utility", cmd: "membercount", aliases: ["mc", "members"], access: "everyone", accessLabel: "Everyone", desc: "Show server member breakdown (humans, bots, and boosters).", args: [] },
       { mod: "Utility", cmd: "roleinfo", aliases: ["ri"], access: "everyone", accessLabel: "Everyone", desc: "Inspect details, member count, color, and permissions for a role.", args: [
         { name: "role", placeholder: "@Member" }
       ] },
@@ -2828,11 +2824,11 @@
         { name: "emoji", placeholder: "<:emoji:id>", optional: true },
         { name: "name", placeholder: "custom_name", optional: true }
       ] },
-      { mod: "Utility", cmd: "remind", aliases: ["remindme", "timer"], access: "everyone", accessLabel: "Everyone", desc: "Schedule a personal reminder (e.g. 10m, 2h, 1d).", args: [
+      { mod: "Utility", cmd: "reminder create", prefixName: "remind", aliases: ["remindme", "timer"], access: "everyone", accessLabel: "Everyone", desc: "Schedule a personal reminder (e.g. 10m, 2h, 1d).", args: [
         { name: "duration", placeholder: "30m" },
         { name: "reminder", placeholder: "Check event start" }
       ] },
-      { mod: "Utility", cmd: "reminders", aliases: ["timers"], access: "everyone", accessLabel: "Everyone", desc: "View or cancel your active scheduled reminders.", args: [
+      { mod: "Utility", cmd: "reminder list", prefixName: "reminders", aliases: ["timers"], access: "everyone", accessLabel: "Everyone", desc: "View or cancel your active scheduled reminders.", args: [
         { name: "cancel_id", placeholder: "1", optional: true }
       ] },
       { mod: "Utility", cmd: "invite", aliases: ["inv", "website", "site"], access: "everyone", accessLabel: "Everyone", desc: "Get Vedica's official server invite links (Recommended, Community, Admin) and website URL.", args: [] },
@@ -2849,20 +2845,18 @@
       { mod: "Welcomer", cmd: "welcome", aliases: ["welcomer", "greet"], access: "staff", accessLabel: "Welcomer + Manage Server", desc: "Open the Welcome, Goodbye & Join Auto-Role Dashboard.", args: [] },
 
       // Fun
-      { mod: "Fun", cmd: "8ball", aliases: ["8b"], access: "everyone", accessLabel: "Everyone", desc: "Ask the magic 8-ball a yes/no question.", args: [
-        { name: "question", placeholder: "Will today be awesome?" }
-      ] },
-      { mod: "Fun", cmd: "coinflip", aliases: ["cf", "flip"], access: "everyone", accessLabel: "Everyone", desc: "Flip a coin for Heads or Tails.", args: [] },
-      { mod: "Fun", cmd: "roll", aliases: ["dice"], access: "everyone", accessLabel: "Everyone", desc: "Roll a custom dice from 2 to 1000 sides.", args: [
-        { name: "sides", placeholder: "20", optional: true }
-      ] },
-      { mod: "Fun", cmd: "choose", aliases: ["pick"], access: "everyone", accessLabel: "Everyone", desc: "Randomly choose between comma-separated options.", args: [
-        { name: "choices", placeholder: "pizza, burger, tacos" }
-      ] },
-      { mod: "Fun", cmd: "rps", aliases: [], access: "everyone", accessLabel: "Everyone", desc: "Play Rock, Paper, Scissors against Vedica.", args: [
-        { name: "choice", placeholder: "rock" }
-      ] }
-    ];
+      {"mod":"Fun","cmd":"games menu","aliases":["games"],"access":"everyone","accessLabel":"Everyone","desc":"Open the Games hub and select a friend or play Vedica.","args":[]},
+      {"mod":"Fun","cmd":"games rps","aliases":["rps"],"access":"everyone","accessLabel":"Everyone","desc":"Play Rock Paper Scissors. Leave choice blank for multiplayer.","args":[{"name":"choice","placeholder":"rock","optional":true},{"name":"opponent","placeholder":"@Alex","optional":true}]},
+      {"mod":"Fun","cmd":"games tictactoe","aliases":["tictactoe","ttt"],"access":"everyone","accessLabel":"Everyone","desc":"Line up three crystals against Vedica or a friend.","args":[{"name":"opponent","placeholder":"@Alex","optional":true}]},
+      {"mod":"Fun","cmd":"games connect4","aliases":["connect4","c4"],"access":"everyone","accessLabel":"Everyone","desc":"Connect four crystals against Vedica or a friend.","args":[{"name":"opponent","placeholder":"@Alex","optional":true}]},
+      {"mod":"Fun","cmd":"games memory","aliases":["memory","pairs"],"access":"everyone","accessLabel":"Everyone","desc":"Match eight pairs of Vedica icons.","args":[]},
+      {"mod":"Fun","cmd":"games stats","aliases":["gamestats"],"access":"everyone","accessLabel":"Everyone","desc":"Check multiplayer wins, draws and streaks.","args":[{"name":"member","placeholder":"@Alex","optional":true}]},
+      {"mod":"Fun","cmd":"random menu","aliases":["random"],"access":"everyone","accessLabel":"Everyone","desc":"Open the Randomizer and choose an activity.","args":[]},
+      {"mod":"Fun","cmd":"random 8ball","aliases":["8ball","8b"],"access":"everyone","accessLabel":"Everyone","desc":"Ask a yes or no question.","args":[{"name":"question","placeholder":"Should we play again","optional":false}]},
+      {"mod":"Fun","cmd":"random coinflip","aliases":["coinflip","cf","flip"],"access":"everyone","accessLabel":"Everyone","desc":"Call heads or tails and build a streak.","args":[{"name":"prediction","placeholder":"heads","optional":true}]},
+      {"mod":"Fun","cmd":"random dice","aliases":["roll","dice"],"access":"everyone","accessLabel":"Everyone","desc":"Roll a die or use dice notation like 3d6+2.","args":[{"name":"sides","placeholder":"3d6+2","optional":true}]},
+      {"mod":"Fun","cmd":"random choose","aliases":["choose","pick"],"access":"everyone","accessLabel":"Everyone","desc":"Draw without repeats from comma-separated choices.","args":[{"name":"choices","placeholder":"pizza, tacos, noodles","optional":false}]}
+    ]);
 
     const DEFAULT_API_BASE = "https://a71h9mc65p.apps.bot-hosting.cloud";
     const TOKEN_KEY = "vedica_dash_token";
@@ -2920,7 +2914,6 @@
       wlSearch: "",
       wlActionSearch: "",
       wlGroupFilter: "all",
-      wlSaveTimers: {},
       ticketSubView: "home",
       ticketEditTypeId: null,
       ticketEditPanelId: null,
@@ -2999,11 +2992,15 @@
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
         if (res.status === 401) {
+          // Expired credentials must never leave a previous user's draft on screen.
+          pendingSettings?.finish();
+          state.wizardDraft = null;
           sessionStorage.removeItem(TOKEN_KEY);
           sessionStorage.removeItem(SELECTED_GUILD_KEY);
           state.token = "";
           state.guildId = "";
           state.guildData = null;
+          srvTabContent.replaceChildren();
           if (state.status) state.status.user = null;
           renderDashboardAuth();
           renderServerStage();
@@ -3014,6 +3011,7 @@
     }
 
     function setMainView(viewName) {
+      if (guardSettings()) return;
       state.view = viewName === "commands" ? "commands" : "servers";
       viewServersBtn?.classList.toggle("active", state.view === "servers");
       viewCommandsBtn?.classList.toggle("active", state.view === "commands");
@@ -3085,6 +3083,7 @@
     function showAllServersGrid() {
       state.guildId = "";
       state.guildData = null;
+      state.wizardDraft = null;
       state.accessGroup = null;
       state.ticketSubView = "home";
       state.ticketEditTypeId = null;
@@ -3118,7 +3117,7 @@
               </p>
               <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
                 <button id="retryConnBtn" class="btn primary" type="button">&#x21bb; Retry Connection</button>
-                <a class="btn" href="/docs" style="text-decoration:none;">View Documentation</a><a class="btn" href="/demo">Try the demo</a>
+                <a class="btn" href="/docs" style="text-decoration:none;">View Documentation</a><a class="btn" href="/#demo">Try the demo</a>
               </div>
             </div>
           `;
@@ -3137,7 +3136,7 @@
             <p class="muted" style="max-width:52ch;margin:0 auto 20px;">
               Bot OAuth2 credentials are missing on the host (set <code>DISCORD_CLIENT_SECRET</code> and <code>DASHBOARD_BASE_URL</code> in host environment variables, plus the callback redirect in Discord Developer Portal).
             </p>
-            <a class="btn primary" href="/docs" style="text-decoration:none;">View Documentation</a><a class="btn" href="/demo">Try the demo</a>
+            <a class="btn primary" href="/docs" style="text-decoration:none;">View Documentation</a><a class="btn" href="/#demo">Try the demo</a>
           </div>
         `;
         return;
@@ -3157,7 +3156,7 @@
                   <svg width="21" height="18" viewBox="0 0 24 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M5 2 9 1l.6 1.5h4.8L15 1l4 1q4 5 4 13l-5 3-2-2 2-1.5Q12 17 6 14.5L8 16l-2 2-5-3Q1 7 5 2M8 8a2 2.4 0 1 0 .01 0m8 0a2 2.4 0 1 0 .01 0"/></svg>
                   Sign in with Discord
                 </a>
-                <a href="/demo" class="btn">Try the demo &rarr;</a>
+                <a href="/#demo" class="btn">Try the demo &rarr;</a>
               </div>
               <small>Discord shares your profile and server list so Vedica can show the servers you manage.</small>
             </div>
@@ -3275,9 +3274,35 @@
       });
     }
 
+    async function openRequestedEditor(status) {
+      const url = new URL(location.href);
+      const id = url.searchParams.get("guild");
+      const section = url.searchParams.get("section");
+      if (!id || !["eventlog","autoresponder"].includes(section)) return false;
+      url.searchParams.delete("guild");
+      url.searchParams.delete("section");
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+      if (!/^\d{1,20}$/.test(id) || !(status.guilds || []).some(g => String(g.id) === id)) {
+        showAllServersGrid();
+        showToast("This server is unavailable to your account.");
+        return true;
+      }
+      await selectGuild(id,section === "eventlog" ? "community" : "autoresponder");
+      const g = state.guildData;
+      if (!g || String(g.id) !== id || !g[section]?.allowed) {
+        showAllServersGrid();
+        showToast("You no longer have access to these settings.");
+      } else if (section === "eventlog") {
+        document.getElementById("evEnabled")?.closest(".surface-card")?.scrollIntoView({block:"start"});
+      }
+      return true;
+    }
+
     async function selectGuild(guildId, targetTab = "overview") {
+      if (guardSettings()) return;
       if (!guildId) return;
       if (state.guildId !== String(guildId)) {
+        state.guildData = null;
         state.accessGroup = null;
         state.wlSelectedType = null;
         state.wlSelectedId = null;
@@ -3301,7 +3326,10 @@
 
     async function loadGuild() {
       if (!state.guildId) return;
-      state.guildData = await api(`/api/guild/${state.guildId}`);
+      const id = state.guildId;
+      const result = await api(`/api/guild/${id}`);
+      if (id !== state.guildId || pendingSettings || String(result.id) !== String(id)) return;
+      state.guildData = result;
       window.dispatchEvent(new Event("vedica-dashboard"));
       renderServerStage();
     }
@@ -3385,11 +3413,15 @@
     for (const button of moduleButtons) {
       modulePicker.add(new Option(button.querySelector(".srv-nav-left").textContent.trim(),button.dataset.srvTab));
     }
-    modulePicker.onchange = () => moduleButtons.find(b => b.dataset.srvTab === modulePicker.value)?.click();
+    modulePicker.onchange = () => {
+      if (guardSettings()) { modulePicker.value = state.srvTab; return; }
+      moduleButtons.find(b => b.dataset.srvTab === modulePicker.value)?.click();
+    };
 
     document.getElementById("srvSideNav").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-srv-tab]");
       if (!btn) return;
+      if (guardSettings()) { modulePicker.value = state.srvTab; return; }
       state.srvTab = btn.dataset.srvTab;
       renderGuildSidebar();
       renderActiveGuildTab();
@@ -3398,14 +3430,197 @@
       }
     });
 
+    let pendingSettings = null;
+    function guardSettings() {
+      if (!pendingSettings) return false;
+      const {bar} = pendingSettings;
+      bar.focus({preventScroll:true});
+      bar.style.outline = "2px solid var(--emerald,#64dfba)";
+      if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches)
+        bar.animate?.([{translate:"-5px"},{translate:"5px"},{translate:"-2px"},{translate:"0"}],240);
+      return true;
+    }
+    window.addEventListener("beforeunload", e => {
+      if (pendingSettings) { e.preventDefault(); e.returnValue = ""; }
+    });
+    function snapshot(nodes) {
+      return JSON.stringify(Array.from(nodes, n => {
+        if (n.type === "checkbox" || n.type === "radio") return n.checked;
+        if (n.multiple) return Array.from(n.selectedOptions, o => o.value);
+        if (n.matches("button")) return [n.classList.contains("on"),n.classList.contains("active"),n.dataset.rmRole];
+        return n.value;
+      }));
+    }
+    // One draft at a time. A form may include custom controls rebuilt by a live preview.
+    function draft(root, save, reset, options = {}) {
+      if (!root) return () => {};
+      const contains = options.contains || (node => root.contains(node));
+      const read = options.read || (() => snapshot(root.matches("input,textarea,select") ? [root] : root.querySelectorAll("input,textarea,select")));
+      let baseline = read();
+      const bar = document.createElement("div");
+      bar.tabIndex = -1;
+      bar.className = "surface-card vedica-save";
+      bar.setAttribute("role","region");
+      bar.setAttribute("aria-label","Unsaved settings");
+      bar.innerHTML = '<strong role="status">You have unsaved changes</strong><button class="btn" type="button">Reset</button><button class="btn primary" type="button">Save Changes</button>';
+      const [undo, apply] = bar.querySelectorAll("button");
+      const current = {bar,root,contains,busy:false};
+      const finish = () => {
+        if (pendingSettings !== current) return;
+        pendingSettings = null;
+        bar.remove();
+        document.body.classList.remove("editing-settings");
+      };
+      current.finish = finish;
+      undo.onclick = () => {
+        if (current.busy) return;
+        finish();
+        reset();
+        baseline = read();
+      };
+      apply.onclick = async () => {
+        if (pendingSettings !== current || current.busy) return;
+        const invalid = options.fields?.().find(n => !n.checkValidity?.() && n.willValidate);
+        if (invalid) return invalid.reportValidity();
+        current.busy = apply.disabled = undo.disabled = true;
+        const prior = root.inert;
+        root.inert = true;
+        try {
+          if (await save() === false) return;
+          baseline = read();
+          finish();
+          try { await loadGuild(); showToast("Changes saved."); }
+          catch { showToast("Saved. Refresh the dashboard to see the latest settings."); }
+        } catch (err) {
+          bar.firstChild.textContent = "Unsaved changes · " + (err.message || "Save failed. Try again.");
+        } finally {
+          root.inert = prior;
+          current.busy = apply.disabled = undo.disabled = false;
+        }
+      };
+      function mark() {
+        if (current.busy) return;
+        if (pendingSettings && pendingSettings !== current) return guardSettings();
+        if (read() === baseline) return finish();
+        pendingSettings = current;
+        if (!bar.isConnected) {
+          bar.firstChild.textContent = "You have unsaved changes";
+          document.body.classList.add("editing-settings");
+          document.body.appendChild(bar);
+        }
+      }
+      mark.rebase = () => { baseline = read(); };
+      if (!options.manual) {
+        for (const event of ["input","change"]) root.addEventListener(event, e => {
+          if (contains(e.target)) mark();
+        });
+      }
+      return mark;
+    }
+    function settingsForm(button, selector, save, extra = {}) {
+      if (typeof button === "string") button = document.getElementById(button);
+      if (!button) return;
+      const root = button.closest('[id^="tab-"], #srvTabContent') || button.parentElement;
+      const fields = () => [...root.querySelectorAll(selector)];
+      const contains = n => root.contains(n) && !!n.closest(selector);
+      const read = extra.read || (() => snapshot(fields()));
+      const mark = draft(root, save, () => renderActiveGuildTab(), {fields,contains,read,manual:true});
+      // Delegate within this rendering only. Replace bindings on rerender.
+      const listen = e => {
+        if (!button.isConnected || !contains(e.target)) return;
+        if (e.type !== "click" || e.target.closest("button")) queueMicrotask(() => {
+          if (button.isConnected) mark();
+        });
+      };
+      for (const type of ["input","change","click"]) root.addEventListener(type,listen,{capture:true,signal:settingsScope(root)});
+      button.hidden = true;
+      button.style.display = "none";
+      return mark;
+    }
+    const formScopes = new WeakMap();
+    function settingsScope(root) {
+      let entry = formScopes.get(root);
+      if (!entry || entry.first !== root.firstElementChild && !root.contains(entry.first)) {
+        entry?.controller.abort();
+        entry = {first:root.firstElementChild, controller:new AbortController()};
+        formScopes.set(root,entry);
+      }
+      return entry.controller.signal;
+    }
+    function protectDraft(e) {
+      const p = pendingSettings;
+      if (!p || p.bar.contains(e.target)) return;
+      const node = e.target.closest("button,a,input,select,textarea,[data-srv-tab],[data-tab],label,[role=button]");
+      if (!node || (node.tagName === "LABEL" && !node.control)) return;
+      if (node.tagName === "SELECT" && e.type === "focusin" && !p.contains(node)) node.blur();
+      if (!p.busy && p.contains(node.control || node) && !node.matches("#wzDoneBtn")) return;
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      guardSettings();
+    }
+    for (const type of ["click","mousedown","beforeinput","focusin"]) document.addEventListener(type,protectDraft,true);
+
+    function stageChange(label, save) {
+      if (guardSettings()) return;
+      let staged = false;
+      const mark = draft(document.createElement("div"), save, () => {}, {manual:true,read:()=>staged});
+      staged = true;
+      mark();
+      pendingSettings.bar.firstChild.textContent = "You have unsaved changes · " + label;
+    }
+    function postSetting(g, path, data) {
+      return api(`/api/guild/${g.id}/${path}`, {method:"POST",body:JSON.stringify(data)});
+    }
+    function staffTools(g, host) {
+      if (!host) return;
+      const settings = g.staff || {};
+      const root = document.createElement("div");
+      root.className = "surface-card";
+      const actions = settings.actions || [];
+      root.innerHTML = `<h2>Moderation</h2>
+        ${settings.preferences ? `<div class="subcard" id="modSettings">
+        <p>Moderator confirmations are private by default. Public confirmations show only “Action completed.” Timeout removals always show the result and reason in the command channel.</p>
+        <label><input type="checkbox" name="public" ${settings.preferences.public?"checked":""}> Public confirmations</label>
+        <h3>Member notifications</h3>
+        ${["warn","timeout","kick","ban","quarantine"].map(k => `<label style="margin-right:14px"><input type="checkbox" name="${k}" ${settings.preferences[k]?"checked":""}> ${k}</label>`).join("")}</div>` : ""}
+        ${actions.length ? `<div class="subcard"><h3>Private case notes</h3>
+        <div class="row"><input type="number" placeholder="Case ID" min="1"><select>${actions.map(a=>`<option>${a}</option>`).join("")}</select>
+        <input type="number" placeholder="Note ID" min="1"></div>
+        <textarea placeholder="Staff only" maxlength="500"></textarea>
+        <button type="button" class="btn primary">Continue</button><pre style="white-space:pre-wrap;overflow-wrap:anywhere"></pre></div>` : ""}`;
+      if (!actions.length && !settings.preferences) return;
+      host.appendChild(root);
+      const box = root.querySelector("#modSettings");
+      if (box) draft(box, () => postSetting(g,"staff",{action:"settings",values:Object.fromEntries(
+        Array.from(box.querySelectorAll("input"), el => [el.name, el.checked]))}), () => { root.remove(); staffTools(g,host); });
+      if (!actions.length) return;
+      const [id, note] = root.querySelectorAll("input[type=number]");
+      const output = root.querySelector("pre"), submit = root.querySelector("button"), text = root.querySelector("textarea");
+      submit.onclick = async () => {
+        const action = root.querySelector("select").value;
+        if (action === "delete" && !confirm(`Remove note #${note.value} from case #${id.value}?`)) return;
+        submit.disabled = true;
+        output.textContent = "";
+        try {
+          const result = await postSetting(g,"staff",{action,case_id:id.value,note_id:note.value,text:text.value});
+          output.textContent = result.rows.map(row => `#${row.id} · ${row.author_id} · ${new Date(row.timestamp*1000).toLocaleString()}${row.changed ? ` · ${row.action} by ${row.actor} · ${new Date(row.changed*1000).toLocaleString()}` : ""}\n${row.text}`).join("\n\n") || (["view","history"].includes(action)?"No notes.":"Notes updated.");
+          text.value = "";
+        } catch (err) { showToast(err.message); }
+        finally { submit.disabled = false; }
+      };
+    }
+
     function channelOptions(selectedId, channels) {
-      return `<option value="">Not Set</option>` + (channels || []).map(c =>
+      const missing = selectedId && !(channels || []).some(c=>String(c.id) === String(selectedId));
+      return `<option value="">Not Set</option>` + (missing ? `<option selected value="${escapeHtml(selectedId)}">Unavailable · ${escapeHtml(selectedId)}</option>` : "") + (channels || []).map(c =>
         `<option value="${escapeHtml(c.id)}" ${String(c.id) === String(selectedId || "") ? "selected" : ""}>#${escapeHtml(c.name)}</option>`
       ).join("");
     }
 
     function categoryOptions(selectedId, categories) {
-      return `<option value="">Auto / None</option>` + (categories || []).map(c =>
+      const missing = selectedId && !(categories || []).some(c => String(c.id) === String(selectedId));
+      const unavailable = missing ? `<option selected value="${escapeHtml(selectedId)}">Unavailable · ${escapeHtml(selectedId)}</option>` : "";
+      return `<option value="">Auto / None</option>` + unavailable + (categories || []).map(c =>
         `<option value="${escapeHtml(c.id)}" ${String(c.id) === String(selectedId || "") ? "selected" : ""}>${escapeHtml(c.name)}</option>`
       ).join("");
     }
@@ -3572,8 +3787,8 @@
         mass_ping_protection: am.mass_ping_protection !== undefined ? Boolean(am.mass_ping_protection) : true,
         swear_blocking: Boolean(am.swear_blocking),
         native_discord_sync: Boolean(am.native_discord_sync),
-        create_backup: true,
-        daily_backup: Number((bk.schedule || {}).interval_hours || 0) >= 6 || true,
+        create_backup: false,
+        daily_backup: Number((bk.schedule || {}).interval_hours || 0) === 24,
         results: null,
         applying: false,
       };
@@ -3598,9 +3813,28 @@
       if (!state.wizardDraft || state.wizardGuildId !== String(g.id)) {
         state.wizardGuildId = String(g.id);
         state.wizardDraft = initWizardDraft(g);
-        applyWizardPreset(state.wizardDraft, "community");
+        state.wizardDraft.preset = "current";
       }
       const d = state.wizardDraft;
+      // Retain the same draft while moving between steps in this guild.
+      if (!d.bar) {
+        let changed = false;
+        d.bar = draft(srvTabContent, async () => {
+          if (d.step !== 4) {
+            document.getElementById("wzNextBtn")?.onclick();
+            return false;
+          }
+          return d.apply();
+        }, () => {
+          state.wizardDraft = null;
+          renderSetupWizard(g);
+        }, {manual:true,read:()=>changed});
+        d.mark = () => {
+          changed = true;
+          d.bar();
+          if (pendingSettings) pendingSettings.bar.lastChild.textContent = d.step === 4 ? "Save Changes" : "Continue to review";
+        };
+      }
       const channels = g.text_channels || [];
       const roles = g.roles || [];
       const chName = (id) => {
@@ -3683,7 +3917,7 @@
 
             <div style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;color:var(--cyan);margin-bottom:8px;">Anti-Nuke Defense</div>
             <div class="wz-toggle-grid" style="margin-bottom:14px;">
-              <label class="wz-check"><input id="wzAnEnabled" type="checkbox" ${d.antinuke_enabled ? "checked" : ""} /><span><strong>Enable Anti-Nuke</strong><small>Stops mass role/channel wipes automatically.</small></span></label>
+              <label class="wz-check"><input id="wzAnEnabled" type="checkbox" ${g.antinuke?.can_disable ? "" : "disabled"} ${d.antinuke_enabled ? "checked" : ""} /><span><strong>Enable Anti-Nuke</strong><small>Stops mass role/channel wipes automatically.</small></span></label>
               <label class="wz-check"><input id="wzAnBot" type="checkbox" ${d.anti_bot_add ? "checked" : ""} /><span><strong>Block Unauthorized Bots</strong><small>Catches rogue bot invites immediately.</small></span></label>
               <label class="wz-check"><input id="wzAnRevert" type="checkbox" ${d.revert_server_edits ? "checked" : ""} /><span><strong>Revert Server Edits</strong><small>Restores server name/settings if tampered.</small></span></label>
               <label class="wz-check"><input id="wzAnEsc" type="checkbox" ${d.block_role_escalation ? "checked" : ""} /><span><strong>Block Role Escalation</strong><small>Prevents sneaky Admin role grants.</small></span></label>
@@ -3752,12 +3986,21 @@
 
       srvTabContent.innerHTML = `<div class="wz-steps">${stepsHtml}</div>${bodyHtml}`;
 
+      if (d.step === 4 && !d.applying && !d.results) d.mark();
+      if (pendingSettings?.root === srvTabContent)
+        pendingSettings.bar.lastChild.textContent = d.step === 4 ? "Save Changes" : "Continue to review";
+      srvTabContent.querySelectorAll("input,select,textarea").forEach(input => {
+        input.addEventListener("input", d.mark);
+        input.addEventListener("change", d.mark);
+      });
       // Wire Step 1 events
       srvTabContent.querySelectorAll("[data-wz-preset]").forEach(btn => {
         btn.onclick = () => {
           const pEl = document.getElementById("wzPrefix");
           if (pEl) d.prefix = pEl.value.trim() || "v.";
           applyWizardPreset(d, btn.dataset.wzPreset);
+          if (!g.antinuke?.can_disable) d.antinuke_enabled = !!g.antinuke?.config?.enabled;
+          d.mark();
           renderSetupWizard(g);
         };
       });
@@ -3804,6 +4047,7 @@
       const doneBtn = document.getElementById("wzDoneBtn");
       if (doneBtn) {
         doneBtn.onclick = () => {
+          state.wizardDraft = null;
           state.srvTab = "overview";
           renderGuildSidebar();
           renderActiveGuildTab();
@@ -3812,14 +4056,16 @@
 
       const applyBtn = document.getElementById("wzApplyBtn");
       if (applyBtn) {
-        applyBtn.onclick = async () => {
+        applyBtn.remove();
+        d.apply = async () => {
+          if ((g.antinuke?.config || {}).enabled && !d.antinuke_enabled && !confirm("Pause Anti-Nuke protection?")) return false;
           d.applying = true;
           d.results = [];
-          renderSetupWizard(g);
-
           const runStep = async (label, fn) => {
+            if (label === "Initial Backup" && d.snapshotCreated) return;
             try {
               const msg = await fn();
+              if (label === "Initial Backup") d.snapshotCreated = true;
               d.results.push({ cls: "ok", icon: "✓", label, msg: msg || "Saved" });
             } catch (err) {
               const txt = err && err.message ? err.message : String(err);
@@ -3841,7 +4087,7 @@
             await api(`/api/guild/${gid}/antinuke`, {
               method: "POST",
               body: JSON.stringify({
-                enabled: d.antinuke_enabled,
+                ...(g.antinuke?.can_disable ? {enabled:d.antinuke_enabled} : {}),
                 action_mode: d.action_mode,
                 threshold: d.threshold,
                 anti_bot_add: d.anti_bot_add,
@@ -3901,9 +4147,12 @@
           }
 
           d.applying = false;
-          try { await loadGuild(); } catch (_) {}
-          showToast("Setup Wizard finished!");
-          renderSetupWizard(state.guildData || g);
+          const failed = d.results.filter(step=>step.cls!=="ok");
+          if (failed.length) {
+            renderSetupWizard(g);
+            throw new Error("Some steps failed. Review the results and retry.");
+          }
+          return true;
         };
       }
     }
@@ -4180,53 +4429,46 @@
         try { await navigator.clipboard.writeText(g.id); showToast(`Copied Server ID ${g.id}`); }
         catch { showToast(`Server ID: ${g.id}`); }
       };
-      document.getElementById("quickPrefixBtn").onclick = async () => {
+      settingsForm("quickPrefixBtn", "#quickPrefixInp", async () => {
         const px = document.getElementById("quickPrefixInp").value.trim();
-        try {
           await api(`/api/guild/${g.id}/general`, { method: "POST", body: JSON.stringify({ prefix: px }) });
-          showToast(`Server prefix updated to "${px}"`);
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.getElementById("ovToggleAm").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
-          showToast(e.target.checked ? "AutoMod enabled." : "AutoMod disabled.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("ovToggleAn").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/antinuke`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
-          showToast(e.target.checked ? "Anti-Nuke enabled." : "Anti-Nuke disabled.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("ovToggleAr").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "toggle", enabled: e.target.checked }) });
-          showToast(e.target.checked ? "AutoResponder enabled." : "AutoResponder paused.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("ovToggleVer").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/security`, { method: "POST", body: JSON.stringify({ action: "save_verify", enabled: e.target.checked }) });
-          showToast(e.target.checked ? "Verification Gate enabled." : "Verification Gate paused.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("ovToggleEv").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/eventlog`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
-          showToast(e.target.checked ? "Event Logs enabled." : "Event Logs paused.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
+      });
+      for (const [id, path, action] of [
+        ["ovToggleAm","automod"], ["ovToggleAn","antinuke"],
+        ["ovToggleAr","autoresponder","toggle"], ["ovToggleVer","security","save_verify"]
+      ]) {
+        const input = document.getElementById(id);
+        if (!input) continue;
+        const initial = input.checked;
+        draft(input, () => {
+          if (path === "antinuke" && !input.checked && !confirm("Pause Anti-Nuke protection?")) return false;
+          return postSetting(g,path,{action,enabled:input.checked});
+        }, () => { input.checked = initial; });
+      }
+      const issues = Object.entries(g.community_checks || {});
+      if (issues.length) {
+        const card = document.createElement("section");
+        card.className = "surface-card";
+        const title = document.createElement("h3");
+        title.textContent = "Community setup · " + issues.length + " to review";
+        card.appendChild(title);
+        for (const [module, hint] of issues) {
+          const line = document.createElement("p");
+          const label = document.createElement("strong");
+          label.textContent = module + " · ";
+          line.append(label, hint);
+          card.appendChild(line);
+        }
+        srvTabContent.prepend(card);
+      }
+      staffTools(g, srvTabContent);
+      const master = document.getElementById("ovToggleEv");
+      draft(master, () => postSetting(g,"eventlog",{enabled:master.checked}), () => { master.checked = !!g.eventlog.enabled; });
       const fixLeaksBtn = document.getElementById("ovFixLeaksBtn");
       if (fixLeaksBtn) {
         fixLeaksBtn.onclick = async () => {
           try {
+            if (!confirm("Apply recommended security fixes?")) return;
             const res = await api(`/api/guild/${g.id}/security_audit`, { method: "POST", body: JSON.stringify({ action: "fix_leaks" }) });
             const cnt = (res.applied || []).length;
             showToast(cnt ? `Applied ${cnt} safe security fix(es)!` : "Checked — no safe fixes needed.");
@@ -4237,6 +4479,7 @@
       document.querySelectorAll(".ov-preset-btn").forEach(btn => {
         btn.onclick = async () => {
           try {
+            if (!confirm("Apply the selected security preset?")) return;
             const res = await api(`/api/guild/${g.id}/security_audit`, { method: "POST", body: JSON.stringify({ action: "apply_preset", preset: btn.dataset.preset }) });
             const label = (res.result || {}).preset_label || btn.dataset.preset;
             showToast(`Applied ${label} preset!`);
@@ -4259,8 +4502,7 @@
           <div style="margin-top:16px;"><button id="saveGeneralBtn" class="btn primary" type="button">Save Prefix &amp; Logs</button></div>
         </div>
       `;
-      document.getElementById("saveGeneralBtn").onclick = async () => {
-        try {
+      settingsForm("saveGeneralBtn", "#genPrefix,#genModLog,#genSecLog", async () => {
           await api(`/api/guild/${g.id}/general`, {
             method: "POST",
             body: JSON.stringify({
@@ -4269,10 +4511,7 @@
               security_channel_id: document.getElementById("genSecLog").value || null
             })
           });
-          showToast("Saved general & log settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
     }
 
     function renderAutoMod(g) {
@@ -4334,13 +4573,9 @@
         srvTabContent.querySelectorAll(".am-check").forEach(cb => { p[cb.dataset.key] = cb.checked; });
         return p;
       };
-      document.getElementById("saveAmBtn").onclick = async () => {
-        try {
+      settingsForm("saveAmBtn", "#amMentions,#amSpam,#amTimeout,.am-check", async () => {
           await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify(collectPayload()) });
-          showToast("Saved AutoMod rules.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       document.getElementById("syncNativeAmBtn").onclick = async () => {
         try {
           const payload = Object.assign({ sync_native: true }, collectPayload());
@@ -4350,23 +4585,13 @@
           await loadGuild();
         } catch (err) { showToast(err.message); }
       };
-      document.getElementById("amAddWordBtn").onclick = async () => {
+      settingsForm("amAddWordBtn", "#amNewWord", async () => {
         const word = document.getElementById("amNewWord").value.trim();
-        if (!word) return;
-        try {
+        if (!word) throw new Error("Enter a word first.");
           await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ add_word: word }) });
-          showToast(`Added "${word}"`);
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       srvTabContent.querySelectorAll("[data-del-word]").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ remove_word: btn.dataset.delWord }) });
-            showToast("Removed blocked word.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        btn.onclick = () => stageChange("Remove blocked word", () => api(`/api/guild/${g.id}/automod`, { method: "POST", body: JSON.stringify({ remove_word: btn.dataset.delWord }) }));
       });
     }
 
@@ -4530,11 +4755,7 @@
       document.querySelectorAll("#secModePills .seg-pill").forEach(btn => {
         btn.onclick = async () => {
           curMode = btn.dataset.val;
-          try {
-            await api(`/api/guild/${g.id}/security`, { method: "POST", body: JSON.stringify({ action: "save_verify", mode: curMode }) });
-            showToast(`Switched gate mode to ${curMode === "captcha" ? "Traced Image CAPTCHA" : "One-Click Button"}.`);
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
+          document.querySelectorAll("#secModePills .seg-pill").forEach(b => b.classList.toggle("active",b===btn));
         };
       });
       document.querySelectorAll("#secAgePresets .seg-pill").forEach(btn => {
@@ -4549,19 +4770,12 @@
           document.querySelectorAll("#raidActPills .seg-pill").forEach(b => b.classList.toggle("active", b === btn));
         };
       });
-      document.getElementById("secMasterToggle").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/security`, { method: "POST", body: JSON.stringify({ action: "save_verify", enabled: e.target.checked }) });
-          showToast(e.target.checked ? "Verification Gate active." : "Verification Gate paused.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("secSaveVerBtn").onclick = async () => {
-        try {
+      settingsForm("secSaveVerBtn", "#secMasterToggle,#secMinAge,#secChan,#secMainRole,#secVerRole,#secUnvRole,#secModePills>.seg-pill,#secAgePresets>.seg-pill", async () => {
           await api(`/api/guild/${g.id}/security`, {
             method: "POST",
             body: JSON.stringify({
               action: "save_verify",
+              enabled: document.getElementById("secMasterToggle").checked,
               mode: curMode,
               min_age_days: Number(document.getElementById("secMinAge").value),
               channel_id: document.getElementById("secChan").value || null,
@@ -4570,10 +4784,7 @@
               remove_role_id: document.getElementById("secUnvRole").value || null
             })
           });
-          showToast("Saved Verification Gate settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       document.getElementById("secSyncBtn").onclick = async () => {
         try {
           const res = await api(`/api/guild/${g.id}/security`, { method: "POST", body: JSON.stringify({ action: "sync_channels" }) });
@@ -4588,8 +4799,7 @@
           await loadGuild();
         } catch (err) { showToast(err.message); }
       };
-      document.getElementById("saveRaidBtn").onclick = async () => {
-        try {
+      settingsForm("saveRaidBtn", "#raidEnabled,#raidThresh,#raidWin,#raidActPills>.seg-pill", async () => {
           await api(`/api/guild/${g.id}/security`, {
             method: "POST",
             body: JSON.stringify({
@@ -4600,10 +4810,7 @@
               window_seconds: Number(document.getElementById("raidWin").value)
             })
           });
-          showToast("Saved Anti-Raid configuration.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       document.getElementById("toggleLockBtn").onclick = async () => {
         try {
           await api(`/api/guild/${g.id}/security`, {
@@ -4713,7 +4920,7 @@
           title: "Moderation Actions",
           desc: "Ban, Kick, Timeout, Warnings, Purge, Role Toggle & Channel Control.",
           icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle>',
-          keys: ["ban", "unban", "kick", "timeout", "untimeout", "warn", "purge", "role", "channel_mod"]
+          keys: ["ban", "unban", "kick", "timeout", "untimeout", "warn", "purge", "role", "channel_mod", "notes_view", "notes_add", "notes_edit", "notes_delete", "notes_manage"]
         },
         {
           id: "defense",
@@ -4824,46 +5031,24 @@
       bindModeBar();
       document.getElementById("accBackBtn").onclick = () => { state.accessGroup = null; renderAccess(g); };
       document.querySelectorAll(".acc-add-role").forEach(btn => {
-        btn.onclick = async () => {
-          const cat = btn.dataset.cat;
-          const rid = document.querySelector(`.acc-role-sel[data-cat="${cat}"]`).value;
-          if (!rid) { showToast("Select a role first."); return; }
-          try {
-            await api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: cat, action: "add_role", role_id: rid }) });
-            showToast("Whitelisted role.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        const category = btn.dataset.cat;
+        const selector = `.acc-role-sel[data-cat="${CSS.escape(category)}"]`;
+        settingsForm(btn, selector, () => postSetting(g, "access", {
+          category, action:"add_role", role_id:document.querySelector(selector).value
+        }));
       });
       document.querySelectorAll(".acc-add-user").forEach(btn => {
-        btn.onclick = async () => {
-          const cat = btn.dataset.cat;
-          const uid = document.querySelector(`.acc-user-sel[data-cat="${cat}"]`).value;
-          if (!uid) { showToast("Select a member first."); return; }
-          try {
-            await api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: cat, action: "add_user", user_id: uid }) });
-            showToast("Whitelisted member.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        const category = btn.dataset.cat;
+        const selector = `.acc-user-sel[data-cat="${CSS.escape(category)}"]`;
+        settingsForm(btn, selector, () => postSetting(g, "access", {
+          category, action:"add_user", user_id:document.querySelector(selector).value
+        }));
       });
       document.querySelectorAll(".acc-rm-role").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: btn.dataset.cat, action: "remove_role", role_id: btn.dataset.rid }) });
-            showToast("Removed role from whitelist.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        btn.onclick = () => stageChange("Remove role access", () => api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: btn.dataset.cat, action: "remove_role", role_id: btn.dataset.rid }) }));
       });
       document.querySelectorAll(".acc-rm-user").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: btn.dataset.cat, action: "remove_user", user_id: btn.dataset.uid }) });
-            showToast("Removed member from whitelist.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        btn.onclick = () => stageChange("Remove member access", () => api(`/api/guild/${g.id}/access`, { method: "POST", body: JSON.stringify({ category: btn.dataset.cat, action: "remove_user", user_id: btn.dataset.uid }) }));
       });
     }
 
@@ -5004,17 +5189,9 @@
         }
         document.querySelectorAll(".wl-audit-rm").forEach(btn => {
           btn.onclick = async () => {
-            setSaveState("saving", "Saving...");
-            try {
-              const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
-                method: "POST",
-                body: JSON.stringify({ op: "bulk_action_toggle", target_type: btn.dataset.tt, target_id: btn.dataset.tid, action_key: btn.dataset.ak, enabled: false })
-              });
-              g.antinuke_whitelist = res.antinuke_whitelist;
-              updateSidebarBadge();
-              renderAccess(g);
-              setSaveState("saved", "Saved ✓");
-            } catch (err) { setSaveState("error", "Save failed"); showToast(err.message); }
+            stageChange("Remove whitelist exemption", () => postSetting(g,"antinuke/whitelist",{
+              op:"bulk_action_toggle",target_type:btn.dataset.tt,target_id:btn.dataset.tid,action_key:btn.dataset.ak,enabled:false
+            }));
           };
         });
         return;
@@ -5025,7 +5202,8 @@
       const activeList = listType === "role" ? roles : users;
       const lq = (state.wlSearch || "").trim().toLowerCase();
       const filteredList = activeList.filter(x => !lq || `${x.name} ${x.username || ""} ${x.id}`.toLowerCase().includes(lq));
-      const selected = state.wlSelectedId ? findEntry(state.wlSelectedType || "user", state.wlSelectedId) : null;
+      const entry = state.wlSelectedId ? findEntry(state.wlSelectedType || "user", state.wlSelectedId) : null;
+      const selected = entry ? {...entry,actions:[...(entry.actions || [])]} : null;
       const selActs = selected ? (selected.actions || []) : [];
       const selIsFull = selActs.includes("all");
       const selMeta = pillTextAndCls(selActs);
@@ -5103,7 +5281,7 @@
       ` : `
         <div style="text-align:center;padding:56px 20px;">
           <h3 style="margin:0 0 6px;">Select or Add a Member / Role</h3>
-          <p class="muted" style="margin:0 auto;max-width:400px;">Use the <strong>+ Add ${listType === "role" ? "Role" : "Member"}</strong> search box on the left to pick who gets per-action Anti-Nuke bypasses — changes save automatically with zero lag.</p>
+          <p class="muted" style="margin:0 auto;max-width:400px;">Use the <strong>+ Add ${listType === "role" ? "Role" : "Member"}</strong> search box on the left to pick who gets per-action Anti-Nuke bypasses — review changes before saving.</p>
         </div>
       `;
 
@@ -5218,19 +5396,12 @@
               ev.preventDefault();
               addDrop.classList.remove("open");
               addInp.value = "";
-              setSaveState("saving", "Adding...");
-              try {
-                const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
-                  method: "POST",
-                  body: JSON.stringify({ op: "add_target", target_type: listType, target_id: opt.dataset.addId, actions: [] })
-                });
-                g.antinuke_whitelist = res.antinuke_whitelist;
+              const id = opt.dataset.addId;
+              stageChange("Add " + opt.textContent.trim() + " to the whitelist", async () => {
+                await postSetting(g,"antinuke/whitelist",{op:"add_target",target_type:listType,target_id:id,actions:[]});
                 state.wlSelectedType = listType;
-                state.wlSelectedId = opt.dataset.addId;
-                updateSidebarBadge();
-                renderAccess(g);
-                setSaveState("saved", "Added ✓");
-              } catch (err) { setSaveState("error", "Error"); showToast(err.message); }
+                state.wlSelectedId = id;
+              });
             };
           });
         };
@@ -5251,29 +5422,17 @@
 
       if (!selected || !canEdit) return;
 
-      // Optimistic debounced save per target (never drops rapid switches between members/roles!)
-      const flushSave = (targetType, targetId, nextActions) => {
-        const timerKey = `${targetType}:${targetId}`;
-        if (!state.wlSaveTimers) state.wlSaveTimers = {};
-        clearTimeout(state.wlSaveTimers[timerKey]);
-        setSaveState("saving", "Saving...");
-        state.wlSaveTimers[timerKey] = setTimeout(async () => {
-          delete state.wlSaveTimers[timerKey];
-          try {
-            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
-              method: "POST",
-              body: JSON.stringify({ op: "set", target_type: targetType, target_id: targetId, actions: nextActions })
-            });
-            if (Object.keys(state.wlSaveTimers).length === 0) {
-              g.antinuke_whitelist = res.antinuke_whitelist;
-              updateSidebarBadge();
-              setSaveState("saved", "Saved ✓");
-            }
-          } catch (err) {
-            setSaveState("error", "Save failed");
-            showToast(err.message);
-          }
-        }, 180);
+      const editor = document.querySelector(".wl-editor");
+      const changes = draft(editor, async () => {
+        if (selected.actions.includes("all") && !confirm("Exempt this target from all Anti-Nuke checks?")) return false;
+        await postSetting(g,"antinuke/whitelist", {op:"set",target_type:state.wlSelectedType,target_id:selected.id,actions:selected.actions});
+      }, () => {
+        renderAccess(g);
+      }, {manual:true, contains:node=>!!node.closest(".wl-act-cb,#wlFullBypassToggle,[data-wl-preset]"),
+          read:()=>JSON.stringify([...selected.actions].sort())});
+      const markPermissions = () => {
+        changes();
+        setSaveState("saved", pendingSettings ? "Unsaved changes" : "All saved");
       };
 
       const syncLiveBadges = (acts) => {
@@ -5310,7 +5469,7 @@
         fullToggle.onchange = () => {
           selected.actions = fullToggle.checked ? ["all"] : [];
           syncLiveBadges(selected.actions);
-          flushSave(state.wlSelectedType, selected.id, selected.actions);
+          markPermissions();
         };
       }
 
@@ -5328,7 +5487,7 @@
           }
           selected.actions = cur.length >= totalActions ? ["all"] : cur;
           syncLiveBadges(selected.actions);
-          flushSave(state.wlSelectedType, selected.id, selected.actions);
+          markPermissions();
         };
       });
 
@@ -5341,36 +5500,17 @@
             selected.actions = p ? [...p.actions] : [];
           }
           syncLiveBadges(selected.actions);
-          setSaveState("saving", "Applying...");
-          try {
-            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
-              method: "POST",
-              body: JSON.stringify({ op: "apply_preset", target_type: state.wlSelectedType, target_id: selected.id, preset: pKey })
-            });
-            if (Object.keys(state.wlSaveTimers).length === 0) {
-              g.antinuke_whitelist = res.antinuke_whitelist;
-              updateSidebarBadge();
-              setSaveState("saved", "Saved ✓");
-            }
-          } catch (err) { setSaveState("error", "Save failed"); showToast(err.message); }
+          markPermissions();
         };
       });
 
       const rmBtn = document.getElementById("wlRemoveTargetBtn");
       if (rmBtn) {
         rmBtn.onclick = async () => {
-          setSaveState("saving", "Removing...");
-          try {
-            const res = await api(`/api/guild/${g.id}/antinuke/whitelist`, {
-              method: "POST",
-              body: JSON.stringify({ op: "remove_target", target_type: state.wlSelectedType, target_id: selected.id })
-            });
-            g.antinuke_whitelist = res.antinuke_whitelist;
+          stageChange("Remove " + selected.name + " from the whitelist",async () => {
+            await postSetting(g,"antinuke/whitelist",{op:"remove_target",target_type:state.wlSelectedType,target_id:selected.id});
             state.wlSelectedId = null;
-            updateSidebarBadge();
-            renderAccess(g);
-            setSaveState("saved", "Removed ✓");
-          } catch (err) { setSaveState("error", "Error"); showToast(err.message); }
+          });
         };
       }
     }
@@ -5505,60 +5645,59 @@
         </div>
       `;
 
+      const logCard = document.getElementById("evEnabled").closest(".surface-card");
+      const health = document.createElement("div");
+      health.className = "muted";
+      health.style.whiteSpace = "pre-line";
+      health.textContent = [...Object.entries(ev.paused || {}).map(([k,v])=>`${k} paused · ${v}`),
+        ...(ev.alerts || []).slice().reverse().map(a=>`${new Date(a.time*1000).toLocaleString()} · ${a.message}`)].join("\n");
+      health.style.maxHeight = "180px";
+      health.style.overflow = "auto";
+      logCard.appendChild(health);
       document.querySelectorAll(".ev-pill").forEach(btn => {
         btn.onclick = () => {
           const next = !btn.classList.contains("on");
           btn.classList.toggle("on", next);
+          markLogs();
           btn.firstElementChild.innerHTML = next ? "&#x2713;" : "&times;";
         };
       });
-      document.getElementById("evEnabled").onchange = async (e) => {
-        try {
-          await api(`/api/guild/${g.id}/eventlog`, { method: "POST", body: JSON.stringify({ enabled: e.target.checked }) });
-          showToast(e.target.checked ? "Event Logs enabled." : "Event Logs disabled.");
-          await loadGuild();
-        } catch (err) { e.target.checked = !e.target.checked; showToast(err.message); }
-      };
-      document.getElementById("saveEvBtn").onclick = async () => {
+      const ignored = new Set(ev.ignored_channels || []);
+      const markLogs = draft(logCard, async () => {
         const evMap = {};
         document.querySelectorAll(".ev-pill").forEach(b => { evMap[b.dataset.ek] = b.classList.contains("on"); });
-        try {
-          await api(`/api/guild/${g.id}/eventlog`, {
-            method: "POST",
-            body: JSON.stringify({
-              enabled: document.getElementById("evEnabled").checked,
+        const enabled = document.getElementById("evEnabled").checked;
+        await postSetting(g, "eventlog", {
+              ...(enabled === !!ev.enabled ? {} : {enabled}),
+              ignored_channels: [...ignored],
               channel_id: document.getElementById("evChanAll").value || null,
               message_channel_id: document.getElementById("evChanMsg").value || null,
               member_channel_id: document.getElementById("evChanMem").value || null,
               voice_channel_id: document.getElementById("evChanVoice").value || null,
               server_channel_id: document.getElementById("evChanSrv").value || null,
               events: evMap
-            })
-          });
-          showToast("Saved Event Log configuration.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
+        });
+      }, () => renderCommunity(g), {read:()=>JSON.stringify([
+        snapshot(logCard.querySelectorAll("input,select:not(#evIgnSel),.ev-pill")), [...ignored].sort()
+      ])});
+      document.getElementById("saveEvBtn").remove();
+      const chips = logCard.querySelector(".chip-wrap");
+      function renderIgnored() {
+        chips.replaceChildren();
+        for (const id of ignored) {
+          const chip = document.createElement("button");
+          chip.type = "button"; chip.className = "btn sm";
+          chip.textContent = "#" + (chMap[id] || id) + " ×";
+          chip.onclick = () => { ignored.delete(id); renderIgnored(); markLogs(); };
+          chips.appendChild(chip);
+        }
+      }
+      renderIgnored();
+      document.getElementById("evIgnAddBtn").onclick = () => {
+        const id = document.getElementById("evIgnSel").value;
+        if (id) { ignored.add(id); renderIgnored(); markLogs(); }
       };
-      document.getElementById("evIgnAddBtn").onclick = async () => {
-        const cid = document.getElementById("evIgnSel").value;
-        if (!cid) return;
-        try {
-          await api(`/api/guild/${g.id}/eventlog`, { method: "POST", body: JSON.stringify({ add_ignored: cid }) });
-          showToast("Ignored channel added.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.querySelectorAll(".ev-ign-rm").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/eventlog`, { method: "POST", body: JSON.stringify({ remove_ignored: btn.dataset.cid }) });
-            showToast("Removed ignored channel.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
-      });
-      document.getElementById("saveSugBtn").onclick = async () => {
-        try {
+      settingsForm("saveSugBtn", "#sugEnabled,#sugChan", async () => {
           await api(`/api/guild/${g.id}/community`, {
             method: "POST",
             body: JSON.stringify({
@@ -5568,12 +5707,8 @@
               }
             })
           });
-          showToast("Saved Suggestions settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.getElementById("saveStarBtn").onclick = async () => {
-        try {
+      });
+      settingsForm("saveStarBtn", "#starEnabled,#starChan,#starThresh,#starEmoji,#starSelf", async () => {
           await api(`/api/guild/${g.id}/community`, {
             method: "POST",
             body: JSON.stringify({
@@ -5586,12 +5721,8 @@
               }
             })
           });
-          showToast("Saved Starboard settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.getElementById("saveExtrasBtn").onclick = async () => {
-        try {
+      });
+      settingsForm("saveExtrasBtn", "#appRevChan,#invLogChan,#tvcHubChan,#boostAnchor,#appDmOn,#boostOn,#tvcOn", async () => {
           await api(`/api/guild/${g.id}/community`, {
             method: "POST",
             body: JSON.stringify({
@@ -5612,10 +5743,7 @@
               }
             })
           });
-          showToast("Saved Appeals, Invites, Booster & TempVC settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       document.getElementById("sendAnnBtn").onclick = async () => {
         const channel_id = document.getElementById("annChan").value;
         if (!channel_id) { showToast("Choose a target channel first."); return; }
@@ -5649,7 +5777,9 @@
       const antiBotOn = cfg.anti_bot_add !== false;
       srvTabContent.innerHTML = `
         <div class="surface-card">
-          <h2>Anti-Nuke Guardian (Wick-Strict)</h2>
+          <h2>Anti-Nuke Guardian</h2>
+          <p>Strict mode acts on the first qualifying event. Burst mode counts actions by account within the configured window. Owners, Extra Owners and full whitelist entries are exempt. Action grants apply only to selected checks.</p>
+          ${cfg.incident ? `<h3>Latest incident</h3><pre style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHtml(cfg.incident)}</pre>` : ""}
           <p class="muted" style="margin-bottom:14px;">Stop rogue admins wiping channels, roles, webhooks, editing server settings, escalating role permissions, adding bots, or mass-banning members.</p>
           <div class="row">
             <label class="toggle-row" style="flex:1;min-width:240px;">
@@ -5710,12 +5840,12 @@
           renderServerStage();
         };
       }
-      document.getElementById("saveAnBtn").onclick = async () => {
-        try {
+      settingsForm("saveAnBtn", "#anEnabled,#anMode,#anStrict,#anRevertGuild,#anBlockEsc,#anAntiBot,#anThreshold,#anWindow", async () => {
+        if (cfg.enabled !== false && !document.getElementById("anEnabled").checked && !confirm("Pause Anti-Nuke protection?")) return false;
           await api(`/api/guild/${g.id}/antinuke`, {
             method: "POST",
             body: JSON.stringify({
-              enabled: document.getElementById("anEnabled").checked,
+              ...(an.can_disable ? {enabled: document.getElementById("anEnabled").checked} : {}),
               action_mode: document.getElementById("anMode").value,
               strict_mode: document.getElementById("anStrict").checked,
               revert_server_edits: document.getElementById("anRevertGuild").checked,
@@ -5725,10 +5855,7 @@
               window_seconds: Number(document.getElementById("anWindow").value)
             })
           });
-          showToast("Saved Anti-Nuke configuration.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
     }
 
     function renderBackups(g) {
@@ -5794,8 +5921,7 @@
           await loadGuild();
         } catch (err) { showToast(err.message); }
       };
-      document.getElementById("saveBkSchedBtn").onclick = async () => {
-        try {
+      settingsForm("saveBkSchedBtn", "#bkInterval,#bkChannel", async () => {
           await api(`/api/guild/${g.id}/backups`, {
             method: "POST",
             body: JSON.stringify({
@@ -5804,10 +5930,7 @@
               channel_id: document.getElementById("bkChannel").value || null
             })
           });
-          showToast("Updated auto-backup schedule.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       srvTabContent.querySelectorAll(".copy-bk-btn").forEach(btn => {
         btn.onclick = async () => {
           const code = btn.dataset.bid || "";
@@ -5817,6 +5940,7 @@
       });
       srvTabContent.querySelectorAll(".del-bk-btn").forEach(btn => {
         btn.onclick = async () => {
+          if (!confirm(`Permanently delete backup #${btn.dataset.bid}?`)) return;
           try {
             await api(`/api/guild/${g.id}/backups`, { method: "POST", body: JSON.stringify({ action: "delete", backup_id: btn.dataset.bid }) });
             showToast("Deleted backup slot.");
@@ -5844,22 +5968,19 @@
               <div class="subcard">
                 <strong>${escapeHtml(m.name)} (${escapeHtml(m.user_id)})</strong>
                 <span class="muted">Reason: ${escapeHtml(m.reason)}</span>
-                <span class="muted">Saved Roles: ${Number(m.role_count)}</span>
+                <span class="muted">${m.pending ? "Pending" : "Saved"} roles (${Number(m.role_count)}) · ${escapeHtml((m.role_names || []).join(", "))}</span>
                 <button class="btn primary rel-q-btn" data-uid="${escapeHtml(m.user_id)}" type="button">Release &amp; Restore Roles</button>
               </div>
             `).join("") : `<div class="muted">No members are currently quarantined.</div>`}
           </div>
         </div>
       `;
-      document.getElementById("saveQBtn").onclick = async () => {
-        try {
+      settingsForm("saveQBtn", "#qAppeal", async () => {
           await api(`/api/guild/${g.id}/quarantine/config`, { method: "POST", body: JSON.stringify({ appeal_channel_id: document.getElementById("qAppeal").value || null }) });
-          showToast("Saved appeal channel.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       srvTabContent.querySelectorAll(".rel-q-btn").forEach(btn => {
         btn.onclick = async () => {
+          if (!confirm(`Release ${btn.dataset.uid} and restore the listed roles?`)) return;
           try {
             const res = await api(`/api/guild/${g.id}/quarantine/release`, { method: "POST", body: JSON.stringify({ user_id: btn.dataset.uid }) });
             showToast(res.message || "Released member.");
@@ -5886,14 +6007,20 @@
             <button id="arToggleSaveBtn" class="btn primary" type="button">Save Status</button>
           </div>
           <div class="subcard" style="margin-bottom:14px;">
-            <strong>Add / Update Trigger</strong>
+            <strong>Create or edit a trigger</strong>
             <div class="row">
               <div class="field"><label>Trigger</label><input id="arTrig" placeholder="e.g. server ip" /></div>
-              <div class="field"><label>Match Mode</label><select id="arMode"><option value="contains">contains</option><option value="exact">exact</option><option value="startswith">startswith</option></select></div>
+              <div class="field"><label>Match Mode</label><select id="arMode"><option value="exact">exact</option><option value="contains">contains</option><option value="startswith">startswith</option></select></div>
               <div class="field"><label>Style</label><select id="arStyle"><option value="text">text</option><option value="embed">embed</option></select></div>
             </div>
             <div class="field"><label>Reply Message</label><textarea id="arReply" rows="2" placeholder="Welcome {user}!"></textarea></div>
-            <div><button id="arAddBtn" class="btn primary" type="button">Save Rule</button></div>
+            <div class="row">
+              <label>Channel cooldown (seconds)<input id="arChannel" type="number" min="0" max="86400" value="10"></label>
+              <label>Member cooldown across channels (seconds)<input id="arMember" type="number" min="0" max="86400" value="30"></label>
+            </div>
+            <p class="muted">Set 0 to disable a cooldown. Leave channels empty for server-wide replies. Exclusions always win.</p>
+            <div class="row"><label>Only in<select multiple id="arOnly"></select></label><label>Exclude<select multiple id="arExclude"></select></label></div>
+            <button id="arAddBtn" class="btn" type="button">New rule</button>
           </div>
           <div class="card-grid">
             ${(ar.rules || []).length ? ar.rules.map(r => `
@@ -5903,42 +6030,61 @@
                   <span class="pill mod">${escapeHtml(r.match_type)} / ${escapeHtml(r.style)}</span>
                 </div>
                 <div class="muted">${escapeHtml(r.response)}</div>
-                <button class="btn danger del-ar-btn" data-trig="${escapeHtml(r.trigger)}" type="button">Delete</button>
+                <button type="button" class="btn edit-ar-btn">Edit</button> <button class="btn danger del-ar-btn" data-trig="${escapeHtml(r.trigger)}" type="button">Delete</button>
               </div>
             `).join("") : `<div class="muted">No autoresponder rules configured.</div>`}
           </div>
         </div>
       `;
-      document.getElementById("arToggleSaveBtn").onclick = async () => {
-        try {
-          await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "toggle", enabled: document.getElementById("arEnabled").checked }) });
-          showToast("Updated AutoResponder status.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
+      const field = id => document.getElementById("ar"+id);
+      const status = field("Enabled");
+      const clear = document.createElement("button");
+      clear.className = "btn danger";
+      clear.textContent = "Clear all rules";
+      clear.disabled = !ar.rules?.length;
+      field("ToggleSaveBtn").after(clear);
+      clear.onclick = async () => {
+        stageChange("Clear all AutoResponder rules", () => {
+          if (!confirm("Delete all "+ar.rules.length+" rules? This cannot be undone.")) return false;
+          return postSetting(g,"autoresponder",{action:"clear",triggers:ar.rules.map(r=>r.trigger)});
+        });
       };
-      document.getElementById("arAddBtn").onclick = async () => {
-        try {
-          await api(`/api/guild/${g.id}/autoresponder`, {
-            method: "POST",
-            body: JSON.stringify({
-              action: "upsert",
-              trigger: document.getElementById("arTrig").value.trim(),
-              response: document.getElementById("arReply").value.trim(),
-              match_type: document.getElementById("arMode").value,
-              style: document.getElementById("arStyle").value
-            })
-          });
-          showToast("Saved AutoResponder rule.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      srvTabContent.querySelectorAll(".del-ar-btn").forEach(btn => {
+      field("ToggleSaveBtn").remove();
+      draft(status, () => postSetting(g,"autoresponder",{action:"toggle",enabled:status.checked}), () => { status.checked = !!ar.enabled; });
+      const editor = field("Trig").closest(".subcard");
+      const values = id => Array.from(field(id).selectedOptions, opt=>opt.value);
+      let editing = false, originalRule = null;
+      function fill(rule) {
+        editing = !!rule;
+        originalRule = rule;
+        field("Trig").readOnly = editing;
+        field("Trig").value = rule?.trigger || "";
+        field("Mode").value = rule ? rule.match_type || "contains" : "exact";
+        field("Style").value = rule?.style || "text";
+        field("Reply").value = rule?.response || "";
+        field("Channel").value = rule?.channel_seconds ?? (rule ? 5 : 10);
+        field("Member").value = rule?.member_seconds ?? (rule ? 0 : 30);
+        for (const [id, chosen] of [["Only",rule?.channels || []],["Exclude",rule?.excluded || []]]) {
+          const channels = new Map((g.text_channels || []).map(c=>[String(c.id),c.name]));
+          for (const val of chosen) if (!channels.has(val)) channels.set(val,"Unavailable · "+val);
+          field(id).replaceChildren(...Array.from(channels, ([cid,name]) => new Option("#"+name,cid,false,chosen.includes(cid))));
+        }
+      }
+      fill(null);
+      field("AddBtn").onclick = () => { if (!guardSettings()) { fill(null); ruleDraft.rebase(); } };
+      const ruleDraft = draft(editor, () => postSetting(g,"autoresponder",{
+        action:editing?"edit":"upsert",trigger:field("Trig").value.trim(),response:field("Reply").value.trim(),
+        match_type:field("Mode").value,style:field("Style").value,
+        channel_seconds:field("Channel").valueAsNumber, member_seconds:field("Member").valueAsNumber,
+        channels:values("Only"),excluded:values("Exclude")
+      }), () => fill(originalRule));
+      document.querySelectorAll(".edit-ar-btn").forEach((btn,i) => {
+        btn.onclick = () => { fill(ar.rules[i]); ruleDraft.rebase(); field("Reply").focus(); };
+      });
+      document.querySelectorAll(".del-ar-btn").forEach(btn => {
         btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/autoresponder`, { method: "POST", body: JSON.stringify({ action: "delete", trigger: btn.dataset.trig }) });
-            showToast("Deleted rule.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
+          stageChange("Remove trigger “"+btn.dataset.trig+"”", () =>
+            postSetting(g,"autoresponder",{action:"delete",trigger:btn.dataset.trig}));
         };
       });
     }
@@ -6003,9 +6149,11 @@
             try {
               const raw = JSON.parse(await file.text());
               raw.action = "import_config";
-              await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify(raw) });
-              showToast("Imported Ticket Desk configuration.");
-              await loadGuild();
+              fileInp.value = "";
+              if (fileInp.isConnected) stageChange("Import ticket configuration", () => {
+                if (!confirm("Replace the ticket configuration with this file?")) return false;
+                return postSetting(g,"tickets",raw);
+              });
             } catch (err) { showToast(`Import failed: ${err.message}`); }
           };
         }
@@ -6052,7 +6200,7 @@
               <div class="row">
                 <div class="field"><label>Default Active Category</label><select id="tCat">${categoryOptions(t.category_id, g.categories)}</select></div>
                 <div class="field"><label>Closed Category</label><select id="tClosedCat">${categoryOptions(t.closed_category_id, g.categories)}</select></div>
-                <div class="field"><label>Transcript Archive Channel</label><select id="tTrans">${channelOptions(t.transcript_channel_id, g.text_channels)}</select></div>
+                <div class="field"><label>Transcript Archive Channel</label><small>Use a private staff channel. Deny View Channel for @everyone. Without an archive or DM delivery, deleting a ticket removes its history.</small><select id="tTrans">${channelOptions(t.transcript_channel_id, g.text_channels)}</select></div>
                 <div class="field" style="max-width:150px;"><label>Max Open / User</label><input id="tMax" type="number" min="1" max="10" value="${Number(t.max_open_per_user || 3)}" /></div>
               </div>
               <div class="row" style="margin-top:12px;">
@@ -6066,8 +6214,7 @@
           btn.onclick = () => { state.ticketSubView = btn.dataset.sub; renderTickets(g); };
         });
         bindExportImport();
-        document.getElementById("saveTicketBtn").onclick = async () => {
-          try {
+        settingsForm("saveTicketBtn", "#tCat,#tClosedCat,#tTrans,#tMax,#tDm", async () => {
             await api(`/api/guild/${g.id}/tickets`, {
               method: "POST",
               body: JSON.stringify({
@@ -6079,10 +6226,7 @@
                 dm_transcript: document.getElementById("tDm").checked
               })
             });
-            showToast("Saved Ticket Desk settings.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        });
         return;
       }
 
@@ -6502,8 +6646,7 @@
           };
         });
 
-        const saveCurrentType = async () => {
-          try {
+        settingsForm("tkSaveTypeBtn", "#ttName,#ttBtnLabel,#ttEmojiSelect,#ttEmojiInput,#ttCat,#ttIntakeToggle,#ttWelcomeText,#ttThumbUrl,#ttImageUrl,#ttAddQBtn,#ttStaffSearch,#ttPingSearch,.tk-var-pill,.tk-seg-btn,[data-add-role],[data-rm-role],.tt-q-rm,.tt-q-label,.tt-q-ph,.tt-q-style,.tt-q-req", async () => {
             await api(`/api/guild/${g.id}/tickets`, {
               method: "POST",
               body: JSON.stringify({
@@ -6523,14 +6666,10 @@
                 welcome_image_url: document.getElementById("ttImageUrl").value.trim()
               })
             });
-            showToast("Saved ticket type.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        }, {read:()=>JSON.stringify([draft,snapshot(document.querySelectorAll("#ttName,#ttBtnLabel,#ttEmojiInput,#ttCat,#ttWelcomeText,#ttThumbUrl,#ttImageUrl"))])});
 
         document.getElementById("tkBackTypes").onclick = () => { state.ticketSubView = "types"; renderTickets(g); };
-        document.getElementById("tkSaveTypeBtn").onclick = saveCurrentType;
-        document.getElementById("tkSaveTypeBottomBtn").onclick = saveCurrentType;
+        document.getElementById("tkSaveTypeBottomBtn").remove();
         document.getElementById("tkDupTypeBtn").onclick = async () => {
           try {
             const res = await api(`/api/guild/${g.id}/tickets`, {
@@ -6543,6 +6682,7 @@
           } catch (err) { showToast(err.message); }
         };
         document.getElementById("tkDelTypeBtn").onclick = async () => {
+          if (!confirm("Permanently delete this ticket type? Existing controls may stop working.")) return;
           try {
             await api(`/api/guild/${g.id}/tickets`, {
               method: "POST",
@@ -6914,13 +7054,9 @@
         }
 
         document.getElementById("tkBackPanels").onclick = () => { state.ticketSubView = "panels"; renderTickets(g); };
-        document.getElementById("tkSavePanelBtn").onclick = async () => {
-          try {
+        settingsForm("tkSavePanelBtn", "#tpName,#tpTitle,#tpPlaceholder,#tpDesc,#tpImageUrl,#tpThumbUrl,#tpFooter,#tpAccentPick,#tpAccent,#tpAccentClear,#tpShowTypes,#tpStyleBar>.seg-pill,#tpModeBar>.seg-pill,#tpTypePills>.ev-pill,.tk-var-pill", async () => {
             await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify(buildPanelPayload("save_panel")) });
-            showToast("Saved panel settings.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        }, {read:()=>JSON.stringify(buildPanelPayload())});
         document.getElementById("tkSendPanelBtn").onclick = async () => {
           const chVal = document.getElementById("tpSendChannel").value;
           if (!chVal) { showToast("Select a destination text channel first."); return; }
@@ -6946,6 +7082,7 @@
           } catch (err) { showToast(err.message); }
         };
         document.getElementById("tkDelPanelBtn").onclick = async () => {
+          if (!confirm("Permanently delete this ticket panel? Existing controls may stop working.")) return;
           try {
             await api(`/api/guild/${g.id}/tickets`, {
               method: "POST",
@@ -6986,24 +7123,26 @@
         </div>
       `;
       document.getElementById("tkBackHome").onclick = () => { state.ticketSubView = "home"; renderTickets(g); };
-      document.querySelectorAll(".tk-act-close").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify({ action: "close_ticket", channel_id: btn.dataset.cid }) });
-            showToast("Closed ticket and archived transcript.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
-      });
-      document.querySelectorAll(".tk-act-del").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/tickets`, { method: "POST", body: JSON.stringify({ action: "delete_ticket", channel_id: btn.dataset.cid }) });
-            showToast("Archived transcript and deleted ticket channel.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
-      });
+      for (const action of ["close", "del"]) {
+        document.querySelectorAll(".tk-act-" + action).forEach(btn => {
+          btn.onclick = async () => {
+            const ticket = t.active_tickets.find(item => String(item.channel_id) === btn.dataset.cid);
+            if (!ticket || btn.disabled) return;
+            const deleting = action === "del";
+            if (deleting && !confirm(`Permanently delete ticket #${ticket.number}? This removes its channel and all messages. Without transcript delivery, no copy will be saved.`)) return;
+            btn.disabled = true;
+            try {
+              const result = await api(`/api/guild/${g.id}/tickets`, {method:"POST",body:JSON.stringify({
+                action:deleting?"delete_ticket":"close_ticket", channel_id:btn.dataset.cid,
+                confirm_number:deleting?String(ticket.number):undefined, expected_status:ticket.status
+              })});
+              showToast(result.message || "Ticket updated.");
+              await loadGuild();
+            } catch (err) { btn.disabled = false; showToast(err.message); }
+          };
+        });
+      }
+
     }
 
     function renderSelfRoles(g) {
@@ -7086,9 +7225,8 @@
 
       document.getElementById("srSwitch").onchange = (e) => { state.selfRolePanelId = e.target.value; renderSelfRoles(g); };
       srvTabContent.querySelectorAll(".sr-quick-emj").forEach(btn => { btn.onclick = () => { document.getElementById("srEmojiInput").value = btn.dataset.emj; }; });
-      document.getElementById("srSaveMetaBtn").onclick = async () => {
+      settingsForm("srSaveMetaBtn", "#srPanelId,#srTitle,#srMode,#srDesc,#srChannel", async () => {
         const pid = document.getElementById("srPanelId").value.trim() || "roles";
-        try {
           const res = await api(`/api/guild/${g.id}/selfroles`, {
             method: "POST",
             body: JSON.stringify({
@@ -7101,14 +7239,10 @@
             })
           });
           state.selfRolePanelId = res.panel_id || pid;
-          showToast("Saved Self-Roles board settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.getElementById("srAddItemBtn").onclick = async () => {
+      });
+      settingsForm("srAddItemBtn", "#srRoleSelect,#srEmojiInput,#srLabelInput", async () => {
         const roleId = document.getElementById("srRoleSelect").value;
-        if (!roleId) { showToast("Select a server role first."); return; }
-        try {
+        if (!roleId) { showToast("Select a server role first."); return false; }
           await api(`/api/guild/${g.id}/selfroles`, {
             method: "POST",
             body: JSON.stringify({
@@ -7119,10 +7253,7 @@
               label: document.getElementById("srLabelInput").value.trim()
             })
           });
-          showToast("Added reaction role slot.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       document.getElementById("srPublishBtn").onclick = async () => {
         const cid = document.getElementById("srChannel").value || cur.channel_id;
         if (!cid) { showToast("Pick a Target Channel first."); return; }
@@ -7136,6 +7267,7 @@
         } catch (err) { showToast(err.message); }
       };
       document.getElementById("srDeletePanelBtn").onclick = async () => {
+        if (!confirm("Permanently delete this self-roles panel?")) return;
         try {
           await api(`/api/guild/${g.id}/selfroles`, { method: "POST", body: JSON.stringify({ action: "delete_panel", panel_id: state.selfRolePanelId }) });
           state.selfRolePanelId = "roles";
@@ -7144,13 +7276,7 @@
         } catch (err) { showToast(err.message); }
       };
       srvTabContent.querySelectorAll(".sr-rem-item").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/selfroles`, { method: "POST", body: JSON.stringify({ action: "remove_item", panel_id: state.selfRolePanelId, role_id: btn.dataset.rid }) });
-            showToast("Removed role from board.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        btn.onclick = () => stageChange("Remove self-role", () => api(`/api/guild/${g.id}/selfroles`, { method: "POST", body: JSON.stringify({ action: "remove_item", panel_id: state.selfRolePanelId, role_id: btn.dataset.rid }) }));
       });
     }
 
@@ -7188,8 +7314,7 @@
           </div>
         </div>
       `;
-      document.getElementById("saveLvBtn").onclick = async () => {
-        try {
+      settingsForm("saveLvBtn", "#lvEnabled,#lvAnnounce,#lvChan", async () => {
           await api(`/api/guild/${g.id}/levels`, {
             method: "POST",
             body: JSON.stringify({
@@ -7198,30 +7323,17 @@
               announce_channel_id: document.getElementById("lvChan").value || null
             })
           });
-          showToast("Saved Levels & XP settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
-      document.getElementById("addLvRewBtn").onclick = async () => {
+      });
+      settingsForm("addLvRewBtn", "#lvRewardLvl,#lvRewardRole", async () => {
         const rid = document.getElementById("lvRewardRole").value;
-        if (!rid) { showToast("Select a role first."); return; }
-        try {
+        if (!rid) { showToast("Select a role first."); return false; }
           await api(`/api/guild/${g.id}/levels`, {
             method: "POST",
             body: JSON.stringify({ add_reward: { level: Number(document.getElementById("lvRewardLvl").value), role_id: rid } })
           });
-          showToast("Bound level role reward.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
       srvTabContent.querySelectorAll(".del-lv-rew").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            await api(`/api/guild/${g.id}/levels`, { method: "POST", body: JSON.stringify({ remove_level: Number(btn.dataset.lvl) }) });
-            showToast("Removed level reward.");
-            await loadGuild();
-          } catch (err) { showToast(err.message); }
-        };
+        btn.onclick = () => stageChange("Remove level reward", () => api(`/api/guild/${g.id}/levels`, { method: "POST", body: JSON.stringify({ remove_level: Number(btn.dataset.lvl) }) }));
       });
     }
 
@@ -7313,41 +7425,26 @@
         </div>
       `;
 
-      document.getElementById("ytAddBtn").onclick = async () => {
+      settingsForm("ytAddBtn", "#ytQuery,#ytChannel,#ytPingType,#ytPingRole,#ytMsg", async () => {
         const query = document.getElementById("ytQuery").value.trim();
         const channel_id = document.getElementById("ytChannel").value;
         const ping_type = document.getElementById("ytPingType").value;
         const ping_role_id = document.getElementById("ytPingRole").value;
         const message = document.getElementById("ytMsg").value.trim();
-        if (!query) return showToast("Enter a YouTube @handle or link first.");
-        if (!channel_id) return showToast("Select a Discord channel first.");
-        try {
+        if (!query) throw new Error("Enter a YouTube @handle or link first.");
+        if (!channel_id) throw new Error("Select a Discord channel first.");
           const res = await api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
             method: "POST",
             body: JSON.stringify({ action: "add_youtube", query, channel_id, ping_type, ping_role_id, message }),
           });
           g.notifications = res.notifications;
-          showToast(res.message || "YouTube channel tracked!");
-          renderActiveGuildTab();
-        } catch (err) {
-          showToast(err.message || "Failed to add YouTube channel.");
-        }
-      };
+      });
 
       host.querySelectorAll("[data-yt-del]").forEach(btn => {
-        btn.onclick = async () => {
-          try {
-            const res = await api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
+        btn.onclick = () => stageChange("Remove notification feed", () => api(`/api/guild/${encodeURIComponent(g.id)}/notifications`, {
               method: "POST",
               body: JSON.stringify({ action: "remove_youtube", youtube_channel_id: btn.dataset.ytDel }),
-            });
-            g.notifications = res.notifications;
-            showToast("Removed YouTube channel.");
-            renderActiveGuildTab();
-          } catch (err) {
-            showToast(err.message || "Failed to remove channel.");
-          }
-        };
+            }));
       });
 
       host.querySelectorAll("[data-yt-test]").forEach(btn => {
@@ -7398,8 +7495,7 @@
           <div style="margin-top:16px;"><button id="saveWlBtn" class="btn primary" type="button">Save Welcomer Settings</button></div>
         </div>
       `;
-      document.getElementById("saveWlBtn").onclick = async () => {
-        try {
+      settingsForm("saveWlBtn", "#wlEnabled,#wlGoodEnabled,#wlChan,#wlGoodChan,#wlStyle,#wlTitle,#wlAutoRole,#wlMsg,#wlGoodMsg", async () => {
           await api(`/api/guild/${g.id}/welcomer`, {
             method: "POST",
             body: JSON.stringify({
@@ -7414,10 +7510,7 @@
               autorole_id: document.getElementById("wlAutoRole").value || null
             })
           });
-          showToast("Saved Welcomer & Auto-Role settings.");
-          await loadGuild();
-        } catch (err) { showToast(err.message); }
-      };
+      });
     }
 
     async function bootDashboard(manualRetry = false) {
@@ -7441,6 +7534,7 @@
           state.guildId = "";
         }
         renderDashboardAuth();
+        if (statusData.user && await openRequestedEditor(statusData)) return;
         if (statusData.user && state.guildId) {
           const valid = (statusData.guilds || []).find(g => String(g.id) === String(state.guildId));
           if (valid) {
@@ -7460,8 +7554,8 @@
     }
 
     function buildCommandText(item, idx) {
-      const lead = state.mode === "slash" ? "/" : (state.prefix || "v.");
-      const base = `${lead}${item.cmd}`;
+      const slash = state.mode === "slash" && item.slash;
+      const base = slash ? "/" + item.cmd : (state.prefix || "v.") + item.prefixName;
       if (!item.args.length) return base;
       const entered = state.argValues[idx] || {};
       const parts = [];
@@ -7472,7 +7566,7 @@
       for (const a of item.args) {
         const val = (entered[a.name] || "").trim();
         if (hasCustom) {
-          if (val) parts.push(state.mode === "slash" ? `${a.name}:${val}` : val);
+          if (val) parts.push(slash ? `${a.name}:${val}` : val);
         } else {
           parts.push(a.optional ? `[${a.name}]` : `<${a.name}>`);
         }
@@ -7499,13 +7593,13 @@
 
     function renderCommands() {
       const q = state.query.trim().toLowerCase();
-      const filtered = COMMANDS.map((c, idx) => ({ c, idx })).filter(({ c }) => {
-        if (state.category !== "All" && c.mod !== state.category) return false;
-        if (state.access !== "all" && c.access !== state.access) return false;
-        if (!q) return true;
-        const hay = `${c.mod} ${c.cmd} ${c.aliases.join(" ")} ${c.desc} ${c.accessLabel}`.toLowerCase();
-        return hay.includes(q);
-      });
+      const candidates = COMMANDS.map((c, idx) => ({
+        c, idx, route: c.cmd, category: c.mod, extra: c.accessLabel
+      })).filter(({ c }) =>
+        (state.category === "All" || c.mod === state.category) &&
+        (state.access === "all" || c.access === state.access)
+      );
+      const filtered = window.VedicaDirectory.search(candidates, q, state.prefix || "v.");
 
       countSummary.textContent = `Showing ${filtered.length} of ${COMMANDS.length} commands`;
 
@@ -7516,8 +7610,10 @@
 
       cmdGrid.innerHTML = filtered.map(({ c, idx }) => {
         const preview = buildCommandText(c, idx);
+        const prefix = state.prefix || "v.";
+        const example = c.example ? prefix + c.example : "";
         const accessCls = c.access === "owner" ? "owner" : (c.access === "staff" ? "staff" : "everyone");
-        const aliasPills = c.aliases.slice(0, 3).map(a => `<span class="pill alias">${escapeHtml(a)}</span>`).join("");
+        const aliasPills = c.aliases.slice(0, 3).map(a => `<span class="pill alias">${escapeHtml(prefix + a)}</span>`).join("");
         const builderOpen = state.openBuilders.has(idx);
         const builderHtml = c.args.length ? `
           <div class="builder">
@@ -7546,9 +7642,11 @@
               </div>
             </div>
             <p class="cmd-desc">${escapeHtml(c.desc)}</p>
+            ${example ? `<p class="cmd-desc">Example <code>${escapeHtml(example)}</code></p>` : ""}
+            ${!c.slash ? '<span class="pill">Prefix only</span>' : ""}
             <div class="cmd-code-row">
               <code class="cmd-preview" id="preview-${idx}">${escapeHtml(preview)}</code>
-              <button class="copy-mini" data-copy="${idx}" type="button">Copy</button>
+              <button class="copy-mini" aria-label="Copy ${escapeHtml(c.cmd)}" data-copy="${idx}" type="button">Copy</button>
             </div>
             ${builderHtml}
           </article>
@@ -7609,7 +7707,10 @@
       const copyBtn = e.target.closest("[data-copy]");
       if (copyBtn) {
         const idx = Number(copyBtn.dataset.copy);
-        const text = buildCommandText(COMMANDS[idx], idx);
+        const item = COMMANDS[idx];
+        const customized = Object.values(state.argValues[idx] || {}).some(value => value.trim());
+        const text = customized ? buildCommandText(item, idx)
+          : state.mode === "slash" && item.slash ? "/" + item.cmd : (state.prefix || "v.") + item.prefixName;
         try {
           await navigator.clipboard.writeText(text);
           showToast(`Copied: ${text}`);
@@ -7701,7 +7802,7 @@
   
 
 <footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span></div>
-<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/#demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
 <div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
 <div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
 <div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>

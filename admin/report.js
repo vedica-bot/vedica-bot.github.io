@@ -8,7 +8,10 @@
   const stamp=t=>new Date(t).toISOString().slice(0,16).replace('T',' ');
   const unit=(n,u)=>n==null?'—':fmt(n)+u;
   const charts=new Map();
-  let report, request=0, active='';
+  let report, request=0, active='', reportSession=null;
+  function session(){
+    try { return sessionStorage.getItem(key); } catch { return null; }
+  }
   const hash=new URLSearchParams(location.hash.slice(1));
   const sid=hash.get('token');
   if(sid)history.replaceState(null,'',location.pathname);
@@ -47,6 +50,7 @@
   }
   const split=k=>(report.breakdown||[]).filter(b=>b.k===k);
   function commandRows(){
+    if(!report)return;
     const rows=split('commands');
     const recorded=new Set(rows.map(row=>row.v));
     for(const name of report.catalog||[])if(!recorded.has(name))rows.push({v:name,n:0,failed:0});
@@ -59,9 +63,11 @@
     charts.get(id)?.destroy();
     const canvas=$(id);
     canvas.parentElement.querySelector('p')?.remove();
-    canvas.hidden=!labels.length || !window.Chart;
+    const hasValues=labels.length && groups.some(([,values])=>values.some(Number.isFinite));
+    charts.delete(id);
+    canvas.hidden=!hasValues || !window.Chart;
     if(canvas.hidden){
-      canvas.after(node('p',labels.length?'Chart unavailable. Export the data as CSV.':'No samples in this period.'));
+      canvas.after(node('p',hasValues?'Chart unavailable. Export the data as CSV.':'No samples in this period.'));
       return;
     }
     const round=type==='doughnut';
@@ -93,6 +99,7 @@
   function heatmap(){
     const rows=report.heat||[],max=Math.max(0,...rows.map(x=>x.n));
     const grid=$('heat'),days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    if(!max){grid.replaceChildren();$('peak').textContent='No command activity in this period.';return}
     grid.replaceChildren(node('span'));
     for(let h=0;h<24;h++)grid.append(node('span',h%3?'':h));
     days.forEach((day,d)=>{
@@ -115,7 +122,7 @@
     table('now',['Metric','Latest'],[['Servers',fmt(live?.servers)],['Live browsers',fmt(report.live)],
       ['Current uptime',live?fmt(Math.floor(live.uptime/3600))+'h '+Math.floor(live.uptime/60%60)+'m':'—'],
       ['Last sample',live?stamp(live.at):'—']]);
-    const [d,w,m]=report.rolling;
+    const [d,w,m]=report.rolling || [];
     cards('botStats',[['Active servers',fmt(s.active),null,'In selected period'],['Daily / weekly / monthly',[d,w,m].map(fmt).join(' / '),null,'Rolling now · commands'],
       ['Slash / prefix',fmt(s.slash)+' / '+fmt(s.commands-s.slash)],['Success rate',ratio(s.commands-s.failures,s.commands),null,fmt(s.failures)+' failed']]);
     cards('webStats',[['Unique browsers',s.unique],['Sessions',s.sessions,'sessions'],['Avg. duration',unit(s.duration,' s')],['Bounce rate',unit(s.bounce,'%')],
@@ -136,37 +143,49 @@
     table('activity',['UTC','Event','Detail'],(report.recent||[]).map(r=>[stamp(r.at),r.kind,r.failure||r.cmd||r.page||'—']));
     funnel('webFunnel',s.sessions,[['Sessions',s.sessions],['Clicked invite',s.invited]]);
     funnel('botFunnel',s.eligible,[['Mature installs',s.eligible],['Ran setup',s.configured],['First completed command',s.activated],['Retained',s.retained]]);
-    $('coverage').textContent='First recorded hour · '+stamp(report.first)+' UTC. Comparisons use the preceding equal interval and may have partial coverage. A dash indicates unavailable data. Recent activity is limited to 20 retained events.';
+    $('coverage').textContent=(report.first?'First recorded hour · '+stamp(report.first)+' UTC.':'First recorded hour unavailable.')+' Comparisons use the preceding equal interval and may have partial coverage. A dash indicates unavailable data. Recent activity is limited to 20 retained events.';
   }
   function clear(message,login=false){
     for(const chart of charts.values())chart.destroy();
     charts.clear();
-    report=null;$('report').hidden=true;$('export').disabled=true;
+    report=null;reportSession=null;$('report').hidden=true;$('export').disabled=true;
+    for(const id of ['cards','now','botStats','webStats','perf','heat','peak','commandTable',
+                     'pages','errorList','activity','webFunnel','botFunnel','coverage']){
+      $(id).replaceChildren();
+    }
+    for(const canvas of $('report').querySelectorAll('canvas')){
+      canvas.hidden=true;
+      canvas.width=canvas.width;
+    }
     $('message').textContent=message;$('login').hidden=!login;
   }
   async function load(auto=false){
-    let token;
-    try{token=sessionStorage.getItem(key)}catch{}
+    const token=session(),seq=++request;
+    if(reportSession && reportSession!==token)clear('Checking session…');
     if(!token)return clear('Sign in with the bot owner’s Discord account.',true);
     const range=$('range').value,q=new URLSearchParams({range});
     if(range==='custom'){
       if(!$('from').value||!$('to').value||$('from').value>$('to').value)return clear('Choose a valid start and end date.');
       q.set('from',$('from').value);q.set('to',$('to').value);
     }
-    const seq=++request;
     if(!auto)clear('Loading measurements…');
     active=q.toString();
     try{
       const response=await fetch(api+'/api/admin/analytics?'+q,{headers:{Authorization:'Bearer '+token},redirect:'error',
         signal:AbortSignal.timeout(15000),cache:'no-store',credentials:'omit'});
       if(seq!==request)return;
+      if(session()!==token)return clear('Session changed. Sign in again.',true);
       if(response.status===401)return clear('Session expired. Sign in again.',true);
       if(response.status===403)return clear('Only the configured bot owner can view this report.',true);
       if(response.status===400)return clear('Choose a valid date range.');
+      if(response.status===503)return clear('Analytics unavailable. Check the analytics configuration and retry.');
+      if(response.status===429)return clear('Too many refreshes. Wait a minute and try again.');
       if(!response.ok)throw Error();
       const result=await response.json();
       if(seq!==request)return;
+      if(session()!==token)return clear('Session changed. Sign in again.',true);
       if(!result.series?.length)return clear('No measurements yet for this period. Try a wider range.');
+      reportSession=token;
       report=result;
       render();
       $('message').textContent=stamp(result.lo)+' – '+stamp(Math.min(Date.now(),Date.parse(result.hi)))+' UTC · Updated '+stamp(Date.now()).slice(-5)+' UTC';
@@ -183,6 +202,7 @@
   $('dates').onchange=()=>{request++;active='';clear('Refresh to apply these dates.')};
   $('export').onclick=()=>{
     if(!report)return;
+    if(session()!==reportSession)return clear('Session changed. Sign in again.',true);
     const rows=[['Period start UTC','Period end UTC','Section','Metric','Value','Failures']];
     const put=(...args)=>rows.push([report.lo,report.hi,...args]);
     for(const [k,v] of Object.entries(report.summary))if(k!=='purchases'||report.billing)put('Summary',k,v,'');
@@ -194,6 +214,10 @@
     const link=node('a');link.href=url;link.download='vedica-'+$('range').value+'.csv';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
   };
   setInterval(()=>{if(!document.hidden&&active&&$('login').hidden)load(true)},60000);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){request++;clear('Checking session…')}
+    else load();
+  });
   window.addEventListener('pagehide',()=>{request++;clear('Checking session…')});
   window.addEventListener('pageshow',e=>{if(e.persisted)load()});
   load();

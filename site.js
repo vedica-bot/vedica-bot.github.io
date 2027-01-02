@@ -35,17 +35,33 @@
     } catch { window.prompt('Copy this text', text) }
   }
   if(el('queryV')){
-    const entries=[...document.querySelectorAll('#catalogV article')];
-    const filter=()=>{
-      const q=el('queryV').value.toLowerCase().trim(), cat=el('categoryV').value;
-      let count=0;
-      for(const item of entries){
-        item.hidden=!!(cat && item.dataset.category!==cat) || !item.textContent.toLowerCase().includes(q);
-        if(!item.hidden)count++;
+    const directory = window.VedicaDirectory;
+    const entries = [...document.querySelectorAll('#catalogV article')].map(node => {
+      const {route, category} = node.dataset;
+      const row = directory.byRoute.get(route);
+      const hint = document.createElement('small');
+      hint.className = 'commandHint';
+      if (row) {
+        const aliases = row.aliases.slice(0, 3).map(name => 'v.' + name);
+        const parts = [row.slash ? '' : 'Prefix only',
+          row.example ? 'Example  v.' + row.example : row.signature ? 'Usage  v.' + row.prefix + ' ' + row.signature : '',
+          aliases.length ? 'Shortcuts  ' + aliases.join(' · ') : ''];
+        hint.textContent = parts.filter(Boolean).join('   /   ');
+        if (hint.textContent) node.append(hint);
       }
-      el('resultsV').textContent=count?count+' entries':'No matches. Try another term or select all modules.';
+      return {node, route, category};
+    });
+    const filter = () => {
+      const cat = el('categoryV').value;
+      const scoped = entries.filter(item => !cat || item.category === cat);
+      const matches = new Set(directory.search(scoped, el('queryV').value));
+      for (const item of entries) item.node.hidden = !matches.has(item);
+      el('resultsV').textContent = matches.size
+        ? matches.size + (matches.size === 1 ? ' command' : ' commands')
+        : 'No matches. Try a shorter name or choose All modules.';
     };
-    el('queryV').oninput=el('categoryV').onchange=filter;
+    el('queryV').oninput = el('categoryV').onchange = filter;
+    filter();
     document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=()=>copy(b,b.dataset.copy));
   }
   if(el('docTitleV')){
@@ -100,40 +116,5 @@
     }).catch(()=>{});
     picker.onchange=()=>el('serverIdInput').value=picker.value;
     el('serverIdInput').addEventListener('input',()=>picker.value='');
-  }
-  if(el('playV')){
-    el('playV').onclick=async()=>{
-      const log=el('logV'), mode=el('modeV'), btn=el('playV');
-      mode.disabled=btn.disabled=true;
-      log.replaceChildren();
-      for(const event of ['@River deleted #news and #events','Deletion threshold reached',mode.value==='Ban'?'@River banned':'@River isolated and roles saved','Channel layout restored from snapshot']){
-        const li=document.createElement('li');
-        li.textContent=event;
-        log.append(li);
-        if(!matchMedia('(prefers-reduced-motion: reduce)').matches) await new Promise(r=>setTimeout(r,480));
-      }
-      mode.disabled=btn.disabled=false;
-      btn.textContent='Run again ↻';
-    };
-  }
-  if(el('presetV')){
-    const preset=el('presetV'),list=el('actionsV');
-    fetch('/assets/whitelist.json').then(r=>r.json()).then(({actions,presets})=>{
-      list.replaceChildren();
-      const boxes=actions.map(([key,label])=>check(label,list,key));
-      const count=()=>el('totalV').textContent=boxes.filter(b=>b.checked).length+' / '+boxes.length+' exempt';
-      for(const [key,p] of Object.entries(presets)) preset.add(new Option(p.label,key));
-      const custom=new Option('Custom','custom');custom.disabled=true;preset.add(custom);
-      preset.onchange=()=>{
-        const selected=presets[preset.value]?.actions || [];
-        boxes.forEach(b=>b.checked=selected.includes('all')||selected.includes(b.value));
-        count();
-      };
-      boxes.forEach(b=>b.onchange=()=>{preset.value='custom';count()});
-      preset.value='builder';preset.onchange();
-    }).catch(()=>list.textContent='Actions unavailable. Reload to retry.');
-    const test=()=>el('verdictV').textContent=el('blockV').checked && /discord\.gg\/\S+/i.test(el('messageV').value)?'Blocked · Discord invite':'Allowed by this sample rule';
-    el('messageV').oninput=el('blockV').onchange=test;
-    test();
   }
 })();

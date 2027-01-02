@@ -1,10 +1,7 @@
 // Vercel Serverless Function: POST /api/create-order
 // Creates a Razorpay Order for Vedica Plus without exposing RAZORPAY_KEY_SECRET.
 
-const PLANS = {
-  monthly: { amount: 9900, currency: "INR", label: "Vedica Plus (Monthly)" },
-  yearly: { amount: 99900, currency: "INR", label: "Vedica Plus (Yearly)" },
-};
+import { PLANS } from "../lib/plans.js";
 
 export default async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -42,7 +39,7 @@ export default async function handler(req, res) {
   if (!/^\d{15,22}$/.test(serverId)) {
     return res.status(400).json({ error: "Please enter a valid numeric Discord Server ID (15–22 digits)." });
   }
-  if (!plan) {
+  if (!Object.hasOwn(PLANS, planKey)) {
     return res.status(400).json({ error: "Invalid plan selected." });
   }
 
@@ -52,6 +49,7 @@ export default async function handler(req, res) {
   try {
     const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
       method: "POST",
+      signal: AbortSignal.timeout(8000),
       headers: {
         Authorization: `Basic ${auth}`,
         "Content-Type": "application/json",

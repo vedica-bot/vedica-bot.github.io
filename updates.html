@@ -371,7 +371,7 @@
   </style><link rel="stylesheet" href="/site.css"><script defer src="/analytics.js"></script><script defer src="/site.js"></script>
 <link rel="stylesheet" href="/interior.css">
 </head><body class="page-updates">
-<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/commands">Commands</a><a href="/premium">Premium</a><a aria-current="page" href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/docs">Documentation</a><a href="/demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
+<header class="vtop"><div class="vbar"><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><nav id="navV" class="vlinks" aria-label="Main"><a href="/features">Features</a><a href="/commands">Commands</a><a href="/premium">Premium</a><a aria-current="page" href="/updates">Updates</a><details><summary>Resources</summary><div class="vdrop"><a href="/docs">Documentation</a><a href="/#demo">Dashboard demo</a><a href="/security">Security</a><a href="/status">Service status</a><a href="/contact">Contact</a><a href="https://discord.gg/PqX3YXfh3g">Discord support</a></div></details><a class="onlyMobileV" href="/dashboard">Dashboard</a><a class="onlyMobileV" href="/#invite">Add to Discord</a></nav><div class="vrow"><a class="dashV" href="/dashboard">Dashboard</a><a class="vbtn primaryV" href="/#invite">Add to Discord</a></div><button id="menuV" aria-expanded="false" aria-controls="navV" aria-label="Navigation menu">☰</button></div></header>
 
   
 
@@ -410,6 +410,21 @@
 
   <script>
     const UPDATES = [
+      {
+        num: 15,
+        date: "2027-01-02",
+        title: "Faster command search, clearer moderation records and safer dashboard edits",
+        summary: "Release #15 is in testing. Find a renamed command, follow an Anti-Nuke incident in one place and review your dashboard changes before saving.",
+        tags: ["Commands", "Security", "Dashboard", "UI"],
+        points: [
+          "<strong>Find a command.</strong> Search <code>/help</code> by an old shortcut or choose a category. Try <code>/warnings remove</code> for a single warning, <code>/reminder create</code> for a new reminder or <code>/ticket close</code> to close a ticket.",
+          "<strong>Moderation records.</strong> Removing or clearing warnings keeps the case history. Staff can separate the public reason from a private note. When you lift a timeout, the confirmation appears in the channel where you ran the command.",
+          "<strong>Anti-Nuke.</strong> One live panel groups related detections across accounts and tracks recovery. After five minutes without another detection, the incident closes. Pending recovery still updates the original panel.",
+          "<strong>Dashboard edits.</strong> A save bar appears when you change a setting. Switch sections with unsaved edits and the bar highlights so you can save or reset your changes.",
+          "<strong>Event Logs and AutoResponder.</strong> Use the dashboard to configure logging destinations and advanced reply rules. In Discord, use <code>/eventlog panel</code> or <code>/autoresponder panel</code> to find the right settings.",
+          "<strong>Try the dashboard.</strong> Explore the <a href='/#demo'>interactive preview</a> and see how the whitelist changes an Anti-Nuke decision without changing your server."
+        ]
+      },
       {
         num: 14,
         date: "2026-12-28",
@@ -460,7 +475,7 @@
         tags: ["UI", "Dashboard", "Commands"],
         points: [
           "The <a href='/'>Aurora Glass homepage</a> brings together a 38-second video tour, live server statistics and a compact mobile menu.",
-          "Try the <a href='/demo'>dashboard demo</a> without signing in. Test whitelist presets, compare quarantine with a ban and see how AutoMod handles invites in a fictional server.",
+          "Try the <a href='/#demo'>dashboard demo</a> without signing in. Test whitelist presets, compare quarantine with a ban and see how AutoMod handles invites in a fictional server.",
           "Search 185 entries in the <a href='/commands'>command directory</a> by name or task, filter by module and copy a command into Discord.",
           "Choose an <a href='/#invite'>invite preset</a> and adjust individual permissions. The Discord authorization link updates as you go.",
           "Compare <a href='/premium'>Free and Plus</a> limits for YouTube alerts, automatic replies and ticket types. Yearly Plus saves ₹189 over twelve monthly purchases.",
@@ -681,7 +696,7 @@
               <p class="tl-sum">${u.summary}</p>
               <button class="tl-toggle" type="button" aria-expanded="${isLatest ? "true" : "false"}">${isLatest ? "Hide notes" : "Show notes"}</button>
               <p><a href="#release-${u.num}">Permanent link</a> · ${u.num==='13.1'?'<a href="/privacy-policy#analytics">Analytics choices →</a>':`<a href="/docs${u.num===13?'#shield':u.num===11?'#whitelist':''}">Read guide →</a>`}</p>
-              ${u.num===11?'<a href="/demo"><img src="/assets/studio.png" width="700" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px" alt="Try the Whitelist Studio demo"></a>':''}
+              ${u.num===11?'<a href="/#demo"><img src="/assets/studio.png" width="700" height="360" loading="lazy" style="width:100%;height:auto;border-radius:12px" alt="Try the Whitelist Studio demo"></a>':''}
               <ul class="tl-points">${u.points.map(p => `<li>${p}</li>`).join("")}</ul>
             </div>
           </article>
@@ -719,7 +734,7 @@
   
 
 <footer class="vfoot"><div class="vend"><div><a class="vbrand" href="/"><img src="/assets/vedica-logo.png" width="42" height="42" alt="">Vedica</a><span>Discord protection and moderation</span></div>
-<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
+<div><strong>Product</strong><a href="/features">Features</a><a href="/premium">Premium</a><a href="/#demo">Interactive demo</a><a href="/roadmap">Roadmap</a></div>
 <div><strong>Resources</strong><a href="/commands">Commands</a><a href="/docs">Documentation</a><a href="/status">Status</a><a href="/updates">Release history</a></div>
 <div><strong>Community</strong><a href="https://discord.gg/PqX3YXfh3g">Discord support</a><a href="/dashboard#report">Report a bug</a><a href="/contact">Contact</a></div>
 <div><strong>Policies</strong><a href="/privacy-policy">Privacy</a><a href="/terms-of-service">Terms</a><a href="/refund-policy">Refunds</a></div></div><small class="vwrap">© 2026 Team Vedica™　 ·　 Independent of Discord Inc.</small></footer>
